@@ -316,6 +316,23 @@ struct DesktopAnimationTests {
         #expect(DesktopAnimation.turnedOff.switchTitle == "Ligar animação da mesa")
     }
 
+    @Test func `the switch runs the lumusctl command for the action it names`() {
+        #expect(DesktopAnimation.turnedOn.switchCommand == .stop)
+        #expect(DesktopAnimation.turnedOff.switchCommand == .start)
+        #expect(AnimationControl.stop.rawValue == "stop")
+        #expect(AnimationControl.start.rawValue == "start")
+    }
+
+    @Test func `reads the state lumusctl animation prints`() {
+        #expect(DesktopAnimation(controlOutput: "on\n") == .turnedOn)
+        #expect(DesktopAnimation(controlOutput: "off\n") == .turnedOff)
+    }
+
+    @Test(arguments: ["", "error: notFoundInBundle\n", "desktop animation: on\n"])
+    func `reads no state from any other output`(output: String) {
+        #expect(DesktopAnimation(controlOutput: output) == nil)
+    }
+
     @Test func `turning the animation off needs no applied wallpaper`() {
         #expect(DesktopAnimation.turnedOn.canSwitch(applied: nil))
     }
