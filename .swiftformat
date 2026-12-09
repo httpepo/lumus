@@ -1,0 +1,6 @@
+--swiftversion 6.2
+--maxwidth 120
+--wrapparameters before-first
+--wraparguments before-first
+--disable wrapMultilineStatementBraces,swiftTestingTestCaseNames
+--exclude .build,build,wallpaper,ds,prototypes
