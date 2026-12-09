@@ -1,0 +1,37 @@
+import Observation
+import WallflowCore
+
+@MainActor
+@Observable
+final class ApplyModel {
+    var targets: Set<ApplyTarget> = [.desktop, .lockScreen]
+    private(set) var phase = ApplyPhase.idle
+
+    func apply(_ design: WallpaperDesign) async {
+        let (phases, continuation) = AsyncStream.makeStream(of: ApplyPhase.self)
+        let targets = targets
+        async let applying: Void = Self.run(design, to: targets, reportingTo: continuation)
+        for await next in phases {
+            phase = next
+        }
+        await applying
+    }
+
+    @concurrent
+    private nonisolated static func run(
+        _ design: WallpaperDesign,
+        to targets: Set<ApplyTarget>,
+        reportingTo continuation: AsyncStream<ApplyPhase>.Continuation,
+    ) async {
+        defer { continuation.finish() }
+        let size: VideoSize
+        do {
+            size = try VideoSize.mainDisplay()
+        } catch {
+            continuation.yield(.failed(.rendering(error)))
+            return
+        }
+        let pipeline = ApplyPipeline(steps: .live(size: size))
+        _ = await pipeline.apply(design, to: targets) { continuation.yield($0) }
+    }
+}
