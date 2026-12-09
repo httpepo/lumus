@@ -90,6 +90,7 @@ public struct LumusStatus: Sendable {
         let job = LaunchdJob.desktopAgent()
         let launchd = job.isRunning ? "running, pid \(job.pid ?? 0)" : "not running (state \(job.state ?? "absent"))"
         return [
+            "desktop animation: \(DesktopAgent.animation.rawValue)",
             "desktop agent registration: \(DesktopAgent.registrationStatus.rawValue)",
             "desktop agent launchd: \(launchd)",
             "desktop agent LaunchServices: \(launchServicesLine(job))",

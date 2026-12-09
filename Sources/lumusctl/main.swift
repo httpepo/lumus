@@ -1,7 +1,7 @@
 import Foundation
 import LumusCore
 
-enum AgentSpawnWait {
+enum AgentLaunchdWait {
     static let timeout = Duration.seconds(5)
     static let pollInterval = Duration.milliseconds(200)
 }
@@ -42,11 +42,11 @@ func runApply(_ request: DesignRequest, targets: Set<ApplyTarget>) async throws 
     return final == .done
 }
 
-func waitForDesktopAgent() async {
+func waitForDesktopAgent(toBeRunning expected: Bool) async {
     let clock = ContinuousClock()
-    let deadline = clock.now.advanced(by: AgentSpawnWait.timeout)
-    while clock.now < deadline, !DesktopAgent.isRunning {
-        try? await Task.sleep(for: AgentSpawnWait.pollInterval)
+    let deadline = clock.now.advanced(by: AgentLaunchdWait.timeout)
+    while clock.now < deadline, DesktopAgent.isRunning != expected {
+        try? await Task.sleep(for: AgentLaunchdWait.pollInterval)
     }
 }
 
@@ -66,7 +66,7 @@ do {
     case let .apply(request, targets):
         let succeeded = try await runApply(request, targets: targets)
         if targets.contains(.desktop) {
-            await waitForDesktopAgent()
+            await waitForDesktopAgent(toBeRunning: true)
         }
         print("")
         runStatus()
@@ -77,6 +77,14 @@ do {
         runStatus()
     case .repairAgent:
         try await runRepairAgent()
+    case .stop:
+        try DesktopAgent.stop()
+        await waitForDesktopAgent(toBeRunning: false)
+        runStatus()
+    case .start:
+        try DesktopAgent.start()
+        await waitForDesktopAgent(toBeRunning: true)
+        runStatus()
     }
 } catch let error as UsageError {
     printError(error.description)
