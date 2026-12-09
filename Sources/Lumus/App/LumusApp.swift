@@ -1,4 +1,6 @@
 import AppKit
+import LumusCore
+import os
 import SwiftUI
 
 @main
@@ -20,8 +22,20 @@ struct LumusApp: App {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private nonisolated static let log = Logger(subsystem: "local.lumus.app", category: "agent")
+
     func applicationDidFinishLaunching(_: Notification) {
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate()
+        Task { await Self.repairDesktopAgent() }
+    }
+
+    @concurrent
+    private nonisolated static func repairDesktopAgent() async {
+        do {
+            try await DesktopAgent.repair()
+        } catch {
+            log.error("Cannot repair the desktop agent: \(String(describing: error), privacy: .public)")
+        }
     }
 }
