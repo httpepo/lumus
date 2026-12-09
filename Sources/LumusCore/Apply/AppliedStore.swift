@@ -30,6 +30,10 @@ public struct LumusLocations: Sendable, Equatable {
     public var backups: URL {
         root.appending(path: "Backups")
     }
+
+    public var playback: URL {
+        root.appending(path: "playback.json")
+    }
 }
 
 public struct AppliedWallpaper: Sendable, Equatable {
