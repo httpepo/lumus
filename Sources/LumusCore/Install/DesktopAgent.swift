@@ -16,7 +16,7 @@ public enum DesktopAgentRegistrationStatus: String, Sendable {
 }
 
 enum DesktopAgentHealth: Equatable, Sendable {
-    case unregistered
+    case off
     case awaitingApproval
     case healthy
     case stale
@@ -24,7 +24,7 @@ enum DesktopAgentHealth: Equatable, Sendable {
     init(registration: DesktopAgentRegistrationStatus, runningProgram: URL?, expectedProgram: URL) {
         switch registration {
         case .notRegistered, .notFound:
-            self = .unregistered
+            self = .off
         case .requiresApproval:
             self = .awaitingApproval
         case .enabled:
@@ -61,6 +61,10 @@ public enum DesktopAgent {
         }
     }
 
+    public static var animation: DesktopAnimation {
+        DesktopAnimation(registration: registrationStatus)
+    }
+
     public static var isRunning: Bool {
         LaunchdJob.desktopAgent().isRunning
     }
@@ -72,12 +76,17 @@ public enum DesktopAgent {
             return
         case .stale:
             try reregister()
-        case .unregistered:
+        case .off:
             try register()
         case .awaitingApproval:
             throw .requiresApproval
         }
         guard registrationStatus == .enabled else { throw .requiresApproval }
+    }
+
+    public static func stop() throws(DesktopAgentError) {
+        guard animation == .turnedOn else { return }
+        try unregister()
     }
 
     public static func repair() async throws(DesktopAgentError) {
@@ -131,12 +140,16 @@ public enum DesktopAgent {
     }
 
     private static func reregister() throws(DesktopAgentError) {
+        try unregister()
+        try register()
+    }
+
+    private static func unregister() throws(DesktopAgentError) {
         do {
             try service.unregister()
         } catch {
             throw .registrationFailed(error.localizedDescription)
         }
-        try register()
     }
 
     private static func register() throws(DesktopAgentError) {
