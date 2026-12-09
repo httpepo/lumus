@@ -31,6 +31,29 @@ public struct LaunchdJob: Sendable, Equatable {
     }
 }
 
+struct LaunchServicesEntry: Sendable, Equatable {
+    let bundleID: String?
+    let executablePath: String?
+
+    init(lsappinfoInfo output: String) {
+        let lines = output.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
+        func quotedValue(_ key: String) -> String? {
+            let prefix = "\(key)=\""
+            return lines.first { $0.hasPrefix(prefix) && $0.hasSuffix("\"") }
+                .map { String($0.dropFirst(prefix.count).dropLast()) }
+        }
+        bundleID = quotedValue("bundleID")
+        executablePath = quotedValue("executable path")
+    }
+
+    static func process(_ pid: Int) -> LaunchServicesEntry {
+        LaunchServicesEntry(lsappinfoInfo: CommandOutput.run(
+            "/usr/bin/lsappinfo",
+            ["info", "-only", "bundleID", "-only", "executablepath", String(pid)],
+        ))
+    }
+}
+
 public struct LumusStatus: Sendable {
     private static let selectionLogLine = "Selected aerial ids did change"
     private static let logWindow = "2h"
@@ -69,7 +92,14 @@ public struct LumusStatus: Sendable {
         return [
             "desktop agent registration: \(DesktopAgent.registrationStatus.rawValue)",
             "desktop agent launchd: \(launchd)",
+            "desktop agent LaunchServices: \(launchServicesLine(job))",
         ]
+    }
+
+    private static func launchServicesLine(_ job: LaunchdJob) -> String {
+        guard job.isRunning, let pid = job.pid else { return "no process" }
+        let entry = LaunchServicesEntry.process(pid)
+        return "bundle id \(entry.bundleID ?? "none"), executable \(entry.executablePath ?? "none")"
     }
 
     private static func storeIndexLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
