@@ -24,10 +24,15 @@ public struct LaunchdJob: Sendable, Equatable {
     }
 
     static func desktopAgent() -> LaunchdJob {
-        LaunchdJob(launchctlPrint: CommandOutput.run(
-            "/bin/launchctl",
-            ["print", "gui/\(getuid())/\(DesktopAgent.label)"],
-        ))
+        userJob(DesktopAgent.label)
+    }
+
+    static func menuBarHelper() -> LaunchdJob {
+        userJob(MenuBarHelper.identifier)
+    }
+
+    private static func userJob(_ label: String) -> LaunchdJob {
+        LaunchdJob(launchctlPrint: CommandOutput.run("/bin/launchctl", ["print", "gui/\(getuid())/\(label)"]))
     }
 }
 
