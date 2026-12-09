@@ -12,6 +12,7 @@ struct EditorView: View {
     let onNewWallpaper: () -> Void
     @State private var isEditingHeadline = false
     @State private var isApplySheetPresented = false
+    @State private var desktopAnimation = DesktopAnimationModel()
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -34,6 +35,14 @@ struct EditorView: View {
         .sheet(isPresented: $isApplySheetPresented) {
             ApplySheet(design: model.design)
         }
+        .alert(
+            "Animação da mesa",
+            isPresented: $desktopAnimation.isShowingFailure,
+            presenting: desktopAnimation.failure,
+            actions: { _ in },
+            message: { failure in Text(failure) },
+        )
+        .task { await desktopAnimation.follow() }
     }
 
     @ToolbarContentBuilder
@@ -41,6 +50,9 @@ struct EditorView: View {
         ToolbarItem(placement: .navigation) {
             Button("Novo wallpaper", systemImage: "plus", action: onNewWallpaper)
                 .help("Escolher outro estilo")
+        }
+        ToolbarItem(placement: .primaryAction) {
+            DesktopAnimationButton(model: desktopAnimation)
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Aplicar") { isApplySheetPresented = true }
