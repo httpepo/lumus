@@ -1,9 +1,12 @@
 import LumusCore
 import Observation
+import os
 
 @MainActor
 @Observable
 final class ApplyModel {
+    private nonisolated static let log = Logger(subsystem: "local.lumus.app", category: "agent")
+
     var targets: Set<ApplyTarget> = [.desktop, .lockScreen]
     private(set) var phase = ApplyPhase.idle
 
@@ -32,6 +35,12 @@ final class ApplyModel {
             return
         }
         let pipeline = ApplyPipeline(steps: .live(size: size))
-        _ = await pipeline.apply(design, to: targets) { continuation.yield($0) }
+        let final = await pipeline.apply(design, to: targets) { continuation.yield($0) }
+        guard final == .done else { return }
+        do throws(MenuBarHelperError) {
+            try MenuBarHelper.repair()
+        } catch {
+            log.error("Cannot register the menu bar helper: \(String(describing: error), privacy: .public)")
+        }
     }
 }

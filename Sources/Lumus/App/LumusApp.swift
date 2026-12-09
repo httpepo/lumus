@@ -27,12 +27,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate()
-        Task { await Self.repairDesktopAgent() }
+        Task { await Self.repairHelpers() }
     }
 
     @concurrent
-    private nonisolated static func repairDesktopAgent() async {
-        do {
+    private nonisolated static func repairHelpers() async {
+        do throws(MenuBarHelperError) {
+            try MenuBarHelper.repair()
+        } catch {
+            log.error("Cannot repair the menu bar helper: \(String(describing: error), privacy: .public)")
+        }
+        do throws(DesktopAgentError) {
             try await DesktopAgent.repair()
         } catch {
             log.error("Cannot repair the desktop agent: \(String(describing: error), privacy: .public)")
