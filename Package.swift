@@ -8,6 +8,7 @@ let package = Package(
         .target(name: "LumusCore"),
         .executableTarget(name: "Lumus", dependencies: ["LumusCore"]),
         .executableTarget(name: "LumusAgent", dependencies: ["LumusCore"]),
+        .executableTarget(name: "LumusMenu", dependencies: ["LumusCore"]),
         .executableTarget(name: "lumusctl", dependencies: ["LumusCore"]),
         .testTarget(name: "LumusCoreTests", dependencies: ["LumusCore"]),
     ],

@@ -1,0 +1,122 @@
+import AppKit
+import LumusCore
+import os
+
+@MainActor
+final class StatusMenu: NSObject, NSMenuDelegate {
+    private static let symbolName = "play.rectangle"
+    private static let controlTool = "Contents/MacOS/lumusctl"
+
+    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let switchItem = NSMenuItem()
+    private let log = Logger(subsystem: MenuBarHelper.identifier, category: "menu")
+    private var animation: DesktopAnimation?
+
+    override init() {
+        super.init()
+        switchItem.title = DesktopAnimation.turnedOn.switchTitle
+        switchItem.action = #selector(switchAnimation)
+        switchItem.target = self
+        let openItem = NSMenuItem(title: "Abrir Lumus", action: #selector(openEditor), keyEquivalent: "")
+        openItem.target = self
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        menu.delegate = self
+        menu.addItem(switchItem)
+        menu.addItem(.separator())
+        menu.addItem(openItem)
+        statusItem.menu = menu
+    }
+
+    func show() {
+        statusItem.button?.image = NSImage(systemSymbolName: Self.symbolName, accessibilityDescription: "Lumus")
+    }
+
+    func menuNeedsUpdate(_: NSMenu) {
+        animation = readAnimation()
+        guard let animation else {
+            switchItem.isEnabled = false
+            return
+        }
+        switchItem.title = animation.switchTitle
+        switchItem.isEnabled = animation.canSwitch(applied: appliedWallpaper())
+    }
+
+    @objc private func switchAnimation() {
+        guard let command = animation?.switchCommand, let control = controlProcess(command) else { return }
+        control.terminationHandler = { [log] finished in
+            guard finished.terminationStatus != 0 else { return }
+            log.error("lumusctl \(command.rawValue, privacy: .public) exited with status \(finished.terminationStatus)")
+        }
+        do {
+            try control.run()
+        } catch {
+            let reason = String(describing: error)
+            log.error("Cannot run lumusctl \(command.rawValue, privacy: .public): \(reason, privacy: .public)")
+        }
+    }
+
+    @objc private func openEditor() {
+        guard let editor = Self.lumusApplication else {
+            log.error("The menu bar helper is not inside Lumus.app, so there is no editor to open")
+            return
+        }
+        Task {
+            do {
+                _ = try await NSWorkspace.shared.openApplication(
+                    at: editor, configuration: NSWorkspace.OpenConfiguration(),
+                )
+            } catch {
+                let reason = String(describing: error)
+                log.error("Cannot open \(editor.path, privacy: .public): \(reason, privacy: .public)")
+            }
+        }
+    }
+
+    private func readAnimation() -> DesktopAnimation? {
+        guard let control = controlProcess(.state) else { return nil }
+        let output = Pipe()
+        control.standardOutput = output
+        do {
+            try control.run()
+        } catch {
+            let reason = String(describing: error)
+            log.error("Cannot run lumusctl animation: \(reason, privacy: .public)")
+            return nil
+        }
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        control.waitUntilExit()
+        let animation = String(bytes: data, encoding: .utf8).flatMap(DesktopAnimation.init(controlOutput:))
+        if animation == nil {
+            log.error("lumusctl animation printed no state and exited with status \(control.terminationStatus)")
+        }
+        return animation
+    }
+
+    private func appliedWallpaper() -> AppliedWallpaper? {
+        do {
+            return try AppliedStore(locations: .standard()).current()
+        } catch {
+            log.error("Cannot read the applied wallpaper: \(String(describing: error), privacy: .public)")
+            return nil
+        }
+    }
+
+    private func controlProcess(_ command: AnimationControl) -> Process? {
+        guard let lumus = Self.lumusApplication else {
+            log.error("The menu bar helper is not inside Lumus.app, so there is no lumusctl to run")
+            return nil
+        }
+        let control = Process()
+        control.executableURL = lumus.appending(path: Self.controlTool)
+        control.arguments = [command.rawValue]
+        return control
+    }
+
+    private static var lumusApplication: URL? {
+        sequence(first: Bundle.main.bundleURL.deletingLastPathComponent()) { url in
+            url.path == "/" ? nil : url.deletingLastPathComponent()
+        }
+        .first { $0.pathExtension == "app" }
+    }
+}

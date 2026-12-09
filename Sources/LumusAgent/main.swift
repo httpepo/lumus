@@ -7,10 +7,8 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
     private let player = DesktopPlayer()
     private let store = AppliedStore(locations: .standard())
     private let log = Logger(subsystem: DesktopAgent.label, category: "player")
-    private lazy var menu = StatusMenu()
 
     func applicationDidFinishLaunching(_: Notification) {
-        menu.show()
         DistributedNotificationCenter.default().addObserver(
             self, selector: #selector(wallpaperDidApply), name: DesktopAgent.didApplyNotification, object: nil,
         )
