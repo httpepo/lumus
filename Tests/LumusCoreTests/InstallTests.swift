@@ -272,3 +272,28 @@ struct DesktopAgentHealthTests {
         #expect(health == .awaitingApproval)
     }
 }
+
+struct LaunchServicesEntryTests {
+    @Test func `reads the bundle id and executable LaunchServices registered for a process`() {
+        let program = "/Applications/Lumus.app/Contents/Library/LoginItems/LumusAgent.app/Contents/MacOS/LumusAgent"
+        let output = """
+        [ NULL ]  ASN:0x0-0x21f01ee:\u{0020}
+            bundleID="local.lumus.agent"
+            bundle path=[ NULL ]\u{0020}
+            executable path="\(program)"
+         !cgsConnection !signalled type=[ NULL ]  flavor=[ NULL ]  Version=[ NULL ]  Arch=!!none\u{0020}
+        """
+
+        let entry = LaunchServicesEntry(lsappinfoInfo: output)
+
+        #expect(entry.bundleID == "local.lumus.agent")
+        #expect(entry.executablePath == program)
+    }
+
+    @Test func `reports no identity for a process LaunchServices does not know`() {
+        let entry = LaunchServicesEntry(lsappinfoInfo: "")
+
+        #expect(entry.bundleID == nil)
+        #expect(entry.executablePath == nil)
+    }
+}
