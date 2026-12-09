@@ -182,3 +182,33 @@ struct WallpaperStoreIndexTests {
         return try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: String])
     }
 }
+
+struct LaunchdJobTests {
+    @Test func `reads the running state and pid of the job, not of its endpoints`() {
+        let output = """
+        gui/502/app.wallflow.agent = {
+        \tactive count = 1
+        \tstate = running
+        \tpid = 44072
+        \tendpoints = {
+        \t\t"x" = {
+        \t\t\tstate = active
+        \t\t}
+        \t}
+        }
+        """
+
+        let job = LaunchdJob(launchctlPrint: output)
+
+        #expect(job == LaunchdJob(state: "running", pid: 44072))
+        #expect(job.isRunning)
+    }
+
+    @Test func `reports a missing job as not running`() {
+        let job =
+            LaunchdJob(launchctlPrint: "Could not find service \"app.wallflow.agent\" in domain for user gui: 502")
+
+        #expect(job.isRunning == false)
+        #expect(job.pid == nil)
+    }
+}

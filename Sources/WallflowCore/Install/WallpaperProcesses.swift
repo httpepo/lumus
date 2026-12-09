@@ -37,19 +37,9 @@ enum WallpaperProcesses {
     }
 
     static func pids(named name: String) -> [pid_t] {
-        let output = Pipe()
-        let process = Process()
-        process.executableURL = URL(filePath: "/usr/bin/pgrep")
-        process.arguments = ["-x", name]
-        process.standardOutput = output
-        do {
-            try process.run()
-        } catch {
-            return []
-        }
-        process.waitUntilExit()
-        let text = String(bytes: output.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        return text.split(whereSeparator: \.isNewline).compactMap { pid_t($0) }
+        CommandOutput.run("/usr/bin/pgrep", ["-x", name])
+            .split(whereSeparator: \.isNewline)
+            .compactMap { pid_t($0) }
     }
 
     static func restartWallpaperAgent() async throws(AerialInstallError) {
