@@ -1,6 +1,5 @@
 import AppKit
 import AVFoundation
-import LumusCore
 
 @MainActor
 final class DesktopPlayer {
@@ -8,17 +7,6 @@ final class DesktopPlayer {
     private var looper: AVPlayerLooper?
     private var windows: [NSWindow] = []
     private(set) var video: URL?
-    var playback = PlaybackState.playing {
-        didSet { applyPlayback() }
-    }
-
-    var rate: Float {
-        player.rate
-    }
-
-    var seconds: Double {
-        player.currentTime().seconds
-    }
 
     init() {
         player.isMuted = true
@@ -30,7 +18,7 @@ final class DesktopPlayer {
         self.video = video
         looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: video))
         showOnAllScreens()
-        applyPlayback()
+        player.play()
     }
 
     func stop() {
@@ -48,11 +36,8 @@ final class DesktopPlayer {
         windows = NSScreen.screens.map(makeWindow(for:))
     }
 
-    func applyPlayback() {
-        switch playback {
-        case .playing: player.play()
-        case .paused: player.pause()
-        }
+    func continuePlaying() {
+        player.play()
     }
 
     private func makeWindow(for screen: NSScreen) -> NSWindow {

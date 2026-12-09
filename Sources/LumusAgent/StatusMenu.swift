@@ -4,32 +4,22 @@ import os
 
 @MainActor
 final class StatusMenu: NSObject {
+    private static let symbolName = "play.rectangle"
+
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    private let toggleItem = NSMenuItem()
-    private let onToggle: @MainActor () -> Void
     private let log = Logger(subsystem: DesktopAgent.label, category: "menu")
 
-    init(onToggle: @escaping @MainActor () -> Void) {
-        self.onToggle = onToggle
+    override init() {
         super.init()
-        toggleItem.target = self
-        toggleItem.action = #selector(toggle)
         let openItem = NSMenuItem(title: "Abrir Lumus", action: #selector(openEditor), keyEquivalent: "")
         openItem.target = self
         let menu = NSMenu()
-        menu.addItem(toggleItem)
-        menu.addItem(.separator())
         menu.addItem(openItem)
         statusItem.menu = menu
     }
 
-    func show(_ state: PlaybackState) {
-        toggleItem.title = state.toggleTitle
-        statusItem.button?.image = NSImage(systemSymbolName: state.symbolName, accessibilityDescription: "Lumus")
-    }
-
-    @objc private func toggle() {
-        onToggle()
+    func show() {
+        statusItem.button?.image = NSImage(systemSymbolName: Self.symbolName, accessibilityDescription: "Lumus")
     }
 
     @objc private func openEditor() {
@@ -54,14 +44,5 @@ final class StatusMenu: NSObject {
             url.path == "/" ? nil : url.deletingLastPathComponent()
         }
         .first { $0.pathExtension == "app" }
-    }
-}
-
-private extension PlaybackState {
-    var symbolName: String {
-        switch self {
-        case .playing: "play.rectangle"
-        case .paused: "pause.rectangle"
-        }
     }
 }

@@ -61,7 +61,6 @@ public struct LumusStatus: Sendable {
     public let lines: [String]
 
     public static func gather(
-        playback: PlaybackState?,
         locations: LumusLocations = .standard(),
         system: SystemWallpaperLocations = .standard(),
     ) -> LumusStatus {
@@ -69,7 +68,6 @@ public struct LumusStatus: Sendable {
         let applied = try? AppliedStore(locations: locations).current()
         lines.append(contentsOf: appliedLines(applied))
         lines.append(contentsOf: agentLines())
-        lines.append("desktop agent playback: \(playback?.rawValue ?? "no answer")")
         guard let applied else { return LumusStatus(lines: lines) }
         let assetID = applied.id.uuidString
         lines.append(contentsOf: storeIndexLines(assetID: assetID, system: system))

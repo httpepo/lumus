@@ -12,7 +12,6 @@ struct EditorView: View {
     let onNewWallpaper: () -> Void
     @State private var isEditingHeadline = false
     @State private var isApplySheetPresented = false
-    @State private var playback = PlaybackModel()
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -35,7 +34,6 @@ struct EditorView: View {
         .sheet(isPresented: $isApplySheetPresented) {
             ApplySheet(design: model.design)
         }
-        .task { await playback.follow() }
     }
 
     @ToolbarContentBuilder
@@ -43,9 +41,6 @@ struct EditorView: View {
         ToolbarItem(placement: .navigation) {
             Button("Novo wallpaper", systemImage: "plus", action: onNewWallpaper)
                 .help("Escolher outro estilo")
-        }
-        ToolbarItem(placement: .primaryAction) {
-            PlaybackButton(model: playback)
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Aplicar") { isApplySheetPresented = true }
