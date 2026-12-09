@@ -73,6 +73,7 @@ public struct LumusStatus: Sendable {
         let applied = try? AppliedStore(locations: locations).current()
         lines.append(contentsOf: appliedLines(applied))
         lines.append(contentsOf: agentLines())
+        lines.append(contentsOf: menuBarHelperLines())
         guard let applied else { return LumusStatus(lines: lines) }
         let assetID = applied.id.uuidString
         lines.append(contentsOf: storeIndexLines(assetID: assetID, system: system))
@@ -93,13 +94,25 @@ public struct LumusStatus: Sendable {
 
     private static func agentLines() -> [String] {
         let job = LaunchdJob.desktopAgent()
-        let launchd = job.isRunning ? "running, pid \(job.pid ?? 0)" : "not running (state \(job.state ?? "absent"))"
         return [
             "desktop animation: \(DesktopAgent.animation.rawValue)",
             "desktop agent registration: \(DesktopAgent.registrationStatus.rawValue)",
-            "desktop agent launchd: \(launchd)",
+            "desktop agent launchd: \(launchdLine(job))",
             "desktop agent LaunchServices: \(launchServicesLine(job))",
         ]
+    }
+
+    private static func menuBarHelperLines() -> [String] {
+        let job = LaunchdJob.menuBarHelper()
+        return [
+            "menu bar helper registration: \(MenuBarHelper.registrationStatus.rawValue)",
+            "menu bar helper launchd: \(launchdLine(job))",
+            "menu bar helper LaunchServices: \(launchServicesLine(job))",
+        ]
+    }
+
+    private static func launchdLine(_ job: LaunchdJob) -> String {
+        job.isRunning ? "running, pid \(job.pid ?? 0)" : "not running (state \(job.state ?? "absent"))"
     }
 
     private static func launchServicesLine(_ job: LaunchdJob) -> String {

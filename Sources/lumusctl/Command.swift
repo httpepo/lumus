@@ -25,6 +25,7 @@ enum UsageError: Error, CustomStringConvertible {
           lumusctl apply [--preset NAME] [--text TEXT] [--targets desktop,lockScreen,screenSaver]
           lumusctl status
           lumusctl repair-agent
+          lumusctl animation
           lumusctl stop
           lumusctl start
         """
@@ -49,6 +50,7 @@ enum Command {
     case apply(DesignRequest, targets: Set<ApplyTarget>)
     case status
     case repairAgent
+    case animation
     case stop
     case start
 
@@ -71,9 +73,11 @@ enum Command {
             return .status
         case "repair-agent":
             return .repairAgent
-        case "stop":
+        case AnimationControl.state.rawValue:
+            return .animation
+        case AnimationControl.stop.rawValue:
             return .stop
-        case "start":
+        case AnimationControl.start.rawValue:
             return .start
         default:
             throw .unknownCommand(name)

@@ -54,8 +54,9 @@ func runStatus() {
     LumusStatus.gather().lines.forEach { print($0) }
 }
 
-func runRepairAgent() async throws(DesktopAgentError) {
+func runRepairAgent() async throws {
     defer { runStatus() }
+    try MenuBarHelper.repair()
     try await DesktopAgent.repair()
 }
 
@@ -77,6 +78,8 @@ do {
         runStatus()
     case .repairAgent:
         try await runRepairAgent()
+    case .animation:
+        print(DesktopAgent.animation.rawValue)
     case .stop:
         try DesktopAgent.stop()
         await waitForDesktopAgent(toBeRunning: false)
