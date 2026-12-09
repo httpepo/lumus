@@ -25,6 +25,8 @@ enum UsageError: Error, CustomStringConvertible {
           lumusctl apply [--preset NAME] [--text TEXT] [--targets desktop,lockScreen,screenSaver]
           lumusctl status
           lumusctl repair-agent
+          lumusctl pause
+          lumusctl resume
         """
     }
 
@@ -47,6 +49,7 @@ enum Command {
     case apply(DesignRequest, targets: Set<ApplyTarget>)
     case status
     case repairAgent
+    case playback(PlaybackRequest)
 
     private static let defaultTargets: Set<ApplyTarget> = [.desktop, .lockScreen]
     private static let defaultExportFolder = "lumus-export"
@@ -67,6 +70,10 @@ enum Command {
             return .status
         case "repair-agent":
             return .repairAgent
+        case "pause":
+            return .playback(.pause)
+        case "resume":
+            return .playback(.resume)
         default:
             throw .unknownCommand(name)
         }

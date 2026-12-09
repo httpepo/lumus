@@ -50,13 +50,28 @@ func waitForDesktopAgent() async {
     }
 }
 
-func runStatus() {
-    LumusStatus.gather().lines.forEach { print($0) }
+func runStatus() async {
+    let playback = await PlaybackChannel.send(.report)
+    LumusStatus.gather(playback: playback).lines.forEach { print($0) }
 }
 
 func runRepairAgent() async throws(DesktopAgentError) {
-    defer { runStatus() }
-    try await DesktopAgent.repair()
+    do {
+        try await DesktopAgent.repair()
+    } catch {
+        await runStatus()
+        throw error
+    }
+    await runStatus()
+}
+
+func runPlayback(_ request: PlaybackRequest) async -> Bool {
+    guard let state = await PlaybackChannel.send(request) else {
+        printError("error: the desktop agent did not answer within \(PlaybackChannel.answerTimeout)")
+        return false
+    }
+    print("desktop playback: \(state.rawValue)")
+    return true
 }
 
 do {
@@ -69,14 +84,18 @@ do {
             await waitForDesktopAgent()
         }
         print("")
-        runStatus()
+        await runStatus()
         if !succeeded {
             exit(ExitCode.failure)
         }
     case .status:
-        runStatus()
+        await runStatus()
     case .repairAgent:
         try await runRepairAgent()
+    case let .playback(request):
+        if await !runPlayback(request) {
+            exit(ExitCode.failure)
+        }
     }
 } catch let error as UsageError {
     printError(error.description)
