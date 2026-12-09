@@ -8,20 +8,13 @@ public enum DesktopAgentError: Error, Equatable, Sendable {
     case registrationFailed(String)
 }
 
-public enum DesktopAgentRegistrationStatus: String, Sendable {
-    case enabled
-    case notRegistered
-    case requiresApproval
-    case notFound
-}
-
 enum DesktopAgentHealth: Equatable, Sendable {
     case off
     case awaitingApproval
     case healthy
     case stale
 
-    init(registration: DesktopAgentRegistrationStatus, runningProgram: URL?, expectedProgram: URL) {
+    init(registration: ServiceRegistrationStatus, runningProgram: URL?, expectedProgram: URL) {
         switch registration {
         case .notRegistered, .notFound:
             self = .off
@@ -51,14 +44,8 @@ public enum DesktopAgent {
         "\(label).plist"
     }
 
-    public static var registrationStatus: DesktopAgentRegistrationStatus {
-        switch service.status {
-        case .enabled: .enabled
-        case .requiresApproval: .requiresApproval
-        case .notFound: .notFound
-        case .notRegistered: .notRegistered
-        @unknown default: .notFound
-        }
+    public static var registrationStatus: ServiceRegistrationStatus {
+        ServiceRegistrationStatus(service.status)
     }
 
     public static var animation: DesktopAnimation {

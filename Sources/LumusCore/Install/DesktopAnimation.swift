@@ -2,7 +2,7 @@ public enum DesktopAnimation: String, Sendable {
     case turnedOn = "on"
     case turnedOff = "off"
 
-    public init(registration: DesktopAgentRegistrationStatus) {
+    public init(registration: ServiceRegistrationStatus) {
         switch registration {
         case .enabled, .requiresApproval: self = .turnedOn
         case .notRegistered, .notFound: self = .turnedOff

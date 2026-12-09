@@ -255,9 +255,9 @@ struct DesktopAgentHealthTests {
         #expect(health == .stale)
     }
 
-    @Test(arguments: [DesktopAgentRegistrationStatus.notRegistered, .notFound])
+    @Test(arguments: [ServiceRegistrationStatus.notRegistered, .notFound])
     func `an agent the operator turned off stays off for the repair, even while its process still runs`(
-        registration: DesktopAgentRegistrationStatus,
+        registration: ServiceRegistrationStatus,
     ) {
         for runningProgram in [nil, expectedProgram] {
             let health = DesktopAgentHealth(
@@ -278,13 +278,13 @@ struct DesktopAgentHealthTests {
 }
 
 struct DesktopAnimationTests {
-    @Test(arguments: [DesktopAgentRegistrationStatus.enabled, .requiresApproval])
-    func `a registered agent means the animation is on`(registration: DesktopAgentRegistrationStatus) {
+    @Test(arguments: [ServiceRegistrationStatus.enabled, .requiresApproval])
+    func `a registered agent means the animation is on`(registration: ServiceRegistrationStatus) {
         #expect(DesktopAnimation(registration: registration) == .turnedOn)
     }
 
-    @Test(arguments: [DesktopAgentRegistrationStatus.notRegistered, .notFound])
-    func `an unregistered agent means the animation is off`(registration: DesktopAgentRegistrationStatus) {
+    @Test(arguments: [ServiceRegistrationStatus.notRegistered, .notFound])
+    func `an unregistered agent means the animation is off`(registration: ServiceRegistrationStatus) {
         #expect(DesktopAnimation(registration: registration) == .turnedOff)
     }
 
