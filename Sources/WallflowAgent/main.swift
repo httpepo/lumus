@@ -45,7 +45,7 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
             return
         }
         guard player.video != wallpaper.video else { return }
-        log.info("Playing \(wallpaper.id.uuidString, privacy: .public)")
+        log.notice("Playing \(wallpaper.id.uuidString, privacy: .public)")
         player.play(wallpaper.video)
     }
 }

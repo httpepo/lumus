@@ -32,6 +32,10 @@ public enum DesktopAgent {
         }
     }
 
+    public static var isRunning: Bool {
+        LaunchdJob.desktopAgent().isRunning
+    }
+
     public static func start() throws(DesktopAgentError) {
         switch registrationStatus {
         case .enabled:

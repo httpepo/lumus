@@ -1,6 +1,11 @@
 import Foundation
 import WallflowCore
 
+enum AgentSpawnWait {
+    static let timeout = Duration.seconds(5)
+    static let pollInterval = Duration.milliseconds(200)
+}
+
 enum ExitCode {
     static let failure: Int32 = 1
     static let usage: Int32 = 2
@@ -37,6 +42,14 @@ func runApply(_ request: DesignRequest, targets: Set<ApplyTarget>) async throws 
     return final == .done
 }
 
+func waitForDesktopAgent() async {
+    let clock = ContinuousClock()
+    let deadline = clock.now.advanced(by: AgentSpawnWait.timeout)
+    while clock.now < deadline, !DesktopAgent.isRunning {
+        try? await Task.sleep(for: AgentSpawnWait.pollInterval)
+    }
+}
+
 func runStatus() {
     WallflowStatus.gather().lines.forEach { print($0) }
 }
@@ -47,6 +60,9 @@ do {
         try await runExport(request, size: size, folder: folder)
     case let .apply(request, targets):
         let succeeded = try await runApply(request, targets: targets)
+        if targets.contains(.desktop) {
+            await waitForDesktopAgent()
+        }
         print("")
         runStatus()
         if !succeeded {
