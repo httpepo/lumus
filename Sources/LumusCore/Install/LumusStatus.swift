@@ -1,0 +1,156 @@
+import Foundation
+
+public struct LaunchdJob: Sendable, Equatable {
+    public let state: String?
+    public let pid: Int?
+
+    public init(state: String?, pid: Int?) {
+        self.state = state
+        self.pid = pid
+    }
+
+    public init(launchctlPrint output: String) {
+        let topLevel = output.split(whereSeparator: \.isNewline)
+            .filter { $0.hasPrefix("\t") && !$0.hasPrefix("\t\t") }
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        func value(_ key: String) -> String? {
+            topLevel.first { $0.hasPrefix("\(key) = ") }.map { String($0.dropFirst(key.count + 3)) }
+        }
+        self.init(state: value("state"), pid: value("pid").flatMap { Int($0) })
+    }
+
+    public var isRunning: Bool {
+        state == "running" && pid != nil
+    }
+
+    static func desktopAgent() -> LaunchdJob {
+        LaunchdJob(launchctlPrint: CommandOutput.run(
+            "/bin/launchctl",
+            ["print", "gui/\(getuid())/\(DesktopAgent.label)"],
+        ))
+    }
+}
+
+public struct LumusStatus: Sendable {
+    private static let selectionLogLine = "Selected aerial ids did change"
+    private static let logWindow = "2h"
+
+    public let lines: [String]
+
+    public static func gather(
+        locations: LumusLocations = .standard(),
+        system: SystemWallpaperLocations = .standard(),
+    ) -> LumusStatus {
+        var lines: [String] = []
+        let applied = try? AppliedStore(locations: locations).current()
+        lines.append(contentsOf: appliedLines(applied))
+        lines.append(contentsOf: agentLines())
+        guard let applied else { return LumusStatus(lines: lines) }
+        let assetID = applied.id.uuidString
+        lines.append(contentsOf: storeIndexLines(assetID: assetID, system: system))
+        lines.append(contentsOf: catalogLines(assetID: assetID, system: system))
+        lines.append(contentsOf: aerialFileLines(assetID: assetID, system: system))
+        lines.append(contentsOf: extensionLogLines(assetID: assetID))
+        return LumusStatus(lines: lines)
+    }
+
+    private static func appliedLines(_ applied: AppliedWallpaper?) -> [String] {
+        guard let applied else { return ["applied: none"] }
+        let movie = (try? MovieInspection(url: applied.video)).map { inspection in
+            "hevc \(yes(inspection.isHEVC)), tscl+tsas \(yes(inspection.hasTemporalLayerGroups)), "
+                + "frames \(inspection.frameCount)"
+        } ?? "unreadable"
+        return ["applied: \(applied.id.uuidString)", "applied video: \(applied.video.path) (\(movie))"]
+    }
+
+    private static func agentLines() -> [String] {
+        let job = LaunchdJob.desktopAgent()
+        let launchd = job.isRunning ? "running, pid \(job.pid ?? 0)" : "not running (state \(job.state ?? "absent"))"
+        return [
+            "desktop agent registration: \(DesktopAgent.registrationStatus.rawValue)",
+            "desktop agent launchd: \(launchd)",
+        ]
+    }
+
+    private static func storeIndexLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
+        guard let index = try? Data(contentsOf: system.storeIndex) else { return ["index: unreadable"] }
+        let desktop = WallpaperStoreIndex.selectedAerialID(for: .desktop, in: index)
+        let idle = WallpaperStoreIndex.selectedAerialID(for: .idle, in: index)
+        return [
+            "index desktop aerial: \(desktop ?? "none") (Lumus selected \(yes(desktop == assetID)))",
+            "index screen saver aerial: \(idle ?? "none")",
+        ]
+    }
+
+    private static func catalogLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
+        let builtIn = catalogVersion(at: system.builtInCatalog)
+        guard let catalog = try? Data(contentsOf: system.catalog) else { return ["catalog: missing"] }
+        let owned = AerialCatalog.ownedAssets(in: catalog).map(\.id)
+        let version = catalogVersion(at: system.catalog)
+        let present = yes(owned.contains(assetID))
+        return [
+            "catalog version: \(version.map(String.init) ?? "?") (built-in \(builtIn.map(String.init) ?? "?"))",
+            "catalog Lumus assets: \(owned.joined(separator: ", ")) (current present \(present))",
+        ]
+    }
+
+    private static func aerialFileLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
+        [system.video(assetID: assetID), system.thumbnail(id: assetID)].map { file in
+            let exists = FileManager.default.fileExists(atPath: file.path)
+            let sourceMatches = ExtendedAttributes.read("SourceURL", from: file) == file.absoluteString
+            let etag = ExtendedAttributes.read("LastETag", from: file) ?? "none"
+            return "aerial file \(file.lastPathComponent): present \(yes(exists)), SourceURL \(yes(sourceMatches)), "
+                + "LastETag \(etag)"
+        }
+    }
+
+    private static func extensionLogLines(assetID: String) -> [String] {
+        let predicate = "process == \"\(WallpaperProcesses.aerialsExtension)\" AND eventMessage CONTAINS \"\(assetID)\""
+        let output = CommandOutput.run(
+            "/usr/bin/log",
+            ["show", "--last", logWindow, "--style", "compact", "--predicate", predicate],
+        )
+        let matches = output.split(whereSeparator: \.isNewline).filter { $0.contains(assetID) }
+        if let selection = matches.last(where: { $0.contains(selectionLogLine) }) {
+            return ["extension log: \(selection)"]
+        }
+        guard let latest = matches.last else {
+            return ["extension log: no line mentions \(assetID) in the last \(logWindow)"]
+        }
+        return [
+            "extension log: no '\(selectionLogLine)' line for \(assetID) in the last \(logWindow)",
+            "extension log latest: \(latest)",
+        ]
+    }
+
+    private static func catalogVersion(at url: URL) -> Int? {
+        guard
+            let data = try? Data(contentsOf: url),
+            let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        else { return nil }
+        return root["version"] as? Int
+    }
+
+    private static func yes(_ condition: Bool) -> String {
+        condition ? "yes" : "no"
+    }
+}
+
+enum CommandOutput {
+    static func run(_ executable: String, _ arguments: [String]) -> String {
+        let output = Pipe()
+        let process = Process()
+        process.executableURL = URL(filePath: executable)
+        process.arguments = arguments
+        process.standardOutput = output
+        process.standardError = output
+        do {
+            try process.run()
+        } catch {
+            return "failed to run \(executable): \(error.localizedDescription)"
+        }
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        return String(bytes: data, encoding: .utf8) ?? ""
+    }
+}

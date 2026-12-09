@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>pt-BR</string>
 	<key>CFBundleExecutable</key>
-	<string>Wallflow</string>
+	<string>Lumus</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.wallflow</string>
+	<string>local.lumus.app</string>
 	<key>CFBundleName</key>
-	<string>Wallflow</string>
+	<string>Lumus</string>
 	<key>CFBundleDisplayName</key>
-	<string>Wallflow</string>
+	<string>Lumus</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

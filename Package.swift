@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "Wallflow",
+    name: "Lumus",
     platforms: [.macOS(.v26)],
     targets: [
-        .target(name: "WallflowCore"),
-        .executableTarget(name: "Wallflow", dependencies: ["WallflowCore"]),
-        .executableTarget(name: "WallflowAgent", dependencies: ["WallflowCore"]),
-        .executableTarget(name: "wallflowctl", dependencies: ["WallflowCore"]),
-        .testTarget(name: "WallflowCoreTests", dependencies: ["WallflowCore"]),
+        .target(name: "LumusCore"),
+        .executableTarget(name: "Lumus", dependencies: ["LumusCore"]),
+        .executableTarget(name: "LumusAgent", dependencies: ["LumusCore"]),
+        .executableTarget(name: "lumusctl", dependencies: ["LumusCore"]),
+        .testTarget(name: "LumusCoreTests", dependencies: ["LumusCore"]),
     ],
     swiftLanguageModes: [.v6],
 )
