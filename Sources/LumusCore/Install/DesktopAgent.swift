@@ -38,20 +38,34 @@ public enum DesktopAgent {
 
     public static func start() throws(DesktopAgentError) {
         switch registrationStatus {
+        case .enabled where isRunning:
+            announceNewWallpaper()
+            return
         case .enabled:
-            break
+            try reregister()
         case .notRegistered, .notFound:
-            do {
-                try service.register()
-            } catch {
-                throw registrationStatus == .notFound ? .notFoundInBundle :
-                    .registrationFailed(error.localizedDescription)
-            }
+            try register()
         case .requiresApproval:
             throw .requiresApproval
         }
         guard registrationStatus == .enabled else { throw .requiresApproval }
-        announceNewWallpaper()
+    }
+
+    private static func reregister() throws(DesktopAgentError) {
+        do {
+            try service.unregister()
+        } catch {
+            throw .registrationFailed(error.localizedDescription)
+        }
+        try register()
+    }
+
+    private static func register() throws(DesktopAgentError) {
+        do {
+            try service.register()
+        } catch {
+            throw registrationStatus == .notFound ? .notFoundInBundle : .registrationFailed(error.localizedDescription)
+        }
     }
 
     public static func announceNewWallpaper() {
