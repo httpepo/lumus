@@ -277,6 +277,29 @@ struct DesktopAgentHealthTests {
     }
 }
 
+struct MenuBarHelperRepairTests {
+    @Test(arguments: [ServiceRegistrationStatus.notRegistered, .notFound])
+    func `a menu bar helper without registration gets registered`(registration: ServiceRegistrationStatus) {
+        for isRunning in [false, true] {
+            #expect(MenuBarHelperRepair(registration: registration, isRunning: isRunning) == .register)
+        }
+    }
+
+    @Test func `a registered menu bar helper that is not running gets restarted`() {
+        #expect(MenuBarHelperRepair(registration: .enabled, isRunning: false) == .restart)
+    }
+
+    @Test func `a running menu bar helper is left alone`() {
+        #expect(MenuBarHelperRepair(registration: .enabled, isRunning: true) == .leave)
+    }
+
+    @Test func `a menu bar helper switched off in System Settings stays off`() {
+        for isRunning in [false, true] {
+            #expect(MenuBarHelperRepair(registration: .requiresApproval, isRunning: isRunning) == .leave)
+        }
+    }
+}
+
 struct DesktopAnimationTests {
     @Test(arguments: [ServiceRegistrationStatus.enabled, .requiresApproval])
     func `a registered agent means the animation is on`(registration: ServiceRegistrationStatus) {
