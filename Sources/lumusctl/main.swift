@@ -54,6 +54,11 @@ func runStatus() {
     LumusStatus.gather().lines.forEach { print($0) }
 }
 
+func runRepairAgent() async throws(DesktopAgentError) {
+    defer { runStatus() }
+    try await DesktopAgent.repair()
+}
+
 do {
     switch try Command.parse(Array(CommandLine.arguments.dropFirst())) {
     case let .export(request, size, folder):
@@ -70,6 +75,8 @@ do {
         }
     case .status:
         runStatus()
+    case .repairAgent:
+        try await runRepairAgent()
     }
 } catch let error as UsageError {
     printError(error.description)
