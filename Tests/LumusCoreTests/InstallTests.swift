@@ -256,12 +256,16 @@ struct DesktopAgentHealthTests {
     }
 
     @Test(arguments: [DesktopAgentRegistrationStatus.notRegistered, .notFound])
-    func `an agent that was never registered is unregistered`(registration: DesktopAgentRegistrationStatus) {
-        let health = DesktopAgentHealth(
-            registration: registration, runningProgram: nil, expectedProgram: expectedProgram,
-        )
+    func `an agent the operator turned off stays off for the repair, even while its process still runs`(
+        registration: DesktopAgentRegistrationStatus,
+    ) {
+        for runningProgram in [nil, expectedProgram] {
+            let health = DesktopAgentHealth(
+                registration: registration, runningProgram: runningProgram, expectedProgram: expectedProgram,
+            )
 
-        #expect(health == .unregistered)
+            #expect(health == .off)
+        }
     }
 
     @Test func `an agent switched off in System Settings awaits approval`() {
@@ -270,6 +274,34 @@ struct DesktopAgentHealthTests {
         )
 
         #expect(health == .awaitingApproval)
+    }
+}
+
+struct DesktopAnimationTests {
+    @Test(arguments: [DesktopAgentRegistrationStatus.enabled, .requiresApproval])
+    func `a registered agent means the animation is on`(registration: DesktopAgentRegistrationStatus) {
+        #expect(DesktopAnimation(registration: registration) == .turnedOn)
+    }
+
+    @Test(arguments: [DesktopAgentRegistrationStatus.notRegistered, .notFound])
+    func `an unregistered agent means the animation is off`(registration: DesktopAgentRegistrationStatus) {
+        #expect(DesktopAnimation(registration: registration) == .turnedOff)
+    }
+
+    @Test func `the switch names the action it takes`() {
+        #expect(DesktopAnimation.turnedOn.switchTitle == "Desligar animação da mesa")
+        #expect(DesktopAnimation.turnedOff.switchTitle == "Ligar animação da mesa")
+    }
+
+    @Test func `turning the animation off needs no applied wallpaper`() {
+        #expect(DesktopAnimation.turnedOn.canSwitch(applied: nil))
+    }
+
+    @Test func `turning the animation on needs an applied wallpaper`() {
+        let applied = AppliedWallpaper(id: UUID(), folder: URL(filePath: "/Users/me/Library/Application Support/Lumus"))
+
+        #expect(DesktopAnimation.turnedOff.canSwitch(applied: applied))
+        #expect(DesktopAnimation.turnedOff.canSwitch(applied: nil) == false)
     }
 }
 
