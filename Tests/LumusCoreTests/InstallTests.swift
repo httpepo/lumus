@@ -212,3 +212,63 @@ struct LaunchdJobTests {
         #expect(job.pid == nil)
     }
 }
+
+struct DesktopAgentHealthTests {
+    private let app = URL(filePath: "/Applications/Lumus.app")
+
+    private var expectedProgram: URL {
+        app.appending(path: "Contents/Library/LoginItems/LumusAgent.app/Contents/MacOS/LumusAgent")
+    }
+
+    @Test func `an enabled agent running the program this bundle expects is healthy`() {
+        let health = DesktopAgentHealth(
+            registration: .enabled, runningProgram: expectedProgram, expectedProgram: expectedProgram,
+        )
+
+        #expect(health == .healthy)
+    }
+
+    @Test func `an enabled agent that is not running is stale`() {
+        let health = DesktopAgentHealth(registration: .enabled, runningProgram: nil, expectedProgram: expectedProgram)
+
+        #expect(health == .stale)
+    }
+
+    @Test func `an agent running the bare executable of the old layout is stale`() {
+        let oldProgram = app.appending(path: "Contents/MacOS/LumusAgent")
+
+        let health = DesktopAgentHealth(
+            registration: .enabled, runningProgram: oldProgram, expectedProgram: expectedProgram,
+        )
+
+        #expect(health == .stale)
+    }
+
+    @Test func `an agent running from another copy of the app is stale`() {
+        let otherCopy = URL(filePath: "/Users/me/Downloads/Lumus.app")
+            .appending(path: "Contents/Library/LoginItems/LumusAgent.app/Contents/MacOS/LumusAgent")
+
+        let health = DesktopAgentHealth(
+            registration: .enabled, runningProgram: otherCopy, expectedProgram: expectedProgram,
+        )
+
+        #expect(health == .stale)
+    }
+
+    @Test(arguments: [DesktopAgentRegistrationStatus.notRegistered, .notFound])
+    func `an agent that was never registered is unregistered`(registration: DesktopAgentRegistrationStatus) {
+        let health = DesktopAgentHealth(
+            registration: registration, runningProgram: nil, expectedProgram: expectedProgram,
+        )
+
+        #expect(health == .unregistered)
+    }
+
+    @Test func `an agent switched off in System Settings awaits approval`() {
+        let health = DesktopAgentHealth(
+            registration: .requiresApproval, runningProgram: nil, expectedProgram: expectedProgram,
+        )
+
+        #expect(health == .awaitingApproval)
+    }
+}
