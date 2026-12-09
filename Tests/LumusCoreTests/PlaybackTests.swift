@@ -38,6 +38,44 @@ struct PlaybackStateTests {
     }
 }
 
+struct PlaybackStoreTests {
+    private let root = FileManager.default.temporaryDirectory.appending(path: "lumus-tests-\(UUID().uuidString)")
+
+    @Test func `plays when no state was saved yet`() throws {
+        let store = PlaybackStore(locations: LumusLocations(root: root))
+
+        #expect(try store.load() == .playing)
+    }
+
+    @Test(arguments: PlaybackState.allCases)
+    func `reads back the last saved state`(state: PlaybackState) throws {
+        let store = PlaybackStore(locations: LumusLocations(root: root))
+        try store.save(state.applying(state.toggleRequest))
+
+        try store.save(state)
+
+        #expect(try store.load() == state)
+    }
+
+    @Test func `keeps the saved state for a new store on the same folder`() throws {
+        try PlaybackStore(locations: LumusLocations(root: root)).save(.paused)
+
+        let reopened = PlaybackStore(locations: LumusLocations(root: root))
+
+        #expect(try reopened.load() == .paused)
+    }
+
+    @Test func `rejects a corrupt state file`() throws {
+        let locations = LumusLocations(root: root)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try Data("not json".utf8).write(to: locations.playback)
+
+        #expect(throws: PlaybackStoreError.self) {
+            try PlaybackStore(locations: locations).load()
+        }
+    }
+}
+
 struct PlaybackChannelTests {
     @Test func `reads the request a notification carries`() {
         let notification = Notification(name: PlaybackChannel.requestNotification, object: "pause")
