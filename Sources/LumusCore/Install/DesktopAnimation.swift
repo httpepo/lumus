@@ -1,3 +1,11 @@
+import Foundation
+
+public enum AnimationControl: String, Sendable {
+    case state = "animation"
+    case stop
+    case start
+}
+
 public enum DesktopAnimation: String, Sendable {
     case turnedOn = "on"
     case turnedOff = "off"
@@ -9,10 +17,21 @@ public enum DesktopAnimation: String, Sendable {
         }
     }
 
+    public init?(controlOutput: String) {
+        self.init(rawValue: controlOutput.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
     public var switchTitle: String {
         switch self {
         case .turnedOn: "Desligar animação da mesa"
         case .turnedOff: "Ligar animação da mesa"
+        }
+    }
+
+    public var switchCommand: AnimationControl {
+        switch self {
+        case .turnedOn: .stop
+        case .turnedOff: .start
         }
     }
 
