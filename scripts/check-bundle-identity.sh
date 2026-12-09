@@ -10,6 +10,10 @@ plist_value() {
   plutil -extract "$2" raw "$1" 2>/dev/null || echo none
 }
 
+signing_team() {
+  codesign --display --verbose=2 "$1" 2>&1 | sed -n 's/^TeamIdentifier=//p'
+}
+
 for job in "$APP"/Contents/Library/LaunchAgents/*.plist; do
   label="$(plist_value "$job" Label)"
   program="$(plist_value "$job" BundleProgram)"
@@ -17,6 +21,7 @@ for job in "$APP"/Contents/Library/LaunchAgents/*.plist; do
   owner="${owner%/Contents/MacOS/*}"
   owner_id="$(plist_value "$owner/Contents/Info.plist" CFBundleIdentifier)"
   background="$(plist_value "$owner/Contents/Info.plist" LSUIElement)"
+  team="$(signing_team "$owner")"
   if [[ ! -x "$APP/$program" ]]; then
     print -u2 "FAIL $label: $program is not an executable in $APP"
     failures=$((failures + 1))
@@ -26,8 +31,11 @@ for job in "$APP"/Contents/Library/LaunchAgents/*.plist; do
   elif [[ "$background" != "true" ]]; then
     print -u2 "FAIL $label: bundle $owner_id lacks LSUIElement true"
     failures=$((failures + 1))
+  elif [[ -z "$team" || "$team" == "not set" ]]; then
+    print -u2 "FAIL $label: bundle $owner_id is signed ad hoc, so SMAppService pins the job to one cdhash and the next build exits 78 (EX_CONFIG)"
+    failures=$((failures + 1))
   else
-    print "ok $label: $program runs as $owner_id"
+    print "ok $label: $program runs as $owner_id, signed by team $team"
   fi
 done
 
