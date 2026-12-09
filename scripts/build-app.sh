@@ -5,6 +5,12 @@ ROOT="${0:A:h:h}"
 APP="$ROOT/build/Lumus.app"
 CONTENTS="$APP/Contents"
 AGENT="$CONTENTS/Library/LoginItems/LumusAgent.app"
+IDENTITY="$(security find-identity -v -p codesigning | awk '/"Apple Development: / { print $2; exit }')"
+
+if [[ -z "$IDENTITY" ]]; then
+  print -u2 "no Apple Development signing identity in the keychain: SMAppService pins an ad hoc agent to one cdhash"
+  exit 1
+fi
 
 swift build -c release --package-path "$ROOT"
 BIN="$(swift build -c release --package-path "$ROOT" --show-bin-path)"
@@ -16,9 +22,9 @@ cp "$ROOT/Bundle/local.lumus.agent.plist" "$CONTENTS/Library/LaunchAgents/"
 cp "$ROOT/Bundle/LumusAgent-Info.plist" "$AGENT/Contents/Info.plist"
 cp "$BIN/LumusAgent" "$AGENT/Contents/MacOS/"
 cp "$BIN/Lumus" "$BIN/lumusctl" "$CONTENTS/MacOS/"
-codesign --force --sign - "$AGENT"
-codesign --force --sign - --identifier local.lumus.ctl "$CONTENTS/MacOS/lumusctl"
-codesign --force --sign - "$APP"
+codesign --force --timestamp=none --sign "$IDENTITY" "$AGENT"
+codesign --force --timestamp=none --sign "$IDENTITY" --identifier local.lumus.ctl "$CONTENTS/MacOS/lumusctl"
+codesign --force --timestamp=none --sign "$IDENTITY" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 "$ROOT/scripts/check-bundle-identity.sh" "$APP"
 echo "built $APP"
