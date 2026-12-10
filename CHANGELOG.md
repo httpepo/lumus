@@ -16,8 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The lock screen aerial of a light and dark wallpaper carries a light and a dark variant.
 - `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 - A Quit item (⌘Q) at the bottom of the menu bar menu, and `lumusctl quit`. They quit the editor after it saves the wallpaper being edited and end the desktop agent and the menu bar icon. Lumus comes back at the next login or when you open it.
-- A "+" in the home screen toolbar (⌘N) and a "Novo wallpaper" card at the start of "Meus wallpapers". Both create a wallpaper in the Slide style and open it in the editor, and the card also shows when the library is empty.
-- The interface in English and Brazilian Portuguese, in the app and in the menu bar icon. Lumus uses the language of macOS, and System Settings > General > Language & Region can give Lumus a language of its own, which the menu bar icon also uses from its next start. A Mac whose language list has neither English nor Portuguese shows Brazilian Portuguese.
+- A "+" in the home screen toolbar (⌘N) and a "Novo wallpaper" card at the start of "Meus wallpapers". Both create a wallpaper in the Sky style and open it in the editor, and the card also shows when the library is empty.
+- The interface in English and Brazilian Portuguese, in the app and in the menu bar icon. Lumus uses the language of macOS until you pick one in the new Settings window (⌘, or the gear on the home screen) or in the Language menu of the menu bar icon, and both then reopen in that language. System Settings > General > Language & Region keeps the same choice. A Mac whose language list has neither English nor Portuguese shows Brazilian Portuguese until you pick English.
+- `lumusctl language system|en|pt-BR`, which saves the interface language, then reopens the editor and restarts the menu bar icon if they run.
 - `scripts/sync-strings.sh`, which updates `Bundle/Localizable.xcstrings`, the catalog of interface text, from the code. `scripts/build-app.sh` stops when the catalog does not match the code, and `swift test` fails while an entry has no English value.
 
 ### Changed
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl status` lists the dark video next to the light one.
 - In Brazilian Portuguese, the home screen title reads "O que há de novo?" and the Quit item of the menu bar icon reads "Encerrar".
 - The names that Lumus gives to new wallpapers, copies, texts and animations follow the interface language. Names you already saved do not change.
+- The Slide style is now Céu in Brazilian Portuguese and Sky in English, and `lumusctl` takes `--preset sky` instead of `--preset slide`.
 
 ### Fixed
 

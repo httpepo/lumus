@@ -4,9 +4,9 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 
 ## Features
 
-- A home screen with the Lumus logo and "What's new?", five starting styles (Slide, Sunset, Mint, Lavender and Night) and "My Wallpapers", your library.
+- A home screen with the Lumus logo and "What's new?", five starting styles (Sky, Sunset, Mint, Lavender and Night) and "My Wallpapers", your library.
 - The library saves each wallpaper while you edit it. From the home screen you open, rename, duplicate or move a wallpaper to the Trash.
-- The "+" in the toolbar (⌘N) and the "New Wallpaper" card at the start of "My Wallpapers" create a wallpaper in the Slide style and open it in the editor.
+- The "+" in the toolbar (⌘N) and the "New Wallpaper" card at the start of "My Wallpapers" create a wallpaper in the Sky style and open it in the editor.
 - A full-screen editor with a floating panel:
   - Colors: 2 to 6 colors with the system color picker, preset palettes, and the switch that makes the wallpaper follow the system appearance.
   - Motion: three built-in styles (Liquid, Aurora, Mesh) or an animation of your own, plus speed, intensity, glow and grain.
@@ -19,7 +19,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 - The desktop animation runs in a background agent that starts at login. It crossfades between the light and dark videos when macOS switches appearance.
 - The lock screen plays the video as a custom macOS aerial. An optional target also selects it as the screen saver.
 - A menu bar icon turns the desktop animation off and on. When it is off, the agent process ends and the desktop shows your regular macOS wallpaper. Its Quit item ends the editor, the desktop agent and the menu bar icon itself. Lumus comes back at the next login or when you open it.
-- English and Brazilian Portuguese. Lumus uses the language of macOS. To give Lumus a language of its own, add it under Applications in System Settings > General > Language & Region. The menu bar icon uses that language from its next start, for example after you quit Lumus from the menu bar and open it again.
+- English and Brazilian Portuguese. Lumus uses the language of macOS until you pick one in Settings (⌘, or the gear on the home screen) or in the Language menu of the menu bar icon. Lumus and the menu bar icon then reopen in that language. System Settings > General > Language & Region keeps the same choice for Lumus.
 - `lumusctl`, a command-line tool that applies, exports and inspects everything without the interface.
 
 ## Requirements
@@ -76,7 +76,7 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
 2. Pick a style or click "+" on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
 3. Close System Settings, then click "Apply". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
-4. Use the menu bar icon to turn the desktop animation off or on, to open the editor, or to quit every part of Lumus.
+4. Use the menu bar icon to turn the desktop animation off or on, to open the editor, to change the language, or to quit every part of Lumus.
 
 ## lumusctl
 
@@ -92,8 +92,9 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 | `stop` | Turns the desktop animation off |
 | `start` | Turns the desktop animation on |
 | `quit` | Quits the editor and ends the desktop agent and the menu bar icon until the next login or until you open Lumus |
+| `language system\|en\|pt-BR` | Saves the interface language, then reopens the editor and restarts the menu bar icon if they run |
 
-Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`. `--design` reads a saved wallpaper, such as `~/Library/Application Support/Lumus/Library/<id>/wallpaper.json`, or a design JSON, and replaces `--preset` and `--text`. `--still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
+Preset names are `sky`, `sunset`, `mint`, `lavender` and `night`. `--design` reads a saved wallpaper, such as `~/Library/Application Support/Lumus/Library/<id>/wallpaper.json`, or a design JSON, and replaces `--preset` and `--text`. `--still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 
 ## How it works
 
@@ -112,7 +113,7 @@ Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`. `--design` r
 - The lock screen integration relies on the aerial catalog under `~/Library/Application Support/com.apple.wallpaper`. Apple does not document it, so a macOS update can change it. Applying again or running `lumusctl repair-agent` fixes the common cases.
 - A light and dark wallpaper installs one lock screen aerial with a light and a dark variant. Whether the lock screen switches with the appearance depends on macOS honoring those variants, which Apple does not document either.
 - A text keeps the PostScript name of its font. On a Mac without that font, the text renders in the system font.
-- A Mac whose language list has neither English nor Portuguese shows Lumus in Brazilian Portuguese.
+- A Mac whose language list has neither English nor Portuguese shows Lumus in Brazilian Portuguese until you pick English in Settings.
 - Lumus is distributed outside the Mac App Store and does not use the App Sandbox, because the sandbox does not allow writing to the system wallpaper catalog.
 
 ## License
