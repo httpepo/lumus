@@ -11,13 +11,12 @@ struct HomeView: View {
     let library: LibraryModel
     let onOpen: (SavedWallpaper) -> Void
     let onCreate: (StylePreset) -> Void
-    @State private var renaming: SavedWallpaper?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HomeHero(onCreate: onCreate)
-                WallpaperGrid(library: library, onOpen: onOpen) { renaming = $0 }
+                WallpaperGrid(library: library, onOpen: onOpen, onCreateNew: createNewWallpaper)
                     .padding([.horizontal, .bottom], LumusSpacing.extraLarge)
             }
         }
@@ -27,9 +26,17 @@ struct HomeView: View {
         .frame(minWidth: Metrics.minimumWidth, minHeight: Metrics.minimumHeight)
         .toolbar(removing: .title)
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
-        .sheet(item: $renaming) { wallpaper in
-            RenameSheet(name: wallpaper.name) { name in library.rename(wallpaper, to: name) }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button(NewWallpaper.title, systemImage: NewWallpaper.symbol, action: createNewWallpaper)
+                    .help(NewWallpaper.title)
+                    .keyboardShortcut(NewWallpaper.shortcut)
+            }
         }
+    }
+
+    private func createNewWallpaper() {
+        onCreate(NewWallpaper.style)
     }
 }
 
