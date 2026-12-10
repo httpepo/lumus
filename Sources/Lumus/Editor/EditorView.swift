@@ -6,10 +6,12 @@ struct EditorView: View {
         static let hudInset = 22.0
         static let minimumWidth = 760.0
         static let minimumHeight = 560.0
+        static let nameFieldWidth = 220.0
     }
 
     @Bindable var model: EditorModel
-    let onNewWallpaper: () -> Void
+    @Binding var name: String
+    let onHome: () -> Void
     @State private var isApplySheetPresented = false
     @State private var desktopAnimation = DesktopAnimationModel()
 
@@ -40,8 +42,14 @@ struct EditorView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Novo wallpaper", systemImage: "plus", action: onNewWallpaper)
-                .help("Escolher outro estilo")
+            Button("Início", systemImage: "house", action: onHome)
+                .help("Voltar ao início")
+        }
+        ToolbarItem(placement: .navigation) {
+            TextField("Nome do wallpaper", text: $name)
+                .textFieldStyle(.roundedBorder)
+                .frame(width: Metrics.nameFieldWidth)
+                .help("Renomear o wallpaper")
         }
         ToolbarItem(placement: .primaryAction) {
             DesktopAnimationButton(model: desktopAnimation)
