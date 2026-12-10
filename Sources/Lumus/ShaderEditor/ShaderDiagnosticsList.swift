@@ -1,4 +1,3 @@
-import AppKit
 import LumusCore
 import SwiftUI
 
@@ -19,7 +18,7 @@ struct ShaderDiagnosticsList: View {
                 }
                 ForEach(Array(diagnostics.enumerated()), id: \.offset) { _, diagnostic in
                     Label(diagnostic.readableText, systemImage: "xmark.octagon.fill")
-                        .foregroundStyle(DiagnosticColor.error)
+                        .foregroundStyle(LumusColor.error)
                         .labelStyle(DiagnosticLabelStyle())
                 }
             }
@@ -65,13 +64,6 @@ private struct DiagnosticLabelStyle: LabelStyle {
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
-}
-
-private enum DiagnosticColor {
-    static let error = Color(nsColor: NSColor(name: nil) { appearance in
-        let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        return isDark ? HexColor(0xFF8A80).nsColor : HexColor(0xB3261E).nsColor
-    })
 }
 
 private extension ShaderDiagnostic {

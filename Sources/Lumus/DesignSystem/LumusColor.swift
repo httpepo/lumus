@@ -1,4 +1,5 @@
 import AppKit
+import LumusCore
 import SwiftUI
 
 enum LumusColor {
@@ -14,6 +15,7 @@ enum LumusColor {
     static let ink600 = themed(light: 0x4A4D66, dark: 0xA9B8D6)
     static let white = fixed(0xFFFFFF)
     static let onAccent = fixed(0x141327)
+    static let error = themed(light: 0xB3261E, dark: 0xFF8A80)
 
     static let borderHairline = themed(light: HexColor(0x141327, opacity: 0.1), dark: HexColor(0xEEFBFF, opacity: 0.1))
     static let borderSubtle = themed(light: 0xC6EEFF, dark: 0x1C2A52)
@@ -29,13 +31,7 @@ enum LumusColor {
 
     private static func themed(light: HexColor, dark: HexColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
-            appearance.isDark ? dark.nsColor : light.nsColor
+            Appearance(appearance) == .dark ? dark.nsColor : light.nsColor
         })
-    }
-}
-
-private extension NSAppearance {
-    var isDark: Bool {
-        bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
     }
 }
