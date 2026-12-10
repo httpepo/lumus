@@ -52,12 +52,33 @@ struct EditorView: View {
                 .frame(width: Metrics.nameFieldWidth)
                 .help("Renomear o wallpaper")
         }
+        if model.followsSystemAppearance {
+            ToolbarItem(placement: .principal) {
+                AppearancePicker(appearance: $model.appearance)
+            }
+        }
         ToolbarItem(placement: .primaryAction) {
             DesktopAnimationButton(model: desktopAnimation)
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Aplicar") { isApplySheetPresented = true }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.lumusPrimary)
         }
+    }
+}
+
+private struct AppearancePicker: View {
+    @Binding var appearance: Appearance
+
+    var body: some View {
+        Picker("Tema em edição", selection: $appearance) {
+            ForEach(Appearance.allCases, id: \.self) { appearance in
+                Label(appearance.title, systemImage: appearance.systemImage)
+                    .tag(appearance)
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelStyle(.titleAndIcon)
+        .help("Escolhe o tema que a prévia mostra e que as cores editam")
     }
 }
