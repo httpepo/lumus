@@ -27,7 +27,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate()
-        Task { await Self.repairHelpers() }
+        switch Self.readBundleLocation() {
+        case .readOnlyVolume:
+            askToMoveToApplications()
+        case .writable:
+            Task { await Self.repairHelpers() }
+        }
+    }
+
+    private static func readBundleLocation() -> AppLocation {
+        do throws(AppLocationError) {
+            return try AppLocation(bundleURL: Bundle.main.bundleURL)
+        } catch {
+            log.error("Cannot read the volume Lumus runs from: \(String(describing: error), privacy: .public)")
+            return .writable
+        }
+    }
+
+    private func askToMoveToApplications() {
+        let alert = NSAlert()
+        alert.messageText = "Mova o Lumus para Aplicativos"
+        alert.informativeText = """
+        O Lumus está aberto de um local só de leitura, como a imagem de disco. Arraste o Lumus para a pasta \
+        Aplicativos e abra de lá. Assim o fundo animado e o ícone da barra de menus continuam funcionando \
+        depois que você ejetar a imagem.
+        """
+        alert.addButton(withTitle: "Abrir Aplicativos")
+        alert.addButton(withTitle: "Sair")
+        if alert.runModal() == .alertFirstButtonReturn {
+            openApplicationsFolder()
+        }
+        NSApplication.shared.terminate(nil)
+    }
+
+    private func openApplicationsFolder() {
+        guard let applications = FileManager.default.urls(for: .applicationDirectory, in: .localDomainMask).first
+        else {
+            Self.log.error("Cannot find the Applications folder")
+            return
+        }
+        NSWorkspace.shared.open(applications)
     }
 
     @concurrent

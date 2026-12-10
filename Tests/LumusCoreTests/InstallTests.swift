@@ -369,3 +369,29 @@ struct LaunchServicesEntryTests {
         #expect(entry.executablePath == nil)
     }
 }
+
+struct AppLocationTests {
+    @Test func `a folder on the sealed system volume is on a read-only volume`() throws {
+        let location = try AppLocation(bundleURL: URL(filePath: "/System/Library"))
+
+        #expect(location == .readOnlyVolume)
+    }
+
+    @Test func `a folder in the temporary directory is writable`() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "Lumus \(UUID().uuidString).app")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let location = try AppLocation(bundleURL: folder)
+
+        #expect(location == .writable)
+    }
+
+    @Test func `a path that does not exist has no location`() {
+        let missing = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString)/Lumus.app")
+
+        #expect(throws: AppLocationError.self) {
+            try AppLocation(bundleURL: missing)
+        }
+    }
+}
