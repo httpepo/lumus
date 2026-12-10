@@ -151,6 +151,44 @@ struct DesignAppearanceEditingTests {
         #expect(design.darkPalette == dark)
     }
 
+    @Test func `a preset on the dark theme replaces only the dark look`() throws {
+        var design = StylePreset.slide.design()
+        design.followSystemAppearance()
+        let light = design.palette
+        let lightText = try #require(Self.firstText(of: design)).color.light
+
+        design.applyPreset(.night, for: .dark)
+
+        let text = try #require(Self.firstText(of: design))
+        #expect(design.darkPalette == StylePreset.night.palette)
+        #expect(design.palette == light)
+        #expect(text.color.dark == StylePreset.night.textColor)
+        #expect(text.color.light == lightText)
+    }
+
+    @Test(arguments: [true, false])
+    func `a preset on the light theme restyles the whole design`(followsSystemAppearance: Bool) {
+        var design = StylePreset.slide.design()
+        if followsSystemAppearance {
+            design.followSystemAppearance()
+        }
+        let expected = StylePreset.mint.applied(to: design)
+
+        design.applyPreset(.mint, for: .light)
+
+        #expect(design == expected)
+    }
+
+    @Test func `without the system theme a preset for dark restyles the whole design`() {
+        var design = StylePreset.slide.design()
+        let expected = StylePreset.night.applied(to: design)
+
+        design.applyPreset(.night, for: .dark)
+
+        #expect(design == expected)
+        #expect(design.darkPalette == nil)
+    }
+
     @Test func `a new text takes the color of the topmost text`() {
         var design = StylePreset.night.design()
         design.elements.append(WallpaperElement(content: .emoji(EmojiElement(character: "✨"))))
@@ -163,6 +201,11 @@ struct DesignAppearanceEditingTests {
         design.elements = []
 
         #expect(design.colorForNewText == ThemedColor(derivingDarkFrom: RGBColor(rgb: 0x141327)))
+    }
+
+    private static func firstText(of design: WallpaperDesign) -> TextElement? {
+        guard case let .text(text) = design.elements.first?.content else { return nil }
+        return text
     }
 }
 

@@ -16,6 +16,15 @@ public extension WallpaperDesign {
         darkPalette = edited
     }
 
+    mutating func applyPreset(_ preset: StylePreset, for appearance: Appearance) {
+        guard appearance == .dark, followsSystemAppearance else {
+            self = preset.applied(to: self)
+            return
+        }
+        darkPalette = preset.palette
+        editTexts { text in text.color.dark = preset.textColor }
+    }
+
     var colorForNewText: ThemedColor {
         let topmostText = elements.reversed().lazy.compactMap { element -> TextElement? in
             guard case let .text(text) = element.content else { return nil }
