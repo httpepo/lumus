@@ -6,6 +6,18 @@ public struct EmojiElement: Sendable, Hashable {
     public init(character: Character) {
         self.character = String(character)
     }
+
+    public init?(lastEmojiIn text: String) {
+        guard let emoji = text.last(where: \.isEmoji) else { return nil }
+        self.init(character: emoji)
+    }
+}
+
+private extension Character {
+    var isEmoji: Bool {
+        guard let first = unicodeScalars.first, first.properties.isEmoji else { return false }
+        return first.properties.isEmojiPresentation || unicodeScalars.count > 1
+    }
 }
 
 extension EmojiElement: Codable {
