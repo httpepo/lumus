@@ -85,11 +85,19 @@ public struct LumusStatus: Sendable {
 
     private static func appliedLines(_ applied: AppliedWallpaper?) -> [String] {
         guard let applied else { return ["applied: none"] }
-        let movie = (try? MovieInspection(url: applied.video)).map { inspection in
+        let videos = applied.appearances.map { appearance in
+            let video = applied.video(for: appearance)
+            let label = appearance == .light ? "applied video" : "applied \(appearance.rawValue) video"
+            return "\(label): \(video.path) (\(movieSummary(video)))"
+        }
+        return ["applied: \(applied.id.uuidString)"] + videos
+    }
+
+    private static func movieSummary(_ video: URL) -> String {
+        (try? MovieInspection(url: video)).map { inspection in
             "hevc \(yes(inspection.isHEVC)), tscl+tsas \(yes(inspection.hasTemporalLayerGroups)), "
                 + "frames \(inspection.frameCount)"
         } ?? "unreadable"
-        return ["applied: \(applied.id.uuidString)", "applied video: \(applied.video.path) (\(movie))"]
     }
 
     private static func agentLines() -> [String] {

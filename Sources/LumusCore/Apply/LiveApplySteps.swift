@@ -11,15 +11,12 @@ public extension ApplySteps {
             render: { design, progress throws(ApplyFailure) in
                 let wallpaper: AppliedWallpaper
                 do throws(AppliedStoreError) {
-                    wallpaper = try store.prepareFolder()
+                    wallpaper = try store.prepareFolder(appearances: design.appearances)
                 } catch {
                     throw .storage(error)
                 }
                 do throws(RenderError) {
-                    let look = design.look(for: .light)
-                    try await LoopExporter(size: size).exportVideo(look, to: wallpaper.video, progress: progress)
-                    try StillWriter.writePNG(look, size: size, to: wallpaper.still)
-                    try StillWriter.writePNG(look, size: size.thumbnail, to: wallpaper.thumbnail)
+                    try await VariantWriter(size: size).writeEachLook(of: design, into: wallpaper, progress: progress)
                 } catch {
                     throw .rendering(error)
                 }

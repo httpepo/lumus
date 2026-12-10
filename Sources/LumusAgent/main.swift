@@ -39,14 +39,14 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
             player.stop()
             return
         }
-        guard let wallpaper, FileManager.default.fileExists(atPath: wallpaper.video.path) else {
+        guard let wallpaper, FileManager.default.fileExists(atPath: wallpaper.video(for: .light).path) else {
             log.info("No applied wallpaper yet")
             player.stop()
             return
         }
-        guard player.video != wallpaper.video else { return }
+        guard player.video != wallpaper.video(for: .light) else { return }
         log.notice("Playing \(wallpaper.id.uuidString, privacy: .public)")
-        player.play(wallpaper.video)
+        player.play(wallpaper.video(for: .light))
     }
 }
 

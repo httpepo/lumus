@@ -58,10 +58,12 @@ public struct AerialInstaller: Sendable {
         )
         try backUpSystemState()
         try removeStaleAssets(keeping: assetID)
-        try place(wallpaper.video, at: aerial.videoURL, sourceURL: aerial.videoURL, assetID: assetID)
-        try place(wallpaper.thumbnail, at: aerial.thumbnailURL, sourceURL: aerial.thumbnailURL, assetID: assetID)
+        let video = wallpaper.video(for: .light)
+        let thumbnail = wallpaper.thumbnail(for: .light)
+        try place(video, at: aerial.videoURL, sourceURL: aerial.videoURL, assetID: assetID)
+        try place(thumbnail, at: aerial.thumbnailURL, sourceURL: aerial.thumbnailURL, assetID: assetID)
         try place(
-            wallpaper.thumbnail,
+            thumbnail,
             at: system.thumbnail(id: AerialCatalog.subcategoryID),
             sourceURL: aerial.thumbnailURL,
             assetID: assetID,

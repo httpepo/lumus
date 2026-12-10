@@ -38,7 +38,8 @@ func runApply(_ request: DesignRequest, targets: Set<ApplyTarget>) async throws 
     let printer = ProgressPrinter()
     let final = await ApplyPipeline(steps: .live(size: size)).apply(request.design, to: targets, report: printer.phase)
     if let applied = try AppliedStore(locations: .standard()).current() {
-        try print("exported video: \(applied.video.path) (\(describe(MovieInspection(url: applied.video))))")
+        let video = applied.video(for: .light)
+        try print("exported video: \(video.path) (\(describe(MovieInspection(url: video))))")
     }
     return final == .done
 }

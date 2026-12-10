@@ -20,6 +20,10 @@ public struct WallpaperDesign: Codable, Sendable, Hashable {
         followsSystemAppearance ? [.light, .dark] : [.light]
     }
 
+    public var looks: [WallpaperLook] {
+        appearances.map(look(for:))
+    }
+
     public func look(for appearance: Appearance) -> WallpaperLook {
         guard appearance == .dark, let darkPalette else {
             return WallpaperLook(palette: palette, motion: motion, elements: elements, appearance: .light)
