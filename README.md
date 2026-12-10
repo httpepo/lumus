@@ -17,7 +17,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 - Apply renders a seamless 30-second loop at 60 fps, at the native resolution of the main display, as HEVC Main 10 with temporal layers.
 - The desktop animation runs in a background agent that starts at login. It crossfades between the light and dark videos when macOS switches appearance.
 - The lock screen plays the video as a custom macOS aerial. An optional target also selects it as the screen saver.
-- A menu bar icon turns the desktop animation off and on. When it is off, the agent process ends and the desktop shows your regular macOS wallpaper.
+- A menu bar icon turns the desktop animation off and on. When it is off, the agent process ends and the desktop shows your regular macOS wallpaper. Its Quit item ends the editor, the desktop agent and the menu bar icon itself. Lumus comes back at the next login or when you open it.
 - `lumusctl`, a command-line tool that applies, exports and inspects everything without the interface.
 
 ## Requirements
@@ -66,7 +66,7 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
 2. Pick a style on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
 3. Close System Settings, then click "Aplicar". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
-4. Use the menu bar icon to turn the desktop animation off or on, or to open the editor.
+4. Use the menu bar icon to turn the desktop animation off or on, to open the editor, or to quit every part of Lumus.
 
 ## lumusctl
 
@@ -81,6 +81,7 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 | `animation` | Prints `on` or `off` |
 | `stop` | Turns the desktop animation off |
 | `start` | Turns the desktop animation on |
+| `quit` | Quits the editor and ends the desktop agent and the menu bar icon until the next login or until you open Lumus |
 
 Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`. `--design` reads a saved wallpaper, such as `~/Library/Application Support/Lumus/Library/<id>/wallpaper.json`, or a design JSON, and replaces `--preset` and `--text`. `--still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 
