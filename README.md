@@ -60,7 +60,7 @@ swift test
 swiftlint lint --quiet Sources Tests
 ```
 
-You can also open the package in Xcode with `xed .` to run the tests and to work on the editor.
+You can also open the package in Xcode with `xed .` to run the tests and to work on the editor. Running the Lumus scheme there starts only the editor. The menu bar icon and the desktop animation are helper apps that exist only inside the bundle that `scripts/build-app.sh` assembles, so open `build/Lumus.app` to try them.
 
 ## Usage
 
