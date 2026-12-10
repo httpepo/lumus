@@ -1,5 +1,11 @@
 import Foundation
 
+public enum Typography: String, Codable, Sendable, CaseIterable {
+    case mixed
+    case sans
+    case serif
+}
+
 public enum TextFont: Sendable, Hashable {
     case lumus(Typography)
     case installed(postScriptName: String)

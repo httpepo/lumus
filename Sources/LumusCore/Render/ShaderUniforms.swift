@@ -28,16 +28,15 @@ public struct FrameParameters: Sendable, Equatable {
 struct ShaderUniforms: Equatable {
     private enum Offset {
         static let palette = 0
-        static let headlineColor = 24
-        static let phase = 28
-        static let aspect = 29
-        static let intensity = 30
-        static let glow = 31
-        static let grain = 32
-        static let colorCount = 33
-        static let style = 34
-        static let frameIndex = 35
-        static let count = 36
+        static let phase = 24
+        static let aspect = 25
+        static let intensity = 26
+        static let glow = 27
+        static let grain = 28
+        static let colorCount = 29
+        static let style = 30
+        static let frameIndex = 31
+        static let count = 32
     }
 
     private static let componentsPerColor = 4
@@ -45,25 +44,21 @@ struct ShaderUniforms: Equatable {
 
     let values: [Float]
 
-    init(design: WallpaperDesign, frame: FrameParameters) {
+    init(look: WallpaperLook, frame: FrameParameters) {
         var values = [Float](repeating: 0, count: Offset.count)
-        let colors = design.palette.colors
+        let colors = look.palette.colors
         for slot in 0 ..< LiquidShader.maximumColors {
             let color = colors[min(slot, colors.count - 1)]
             let start = Offset.palette + slot * Self.componentsPerColor
             values.replaceSubrange(start ..< start + Self.componentsPerColor, with: Self.components(color))
         }
-        values.replaceSubrange(
-            Offset.headlineColor ..< Offset.headlineColor + Self.componentsPerColor,
-            with: Self.components(design.headline.color),
-        )
         values[Offset.phase] = Float(frame.phase)
         values[Offset.aspect] = Float(frame.aspect)
-        values[Offset.intensity] = Float(design.motion.intensity)
-        values[Offset.glow] = Float(design.motion.glow)
-        values[Offset.grain] = Float(design.motion.grain)
+        values[Offset.intensity] = Float(look.motion.intensity)
+        values[Offset.glow] = Float(look.motion.glow)
+        values[Offset.grain] = Float(look.motion.grain)
         values[Offset.colorCount] = Float(colors.count)
-        values[Offset.style] = Float(Self.styleIndex(design.motion.animation))
+        values[Offset.style] = Float(Self.styleIndex(look.motion.animation))
         values[Offset.frameIndex] = Float(frame.frameIndex % Self.frameIndexWrap)
         self.values = values
     }
@@ -71,10 +66,6 @@ struct ShaderUniforms: Equatable {
     func paletteSlot(_ slot: Int) -> [Float] {
         let start = Offset.palette + slot * Self.componentsPerColor
         return Array(values[start ..< start + Self.componentsPerColor])
-    }
-
-    var headlineColor: [Float] {
-        Array(values[Offset.headlineColor ..< Offset.headlineColor + Self.componentsPerColor])
     }
 
     var phase: Float {

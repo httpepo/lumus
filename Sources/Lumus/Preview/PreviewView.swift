@@ -8,7 +8,7 @@ struct PreviewView: View {
         case failed(RenderError)
     }
 
-    let design: WallpaperDesign
+    let look: WallpaperLook
     @State private var state = PreviewState.loading
 
     var body: some View {
@@ -20,12 +20,12 @@ struct PreviewView: View {
     private var content: some View {
         switch state {
         case .loading:
-            Rectangle().fill(design.palette.gradient)
+            Rectangle().fill(look.palette.gradient)
         case let .ready(renderer):
-            MetalPreview(design: design, renderer: renderer) { state = .failed($0) }
+            MetalPreview(look: look, renderer: renderer) { state = .failed($0) }
         case let .failed(error):
             Rectangle()
-                .fill(design.palette.gradient)
+                .fill(look.palette.gradient)
                 .overlay { PreviewUnavailable(error: error) }
         }
     }

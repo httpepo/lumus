@@ -3,7 +3,7 @@ import Foundation
 enum LiquidShader {
     static let functionName = "liquid"
     static let maximumColors = 6
-    static let uniformsByteCount = 144
+    static let uniformsByteCount = 128
 
     static let source = """
     #include <metal_stdlib>
@@ -11,7 +11,6 @@ enum LiquidShader {
 
     struct Uniforms {
         float4 colors[6];
-        float4 headlineColor;
         float phase;
         float aspect;
         float intensity;
@@ -88,7 +87,7 @@ enum LiquidShader {
     }
 
     kernel void liquid(texture2d<float, access::write> output [[texture(0)]],
-                       texture2d<float, access::read> headline [[texture(1)]],
+                       texture2d<float, access::read> elements [[texture(1)]],
                        constant Uniforms &u [[buffer(0)]],
                        uint2 gid [[thread_position_in_grid]]) {
         uint width = output.get_width();
@@ -129,7 +128,8 @@ enum LiquidShader {
         float edge = smoothstep(0.9, 1.45, length((uv - 0.5) * 2.0));
         color = mix(color, palette(u, 1.0) * VIGNETTE_SHADE, edge * VIGNETTE_STRENGTH);
 
-        color = mix(color, u.headlineColor.rgb, headline.read(gid).r);
+        float4 layer = elements.read(gid);
+        color = color * (1.0 - layer.a) + layer.rgb;
         color += (hash(gid, uint(u.frameIndex)) - 0.5) * (DITHER + GRAIN_STRENGTH * u.grain);
 
         output.write(float4(saturate(color), 1.0), gid);

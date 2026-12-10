@@ -18,7 +18,7 @@ public struct LoopExporter: Sendable {
     }
 
     public func exportVideo(
-        _ design: WallpaperDesign,
+        _ look: WallpaperLook,
         to url: URL,
         progress: @Sendable (Double) -> Void,
     ) async throws(RenderError) {
@@ -26,7 +26,7 @@ public struct LoopExporter: Sendable {
         let frames = EncodedFrames()
         let session = try makeCompressionSession()
         defer { VTCompressionSessionInvalidate(session) }
-        try encodeAllFrames(design, renderer: renderer, session: session, frames: frames, progress: progress)
+        try encodeAllFrames(look, renderer: renderer, session: session, frames: frames, progress: progress)
         let samples = try frames.completedSamples()
         try await writeMovie(samples, to: url)
     }
@@ -81,7 +81,7 @@ public struct LoopExporter: Sendable {
     }
 
     private func encodeAllFrames(
-        _ design: WallpaperDesign,
+        _ look: WallpaperLook,
         renderer: FrameRenderer,
         session: VTCompressionSession,
         frames: EncodedFrames,
@@ -95,8 +95,8 @@ public struct LoopExporter: Sendable {
         for frame in 0 ..< LoopTiming.frameCount {
             let (pixelBuffer, texture) = try makeFrameBuffer(pool: pool, cache: cache)
             try renderer.render(
-                design,
-                frame: .exported(frame: frame, speed: design.motion.speed, size: size),
+                look,
+                frame: .exported(frame: frame, speed: look.motion.speed, size: size),
                 into: texture,
             )
             tagAsSRGB(pixelBuffer)

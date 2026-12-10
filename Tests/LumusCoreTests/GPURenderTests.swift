@@ -5,15 +5,19 @@ import Testing
 
 @Suite(.serialized)
 struct GPURenderTests {
-    @Test func `draws the headline in its color over the background`() throws {
+    @Test func `draws a text element in its color over the background`() throws {
         var design = StylePreset.night.design(text: "IIIIIIII")
-        design.headline.typography = .sans
-        design.headline.size = Headline.sizeRange.upperBound
+        design.elements[0].content = .text(TextElement(
+            text: "IIIIIIII",
+            font: .lumus(.sans),
+            color: ThemedColor(derivingDarkFrom: StylePreset.night.textColor),
+        ))
+        design.elements[0].size = 0.16
         design.motion.grain = 0
         let renderer = try FrameRenderer()
         let texture = try #require(makeTexture(renderer.device, width: 320, height: 200))
 
-        try renderer.render(design, frame: FrameParameters(phase: 0, aspect: 1.6, frameIndex: 0), into: texture)
+        try renderer.render(design.look(for: .light), frame: Self.firstFrame, into: texture)
 
         let pixels = StillWriter.pixels(of: texture)
         let brightest = stride(from: 0, to: pixels.count, by: 4)
@@ -30,13 +34,75 @@ struct GPURenderTests {
         let movie = folder.appending(path: "loop.mov")
 
         try await LoopExporter(size: VideoSize(width: 320, height: 180)).exportVideo(
-            StylePreset.slide.design(),
+            StylePreset.slide.design().look(for: .light),
             to: movie,
         ) { _ in }
 
         let report = try MovieInspection(url: movie)
         #expect(report.hasTemporalLayerGroups)
         #expect(report.frameCount == LoopTiming.frameCount)
+    }
+
+    @Test func `draws text in an installed font, an emoji and an image inside their layout frames`() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "lumus-overlay-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let images = ImageAssetStore(locations: LumusLocations(root: root))
+        let picture = try images.importImage(from: SampleImage.write(width: 60, height: 30, type: .png, in: root))
+        var bare = StylePreset.slide.design()
+        bare.elements = []
+        bare.motion.grain = 0
+        var decorated = bare
+        decorated.elements = Self.overlayElements(picture: picture)
+        let renderer = try FrameRenderer(images: images)
+        let canvas = PixelCanvas(width: 400, height: 250)
+
+        let without = try canvas.render(bare.look(for: .light), with: renderer)
+        let with = try canvas.render(decorated.look(for: .light), with: renderer)
+
+        let frames = decorated.elements.map { ElementLayout.frame(of: $0, canvas: canvas.size) }
+        for frame in frames {
+            #expect(canvas.changedPixels(between: without, and: with, inside: frame) > 20)
+        }
+        #expect(canvas.changedPixels(between: without, and: with, outside: frames, margin: 6) == 0)
+        let imageCenter = try canvas.pixel(at: #require(frames.last).center, in: with)
+        #expect(imageCenter[0] >= 254 && imageCenter[1] <= 1 && imageCenter[2] <= 1)
+    }
+
+    @Test func `the dark look draws the dark palette`() throws {
+        var design = StylePreset.slide.design()
+        design.elements = []
+        design.motion.grain = 0
+        design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0xFF0000)])
+        design.darkPalette = try Palette([RGBColor(rgb: 0x00FF00), RGBColor(rgb: 0x00FF00)])
+        let renderer = try FrameRenderer()
+        let canvas = PixelCanvas(width: 160, height: 100)
+
+        let light = try canvas.render(design.look(for: .light), with: renderer)
+        let dark = try canvas.render(design.look(for: .dark), with: renderer)
+
+        let center = CGPoint(x: 80, y: 50)
+        #expect(canvas.pixel(at: center, in: light)[0] > canvas.pixel(at: center, in: light)[1])
+        #expect(canvas.pixel(at: center, in: dark)[1] > canvas.pixel(at: center, in: dark)[0])
+    }
+
+    private static let firstFrame = FrameParameters(phase: 0, aspect: 1.6, frameIndex: 0)
+
+    private static func overlayElements(picture: ImageElement) -> [WallpaperElement] {
+        let script = TextElement(
+            text: "Think",
+            font: .installed(postScriptName: "SignPainter-HouseScript"),
+            color: ThemedColor(derivingDarkFrom: RGBColor(rgb: 0x000000)),
+        )
+        var text = WallpaperElement(content: .text(script), position: ElementPosition(x: 0.3, y: 0.3))
+        text.size = 0.15
+        var emoji = WallpaperElement(content: .emoji(EmojiElement(character: "🌙")), position: ElementPosition(
+            x: 0.75,
+            y: 0.3,
+        ))
+        emoji.size = 0.2
+        var image = WallpaperElement(content: .image(picture), position: ElementPosition(x: 0.5, y: 0.75))
+        image.size = 0.2
+        return [text, emoji, image]
     }
 
     private func makeTexture(_ device: any MTLDevice, width: Int, height: Int) -> (any MTLTexture)? {
@@ -49,5 +115,55 @@ struct GPURenderTests {
         descriptor.usage = .shaderWrite
         descriptor.storageMode = .shared
         return device.makeTexture(descriptor: descriptor)
+    }
+}
+
+struct PixelCanvas {
+    let width: Int
+    let height: Int
+
+    var size: CGSize {
+        CGSize(width: width, height: height)
+    }
+
+    func render(_ look: WallpaperLook, with renderer: FrameRenderer) throws -> [UInt8] {
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(
+            pixelFormat: .rgba8Unorm, width: width, height: height, mipmapped: false,
+        )
+        descriptor.usage = .shaderWrite
+        descriptor.storageMode = .shared
+        let texture = try #require(renderer.device.makeTexture(descriptor: descriptor))
+        let frame = FrameParameters(phase: 0, aspect: Double(width) / Double(height), frameIndex: 0)
+        try renderer.render(look, frame: frame, into: texture)
+        return StillWriter.pixels(of: texture)
+    }
+
+    func pixel(at point: CGPoint, in pixels: [UInt8]) -> [UInt8] {
+        let start = (Int(point.y) * width + Int(point.x)) * 4
+        return Array(pixels[start ..< start + 3])
+    }
+
+    func changedPixels(between first: [UInt8], and second: [UInt8], inside frame: CGRect) -> Int {
+        points.filter { frame.contains($0) && differs(first, second, at: $0) }.count
+    }
+
+    func changedPixels(between first: [UInt8], and second: [UInt8], outside frames: [CGRect], margin: CGFloat) -> Int {
+        let grown = frames.map { $0.insetBy(dx: -margin, dy: -margin) }
+        return points.filter { point in !grown.contains { $0.contains(point) } && differs(first, second, at: point) }
+            .count
+    }
+
+    private var points: [CGPoint] {
+        (0 ..< height).flatMap { row in (0 ..< width).map { CGPoint(x: Double($0) + 0.5, y: Double(row) + 0.5) } }
+    }
+
+    private func differs(_ first: [UInt8], _ second: [UInt8], at point: CGPoint) -> Bool {
+        pixel(at: point, in: first) != pixel(at: point, in: second)
+    }
+}
+
+private extension CGRect {
+    var center: CGPoint {
+        CGPoint(x: midX, y: midY)
     }
 }

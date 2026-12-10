@@ -6,7 +6,7 @@ struct ShaderUniformsTests {
     private let frame = FrameParameters(phase: 1.5, aspect: 16.0 / 9.0, frameIndex: 42)
 
     @Test func `packs into the byte size of the shader struct`() {
-        let uniforms = ShaderUniforms(design: StylePreset.slide.design(), frame: frame)
+        let uniforms = ShaderUniforms(look: StylePreset.slide.design().look(for: .light), frame: frame)
 
         #expect(uniforms.values.count * MemoryLayout<Float>.stride == LiquidShader.uniformsByteCount)
     }
@@ -15,7 +15,7 @@ struct ShaderUniformsTests {
         var design = StylePreset.slide.design()
         design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0x0000FF)])
 
-        let uniforms = ShaderUniforms(design: design, frame: frame)
+        let uniforms = ShaderUniforms(look: design.look(for: .light), frame: frame)
 
         #expect(uniforms.paletteSlot(0) == [1, 0, 0, 1])
         #expect(uniforms.paletteSlot(1) == [0, 0, 1, 1])
@@ -27,7 +27,7 @@ struct ShaderUniformsTests {
         var design = StylePreset.night.design()
         design.motion = Motion(animation: .builtIn(.mesh), speed: .fast, intensity: 0.5, glow: 0.25, grain: 0.75)
 
-        let uniforms = ShaderUniforms(design: design, frame: frame)
+        let uniforms = ShaderUniforms(look: design.look(for: .light), frame: frame)
 
         #expect(uniforms.style == 2)
         #expect(uniforms.intensity == 0.5)
@@ -35,14 +35,23 @@ struct ShaderUniformsTests {
         #expect(uniforms.grain == 0.75)
         #expect(uniforms.phase == 1.5)
         #expect(uniforms.frameIndex == 42)
-        #expect(uniforms.headlineColor == [1, 1, 1, 1])
+    }
+
+    @Test func `the dark look packs the dark palette`() throws {
+        var design = StylePreset.slide.design()
+        design.darkPalette = try Palette([RGBColor(rgb: 0x00FF00), RGBColor(rgb: 0x0000FF)])
+
+        let uniforms = ShaderUniforms(look: design.look(for: .dark), frame: frame)
+
+        #expect(uniforms.paletteSlot(0) == [0, 1, 0, 1])
+        #expect(uniforms.colorCount == 2)
     }
 
     @Test func `a custom animation gets the first style slot`() {
         var design = StylePreset.slide.design()
         design.motion.animation = .custom(CustomAnimation(name: "Plain", source: ""))
 
-        let uniforms = ShaderUniforms(design: design, frame: frame)
+        let uniforms = ShaderUniforms(look: design.look(for: .light), frame: frame)
 
         #expect(uniforms.style == 0)
     }

@@ -177,49 +177,6 @@ struct LoopTimingTests {
     }
 }
 
-struct HeadlineTests {
-    @Test func `mixed typography sets the first word in sans and the rest in serif`() {
-        let headline = Headline.standard(text: "Think   different today")
-
-        #expect(headline.runs == [
-            HeadlineRun(text: "Think ", face: .sans),
-            HeadlineRun(text: "different today", face: .serif),
-        ])
-    }
-
-    @Test func `mixed typography with one word uses sans`() {
-        let headline = Headline.standard(text: " Hello ")
-
-        #expect(headline.runs == [HeadlineRun(text: "Hello", face: .sans)])
-    }
-
-    @Test func `sans typography is one run`() {
-        var headline = Headline.standard(text: "Think different")
-        headline.typography = .sans
-
-        #expect(headline.runs == [HeadlineRun(text: "Think different", face: .sans)])
-    }
-
-    @Test func `serif typography is one run`() {
-        var headline = Headline.standard(text: "Think different")
-        headline.typography = .serif
-
-        #expect(headline.runs == [HeadlineRun(text: "Think different", face: .serif)])
-    }
-
-    @Test func `blank text has no runs`() {
-        #expect(Headline.standard(text: "  \n ").runs.isEmpty)
-    }
-
-    @Test func `clamps size`() {
-        var headline = Headline.standard(text: "x")
-
-        headline.size = 1
-
-        #expect(headline.size == Headline.sizeRange.upperBound)
-    }
-}
-
 struct StylePresetTests {
     @Test func `gallery lists the five styles in order`() {
         #expect(StylePreset.allCases.map(\.displayName) == ["Slide", "Pôr do sol", "Menta", "Lavanda", "Noite"])
@@ -235,7 +192,23 @@ struct StylePresetTests {
     }
 
     @Test func `night uses white text`() {
-        #expect(StylePreset.night.design(text: "Hi").headline.color == RGBColor(rgb: 0xFFFFFF))
+        #expect(StylePreset.night.design(text: "Hi").firstText?.color.light == RGBColor(rgb: 0xFFFFFF))
+    }
+
+    @Test(arguments: StylePreset.allCases)
+    func `builds one centered text element in the mixed typography`(preset: StylePreset) throws {
+        let design = preset.design(text: "Think different")
+
+        let element = try #require(design.elements.first)
+        #expect(design.elements.count == 1)
+        #expect(element.position == ElementPosition(x: 0.5, y: 0.5))
+        #expect(element.size == 0.08)
+        #expect(design.firstText == TextElement(
+            text: "Think different",
+            font: .lumus(.mixed),
+            color: ThemedColor(derivingDarkFrom: preset.textColor),
+        ))
+        #expect(design.followsSystemAppearance == false)
     }
 
     @Test func `applying A preset keeps text and motion`() {
@@ -244,10 +217,19 @@ struct StylePresetTests {
 
         let restyled = StylePreset.night.applied(to: design)
 
-        #expect(restyled.headline.text == "Keep me")
+        #expect(restyled.firstText?.text == "Keep me")
         #expect(restyled.motion.animation == .builtIn(.mesh))
         #expect(restyled.palette == StylePreset.night.palette)
-        #expect(restyled.headline.color == RGBColor(rgb: 0xFFFFFF))
+        #expect(restyled.firstText?.color.light == RGBColor(rgb: 0xFFFFFF))
+    }
+
+    @Test func `applying A preset to A design that follows the theme derives its dark look again`() {
+        var design = StylePreset.slide.design()
+        design.followSystemAppearance()
+
+        let restyled = StylePreset.sunset.applied(to: design)
+
+        #expect(restyled.darkPalette == StylePreset.sunset.palette.darkCounterpart)
     }
 }
 
@@ -255,10 +237,121 @@ struct WallpaperDesignTests {
     @Test func `round trips through JSON`() throws {
         var design = StylePreset.sunset.design(text: "Olá")
         design.motion = Motion(animation: .builtIn(.aurora), speed: .fast, intensity: 1.2, glow: 0.4, grain: 0.6)
-        design.headline.position = .bottom
+        design.elements[0].position = ElementPosition(x: 0.5, y: 0.72)
 
         let decoded = try JSONDecoder().decode(WallpaperDesign.self, from: JSONEncoder().encode(design))
 
         #expect(decoded == design)
+    }
+
+    @Test func `round trips every kind of element, a custom animation and A dark palette`() throws {
+        var design = StylePreset.slide.design(text: "Think different")
+        design.motion.animation = .custom(CustomAnimation(name: "Ondas", source: "float3 animation(LumusInput in) {}"))
+        let script = TextFont.installed(postScriptName: "SignPainter-HouseScript")
+        design.elements += [
+            WallpaperElement(content: .text(TextElement(text: "Olá", font: script, color: Self.ink))),
+            WallpaperElement(content: .emoji(EmojiElement(character: "🌙")), position: ElementPosition(x: 0.8, y: 0.2)),
+            WallpaperElement(content: .image(ImageElement(
+                asset: WallpaperElementTests.sampleAsset,
+                aspectRatio: 0.75,
+            ))),
+        ]
+        design.followSystemAppearance()
+
+        let decoded = try JSONDecoder().decode(WallpaperDesign.self, from: JSONEncoder().encode(design))
+
+        #expect(decoded == design)
+    }
+
+    @Test func `without a dark palette a design has only the light appearance`() throws {
+        let design = StylePreset.slide.design()
+
+        let json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(design)) as? [String: Any])
+
+        #expect(design.appearances == [.light])
+        #expect(json["darkPalette"] == nil)
+    }
+
+    @Test func `following the system appearance derives A dark palette`() throws {
+        var design = StylePreset.slide.design()
+
+        design.followSystemAppearance()
+
+        let dark = try #require(design.darkPalette)
+        #expect(design.followsSystemAppearance)
+        #expect(design.appearances == [.light, .dark])
+        #expect(dark.colors.count == design.palette.colors.count)
+        #expect(try #require(dark.colors.first).relativeLuminance < 0.03)
+        #expect(dark.colors.last == design.palette.colors.last)
+    }
+
+    @Test func `following the system appearance derives the dark color of every text`() {
+        var design = StylePreset.slide.design()
+        design.elements.append(WallpaperElement(content: .text(TextElement(
+            text: "Light",
+            font: .lumus(.sans),
+            color: ThemedColor(light: RGBColor(rgb: 0xFFFFFF), dark: RGBColor(rgb: 0x123456)),
+        ))))
+
+        design.followSystemAppearance()
+
+        let darkColors = design.elements.compactMap(\.text).map(\.color.dark)
+        #expect(darkColors == [RGBColor(rgb: 0xEEFBFF), RGBColor(rgb: 0xFFFFFF)])
+    }
+
+    @Test func `following again recalculates from the light colors`() {
+        var design = StylePreset.slide.design()
+        design.followSystemAppearance()
+        design.palette = StylePreset.mint.palette
+
+        design.followSystemAppearance()
+
+        #expect(design.darkPalette == StylePreset.mint.palette.darkCounterpart)
+    }
+
+    @Test func `stopping drops the dark palette`() {
+        var design = StylePreset.slide.design()
+        design.followSystemAppearance()
+
+        design.stopFollowingSystemAppearance()
+
+        #expect(design.darkPalette == nil)
+        #expect(design.appearances == [.light])
+    }
+
+    @Test func `the dark look takes the dark palette`() {
+        var design = StylePreset.slide.design()
+        design.followSystemAppearance()
+
+        let light = design.look(for: .light)
+        let dark = design.look(for: .dark)
+
+        #expect(light.palette == design.palette)
+        #expect(light.appearance == .light)
+        #expect(dark.palette == design.darkPalette)
+        #expect(dark.appearance == .dark)
+        #expect(dark.elements == design.elements)
+        #expect(dark.motion == design.motion)
+    }
+
+    @Test func `without a dark palette the dark look is the light look`() {
+        let design = StylePreset.slide.design()
+
+        #expect(design.look(for: .dark) == design.look(for: .light))
+    }
+
+    private static let ink = ThemedColor(derivingDarkFrom: RGBColor(rgb: 0x17244A))
+}
+
+extension WallpaperDesign {
+    var firstText: TextElement? {
+        elements.lazy.compactMap(\.text).first
+    }
+}
+
+extension WallpaperElement {
+    var text: TextElement? {
+        guard case let .text(text) = content else { return nil }
+        return text
     }
 }

@@ -52,11 +52,18 @@ struct EditorHUD: View {
     }
 
     @ViewBuilder
+    private var textPanel: some View {
+        if let index = model.design.elements.firstIndex(where: \.isText) {
+            TextPanel(element: $model.design.elements[index])
+        }
+    }
+
+    @ViewBuilder
     private var panel: some View {
         switch tab {
         case .colors: ColorsPanel(model: model)
         case .motion: MotionPanel(motion: $model.design.motion)
-        case .text: TextPanel(headline: $model.design.headline)
+        case .text: textPanel
         }
     }
 }

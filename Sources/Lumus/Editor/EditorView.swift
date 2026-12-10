@@ -10,23 +10,15 @@ struct EditorView: View {
 
     @Bindable var model: EditorModel
     let onNewWallpaper: () -> Void
-    @State private var isEditingHeadline = false
     @State private var isApplySheetPresented = false
     @State private var desktopAnimation = DesktopAnimationModel()
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            PreviewView(design: model.design)
-                .ignoresSafeArea()
-            HeadlineEditingLayer(headline: $model.design.headline, isEditing: $isEditingHeadline)
+            PreviewView(look: model.design.look(for: .light))
                 .ignoresSafeArea()
             EditorHUD(model: model)
                 .padding([.horizontal, .bottom], Metrics.hudInset)
-        }
-        .overlay(alignment: .top) {
-            if !isEditingHeadline {
-                EditingHint()
-            }
         }
         .frame(minWidth: Metrics.minimumWidth, minHeight: Metrics.minimumHeight)
         .toolbar { toolbarContent }
@@ -58,24 +50,5 @@ struct EditorView: View {
             Button("Aplicar") { isApplySheetPresented = true }
                 .buttonStyle(.borderedProminent)
         }
-    }
-}
-
-private struct EditingHint: View {
-    private enum Metrics {
-        static let topInset = 10.0
-        static let horizontalPadding = 10.0
-        static let verticalPadding = 4.0
-    }
-
-    var body: some View {
-        Text("Clique no texto para editar direto na tela")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, Metrics.horizontalPadding)
-            .padding(.vertical, Metrics.verticalPadding)
-            .background(.thinMaterial, in: .capsule)
-            .padding(.top, Metrics.topInset)
-            .allowsHitTesting(false)
     }
 }

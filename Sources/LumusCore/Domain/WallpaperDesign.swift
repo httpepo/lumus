@@ -1,15 +1,55 @@
 import Foundation
 
-public struct WallpaperDesign: Codable, Sendable, Equatable, Hashable {
+public struct WallpaperDesign: Codable, Sendable, Hashable {
     public var palette: Palette
+    public var darkPalette: Palette?
     public var motion: Motion
-    public var headline: Headline
+    public var elements: [WallpaperElement]
 
-    public init(palette: Palette, motion: Motion, headline: Headline) {
+    public init(palette: Palette, motion: Motion, elements: [WallpaperElement]) {
         self.palette = palette
         self.motion = motion
-        self.headline = headline
+        self.elements = elements
     }
+
+    public var followsSystemAppearance: Bool {
+        darkPalette != nil
+    }
+
+    public var appearances: [Appearance] {
+        followsSystemAppearance ? [.light, .dark] : [.light]
+    }
+
+    public func look(for appearance: Appearance) -> WallpaperLook {
+        guard appearance == .dark, let darkPalette else {
+            return WallpaperLook(palette: palette, motion: motion, elements: elements, appearance: .light)
+        }
+        return WallpaperLook(palette: darkPalette, motion: motion, elements: elements, appearance: .dark)
+    }
+
+    public mutating func followSystemAppearance() {
+        darkPalette = palette.darkCounterpart
+        editTexts { text in text.color = ThemedColor(derivingDarkFrom: text.color.light) }
+    }
+
+    public mutating func stopFollowingSystemAppearance() {
+        darkPalette = nil
+    }
+
+    mutating func editTexts(_ edit: (inout TextElement) -> Void) {
+        for index in elements.indices {
+            guard case var .text(text) = elements[index].content else { continue }
+            edit(&text)
+            elements[index].content = .text(text)
+        }
+    }
+}
+
+public struct WallpaperLook: Sendable, Hashable {
+    public let palette: Palette
+    public let motion: Motion
+    public let elements: [WallpaperElement]
+    public let appearance: Appearance
 }
 
 public enum StylePreset: String, Codable, Sendable, CaseIterable {
@@ -43,13 +83,18 @@ public enum StylePreset: String, Codable, Sendable, CaseIterable {
     }
 
     public func design(text: String = standardText) -> WallpaperDesign {
-        WallpaperDesign(palette: palette, motion: .standard, headline: .standard(text: text, color: textColor))
+        let headline = TextElement(text: text, font: .lumus(.mixed), color: ThemedColor(derivingDarkFrom: textColor))
+        let element = WallpaperElement(content: .text(headline))
+        return WallpaperDesign(palette: palette, motion: .standard, elements: [element])
     }
 
     public func applied(to design: WallpaperDesign) -> WallpaperDesign {
         var restyled = design
         restyled.palette = palette
-        restyled.headline.color = textColor
+        restyled.editTexts { text in text.color = ThemedColor(derivingDarkFrom: textColor) }
+        if restyled.followsSystemAppearance {
+            restyled.followSystemAppearance()
+        }
         return restyled
     }
 

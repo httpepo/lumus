@@ -24,9 +24,10 @@ func runExport(_ request: DesignRequest, size: VideoSize?, folder: URL) async th
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let video = folder.appending(path: "wallpaper.mov")
     print("export \(request.preset.rawValue) \"\(request.text)\" at \(size.width)x\(size.height)")
-    try await LoopExporter(size: size).exportVideo(request.design, to: video, progress: ProgressPrinter().report)
-    try StillWriter.writePNG(request.design, size: size, to: folder.appending(path: "still.png"))
-    try StillWriter.writePNG(request.design, size: size.thumbnail, to: folder.appending(path: "thumbnail.png"))
+    let look = request.design.look(for: .light)
+    try await LoopExporter(size: size).exportVideo(look, to: video, progress: ProgressPrinter().report)
+    try StillWriter.writePNG(look, size: size, to: folder.appending(path: "still.png"))
+    try StillWriter.writePNG(look, size: size.thumbnail, to: folder.appending(path: "thumbnail.png"))
     try print("video: \(video.path) (\(describe(MovieInspection(url: video))))")
 }
 

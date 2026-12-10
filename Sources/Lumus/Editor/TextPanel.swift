@@ -2,7 +2,7 @@ import LumusCore
 import SwiftUI
 
 struct TextPanel: View {
-    @Binding var headline: Headline
+    @Binding var element: WallpaperElement
 
     var body: some View {
         Grid(
@@ -12,17 +12,17 @@ struct TextPanel: View {
         ) {
             GridRow {
                 Field(title: "Texto") {
-                    TextField("Texto", text: $headline.text)
+                    TextField("Texto", text: textBinding(\.text))
                 }
                 .gridCellColumns(2)
             }
             GridRow {
-                PickerField(title: "Tipografia", selection: $headline.typography, label: \.title)
-                PickerField(title: "Posição", selection: $headline.position, label: \.title)
+                PickerField(title: "Tipografia", selection: typography, label: \.title)
+                SliderField(title: "Tamanho", value: $element.size, range: element.content.sizeRange)
             }
             GridRow {
-                SliderField(title: "Tamanho", value: $headline.size, range: Headline.sizeRange)
                 Field(title: "Cor do texto") { textColors }
+                    .gridCellColumns(2)
             }
         }
     }
@@ -30,15 +30,64 @@ struct TextPanel: View {
     private var textColors: some View {
         HStack(spacing: FieldMetrics.itemSpacing) {
             ForEach(TextColorChoice.allCases, id: \.self) { choice in
-                Chip(title: choice.title, fill: choice.color.color) { headline.color = choice.color }
+                Chip(title: choice.title, fill: choice.color.color) { lightColor.wrappedValue = choice.color }
             }
             ColorPicker("Cor do texto", selection: customColor, supportsOpacity: false)
                 .labelsHidden()
         }
     }
 
+    private var typography: Binding<Typography> {
+        Binding(
+            get: { element.text?.font.lumusTypography ?? .mixed },
+            set: { textBinding(\.font).wrappedValue = .lumus($0) },
+        )
+    }
+
+    private var lightColor: Binding<RGBColor> {
+        Binding(
+            get: { element.text?.color[.light] ?? RGBColor(rgb: 0) },
+            set: { textBinding(\.color).wrappedValue[.light] = $0 },
+        )
+    }
+
     private var customColor: Binding<Color> {
-        Binding(get: { headline.color.color }, set: { headline.color = RGBColor($0) })
+        Binding(get: { lightColor.wrappedValue.color }, set: { lightColor.wrappedValue = RGBColor($0) })
+    }
+
+    private func textBinding<Value>(_ keyPath: WritableKeyPath<TextElement, Value>) -> Binding<Value> {
+        Binding(
+            get: { element.text.map { $0[keyPath: keyPath] } ?? TextElement.placeholder[keyPath: keyPath] },
+            set: { value in
+                guard var text = element.text else { return }
+                text[keyPath: keyPath] = value
+                element.content = .text(text)
+            },
+        )
+    }
+}
+
+extension WallpaperElement {
+    var isText: Bool {
+        text != nil
+    }
+
+    var text: TextElement? {
+        guard case let .text(text) = content else { return nil }
+        return text
+    }
+}
+
+private extension TextElement {
+    static let placeholder = TextElement(text: "", font: .lumus(.mixed), color: ThemedColor(
+        derivingDarkFrom: RGBColor(rgb: 0),
+    ))
+}
+
+private extension TextFont {
+    var lumusTypography: Typography? {
+        guard case let .lumus(typography) = self else { return nil }
+        return typography
     }
 }
 

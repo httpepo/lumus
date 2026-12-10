@@ -16,9 +16,10 @@ public extension ApplySteps {
                     throw .storage(error)
                 }
                 do throws(RenderError) {
-                    try await LoopExporter(size: size).exportVideo(design, to: wallpaper.video, progress: progress)
-                    try StillWriter.writePNG(design, size: size, to: wallpaper.still)
-                    try StillWriter.writePNG(design, size: size.thumbnail, to: wallpaper.thumbnail)
+                    let look = design.look(for: .light)
+                    try await LoopExporter(size: size).exportVideo(look, to: wallpaper.video, progress: progress)
+                    try StillWriter.writePNG(look, size: size, to: wallpaper.still)
+                    try StillWriter.writePNG(look, size: size.thumbnail, to: wallpaper.thumbnail)
                 } catch {
                     throw .rendering(error)
                 }
