@@ -4,6 +4,17 @@ All notable changes to Lumus are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Lumus follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- App icon with the Lumus symbol in the light, dark, clear and tinted appearances.
+- Lumus blue accent color for buttons, toggles and sliders, shown when the macOS accent color is set to Multicolor.
+
+### Changed
+
+- The menu bar icon shows the Lumus symbol.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
@@ -19,4 +30,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
+[Unreleased]: https://github.com/httpepo/lumus/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/httpepo/lumus/releases/tag/v1.0.0
