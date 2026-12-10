@@ -16,6 +16,9 @@ struct RootView: View {
                 actions: { _ in },
                 message: { failure in Text(failure) },
             )
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { _ in
+                session?.saveEdits()
+            }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
                 session?.saveEdits()
             }
