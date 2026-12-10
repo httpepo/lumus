@@ -11,8 +11,9 @@ public final class FrameRenderer {
     private static let threadgroupSide = 16
 
     public let device: any MTLDevice
+    public let compiler: AnimationCompiler
     private let queue: any MTLCommandQueue
-    private let pipeline: any MTLComputePipelineState
+    private var pipelines: PipelineCache
     private let overlayRasterizer: OverlayRasterizer
     private var overlay: (key: OverlayKey, texture: any MTLTexture)?
 
@@ -20,20 +21,25 @@ public final class FrameRenderer {
         guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
             throw .metalUnavailable
         }
-        do {
-            let library = try device.makeLibrary(source: LiquidShader.source, options: nil)
-            guard let function = library.makeFunction(name: LiquidShader.functionName) else {
-                throw RenderError.shaderCompilationFailed("missing function \(LiquidShader.functionName)")
-            }
-            pipeline = try device.makeComputePipelineState(function: function)
-        } catch let error as RenderError {
-            throw error
-        } catch {
-            throw .shaderCompilationFailed(error.localizedDescription)
-        }
+        let compiler = AnimationCompiler(device: device)
+        pipelines = try PipelineCache(builtIn: compiler.compile(.builtIn(.liquid)))
+        self.compiler = compiler
         self.device = device
         self.queue = queue
         overlayRasterizer = OverlayRasterizer(device: device, images: images)
+    }
+
+    public func compile(_ animation: Animation) throws(RenderError) -> CompiledAnimation {
+        if let cached = pipelines.compiled(animation) {
+            return cached
+        }
+        let compiled = try compiler.compile(animation)
+        pipelines.remember(compiled)
+        return compiled
+    }
+
+    public func adopt(_ compiled: CompiledAnimation) {
+        pipelines.remember(compiled)
     }
 
     public func makeCommandBuffer() throws(RenderError) -> any MTLCommandBuffer {
@@ -47,10 +53,11 @@ public final class FrameRenderer {
         into target: any MTLTexture,
         commands: any MTLCommandBuffer,
     ) throws(RenderError) {
+        let animation = try compile(look.motion.animation)
         let elements = try overlayTexture(for: look, width: target.width, height: target.height)
         guard let encoder = commands.makeComputeCommandEncoder() else { throw .textureUnavailable }
         let uniforms = ShaderUniforms(look: look, frame: frame)
-        encoder.setComputePipelineState(pipeline)
+        encoder.setComputePipelineState(animation.pipeline)
         encoder.setTexture(target, index: 0)
         encoder.setTexture(elements, index: 1)
         uniforms.values.withUnsafeBytes { bytes in

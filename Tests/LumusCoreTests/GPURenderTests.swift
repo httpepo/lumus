@@ -85,7 +85,103 @@ struct GPURenderTests {
         #expect(canvas.pixel(at: center, in: dark)[1] > canvas.pixel(at: center, in: dark)[0])
     }
 
+    @Test func `a custom animation that returns a palette color fills the frame with it`() throws {
+        let design = try Self.design(animation: """
+        float3 animation(LumusInput in) {
+            return lumusColor(in, 1);
+        }
+        """)
+        let canvas = PixelCanvas(width: 64, height: 40)
+
+        let pixels = try canvas.render(design.look(for: .light), with: FrameRenderer())
+
+        let blue = stride(from: 0, to: pixels.count, by: 4).allSatisfy { index in
+            pixels[index] <= 1 && pixels[index + 1] <= 1 && pixels[index + 2] >= 254
+        }
+        #expect(blue)
+    }
+
+    @Test func `the helpers of the prelude compile and vary across the frame`() throws {
+        let design = try Self.design(animation: """
+        float3 animation(LumusInput in) {
+            float2 q = lumusRotation(in.phase) * in.p + lumusOrbit(in, 0.5);
+            float3 tint = lumusPalette(in, in.uv.x) * 0.0;
+            return tint + float3(lumusNoise(q * 6.0), lumusFbm(q * 3.0), lumusHash(in.pixel));
+        }
+        """)
+        let canvas = PixelCanvas(width: 64, height: 40)
+
+        let pixels = try canvas.render(design.look(for: .light), with: FrameRenderer())
+
+        let reds = Set(stride(from: 0, to: pixels.count, by: 4).map { pixels[$0] })
+        let blues = Set(stride(from: 2, to: pixels.count, by: 4).map { pixels[$0] })
+        #expect(reds.count > 20)
+        #expect(blues.count > 50)
+    }
+
+    @Test func `a broken custom animation fails with the line of the error`() throws {
+        let design = try Self.design(animation: """
+        float3 animation(LumusInput in) {
+            float x = in.uv.x;
+            return float3(y, x, 0.0);
+        }
+        """)
+        let canvas = PixelCanvas(width: 16, height: 16)
+
+        #expect {
+            try canvas.render(design.look(for: .light), with: FrameRenderer())
+        } throws: { error in
+            guard case let RenderError.shaderCompilationFailed(diagnostics) = error else { return false }
+            return diagnostics.first?.line == 3 && diagnostics.first?.column == 19
+        }
+    }
+
+    @Test func `a custom animation without the animation function says how to define it`() throws {
+        let renderer = try FrameRenderer()
+
+        #expect(throws: RenderError.shaderCompilationFailed([ShaderDiagnostic(
+            line: nil,
+            column: nil,
+            message: "Defina a função float3 animation(LumusInput in)",
+        )])) {
+            try renderer.compile(.custom(CustomAnimation(name: "Empty", source: "float3 other() { return 1.0; }")))
+        }
+    }
+
+    @Test func `an animation compiled off the main thread renders without compiling again`() async throws {
+        let renderer = try FrameRenderer()
+        let compiler = renderer.compiler
+        let animation = Animation.custom(CustomAnimation(name: "Plain", source: Self.plainSource))
+
+        let compiled = try await Task.detached { try compiler.compile(animation) }.value
+        renderer.adopt(compiled)
+
+        #expect(try renderer.compile(animation).pipeline === compiled.pipeline)
+    }
+
+    @Test func `keeps the built-in animation while custom ones come and go`() throws {
+        let renderer = try FrameRenderer()
+        let builtIn = try renderer.compile(.builtIn(.aurora))
+
+        for index in 0 ..< 6 {
+            let source = Self.plainSource.replacingOccurrences(of: "0.5", with: "0.\(index)")
+            _ = try renderer.compile(.custom(CustomAnimation(name: "Plain \(index)", source: source)))
+        }
+
+        #expect(try renderer.compile(.builtIn(.liquid)).pipeline === builtIn.pipeline)
+    }
+
     private static let firstFrame = FrameParameters(phase: 0, aspect: 1.6, frameIndex: 0)
+    private static let plainSource = "float3 animation(LumusInput in) { return float3(0.5); }"
+
+    private static func design(animation source: String) throws -> WallpaperDesign {
+        var design = StylePreset.slide.design()
+        design.elements = []
+        design.motion.grain = 0
+        design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0x0000FF)])
+        design.motion.animation = .custom(CustomAnimation(name: "Test", source: source))
+        return design
+    }
 
     private static func overlayElements(picture: ImageElement) -> [WallpaperElement] {
         let script = TextElement(

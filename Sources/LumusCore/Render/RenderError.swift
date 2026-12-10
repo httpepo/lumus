@@ -3,7 +3,7 @@ import Foundation
 
 public enum RenderError: Error, Equatable, Sendable {
     case metalUnavailable
-    case shaderCompilationFailed(String)
+    case shaderCompilationFailed([ShaderDiagnostic])
     case textureUnavailable
     case bitmapContextUnavailable
     case invalidSize(width: Int, height: Int)

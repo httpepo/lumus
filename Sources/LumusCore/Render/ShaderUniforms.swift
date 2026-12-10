@@ -36,7 +36,9 @@ struct ShaderUniforms: Equatable {
         static let colorCount = 29
         static let style = 30
         static let frameIndex = 31
-        static let count = 32
+        static let progress = 32
+        static let cycles = 33
+        static let count = 36
     }
 
     private static let componentsPerColor = 4
@@ -47,7 +49,7 @@ struct ShaderUniforms: Equatable {
     init(look: WallpaperLook, frame: FrameParameters) {
         var values = [Float](repeating: 0, count: Offset.count)
         let colors = look.palette.colors
-        for slot in 0 ..< LiquidShader.maximumColors {
+        for slot in 0 ..< ShaderProgram.maximumColors {
             let color = colors[min(slot, colors.count - 1)]
             let start = Offset.palette + slot * Self.componentsPerColor
             values.replaceSubrange(start ..< start + Self.componentsPerColor, with: Self.components(color))
@@ -60,6 +62,9 @@ struct ShaderUniforms: Equatable {
         values[Offset.colorCount] = Float(colors.count)
         values[Offset.style] = Float(Self.styleIndex(look.motion.animation))
         values[Offset.frameIndex] = Float(frame.frameIndex % Self.frameIndexWrap)
+        let cycles = Double(look.motion.speed.cyclesPerLoop)
+        values[Offset.progress] = Float((frame.phase / (2 * .pi * cycles)).truncatingRemainder(dividingBy: 1))
+        values[Offset.cycles] = Float(cycles)
         self.values = values
     }
 
@@ -94,6 +99,14 @@ struct ShaderUniforms: Equatable {
 
     var frameIndex: Int {
         Int(values[Offset.frameIndex])
+    }
+
+    var progress: Float {
+        values[Offset.progress]
+    }
+
+    var cycles: Float {
+        values[Offset.cycles]
     }
 
     private static func components(_ color: RGBColor) -> [Float] {
