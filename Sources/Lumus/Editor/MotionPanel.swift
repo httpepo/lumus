@@ -6,11 +6,11 @@ struct MotionPanel: View {
     private static let trashFailureTitle = "Não foi possível mover a animação para o Lixo"
 
     @Binding var design: WallpaperDesign
+    let appearance: Appearance
     @State private var savedAnimations: [LumusCore.CustomAnimation] = []
     @State private var editor: ShaderEditorModel?
     @State private var isImporting = false
     @State private var problem: AnimationProblem?
-    @Environment(\.colorScheme) private var colorScheme
     private let library = AnimationLibrary.standard
 
     var body: some View {
@@ -101,7 +101,7 @@ struct MotionPanel: View {
     }
 
     private func openEditor(for animation: LumusCore.CustomAnimation) {
-        editor = ShaderEditorModel(editing: animation, design: design, appearance: Appearance(colorScheme))
+        editor = ShaderEditorModel(editing: animation, design: design, appearance: appearance)
     }
 
     private func importShader(_ choice: Result<URL, any Error>) {
@@ -193,11 +193,5 @@ private struct AnimationChipStyle: ButtonStyle {
 
     private var border: Color {
         isSelected ? LumusColor.borderAccent : LumusColor.borderDefault
-    }
-}
-
-private extension Appearance {
-    init(_ colorScheme: ColorScheme) {
-        self = colorScheme == .dark ? .dark : .light
     }
 }
