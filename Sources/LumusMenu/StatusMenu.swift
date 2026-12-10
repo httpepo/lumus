@@ -4,7 +4,8 @@ import os
 
 @MainActor
 final class StatusMenu: NSObject, NSMenuDelegate {
-    private static let symbolName = "play.rectangle"
+    private static let symbolResource = "Symbol"
+    private static let symbolSize = NSSize(width: 16, height: 16)
     private static let controlTool = "Contents/MacOS/lumusctl"
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -29,7 +30,14 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     func show() {
-        statusItem.button?.image = NSImage(systemSymbolName: Self.symbolName, accessibilityDescription: "Lumus")
+        guard let symbol = Bundle.main.image(forResource: Self.symbolResource) else {
+            log.error("The menu bar helper has no \(Self.symbolResource, privacy: .public) image in its resources")
+            return
+        }
+        symbol.isTemplate = true
+        symbol.size = Self.symbolSize
+        symbol.accessibilityDescription = "Lumus"
+        statusItem.button?.image = symbol
     }
 
     func menuNeedsUpdate(_: NSMenu) {

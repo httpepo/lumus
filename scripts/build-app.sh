@@ -20,7 +20,7 @@ BIN="$(swift build -c release --package-path "$ROOT" --show-bin-path)"
 
 rm -rf "$APP" "$ASSET_INFO"
 mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources" "$CONTENTS/Library/LaunchAgents" "$AGENT/Contents/MacOS" \
-  "$MENU/Contents/MacOS"
+  "$MENU/Contents/MacOS" "$MENU/Contents/Resources"
 cp "$ROOT/Bundle/Info.plist" "$CONTENTS/Info.plist"
 xcrun actool "$ROOT/Bundle/AppIcon.icon" "$ROOT/Bundle/Assets.xcassets" --compile "$CONTENTS/Resources" \
   --platform macosx --target-device mac --minimum-deployment-target "$MINIMUM_SYSTEM_VERSION" \
@@ -38,6 +38,7 @@ cp "$ROOT/Bundle/LumusAgent-Info.plist" "$AGENT/Contents/Info.plist"
 cp "$BIN/LumusAgent" "$AGENT/Contents/MacOS/"
 cp "$ROOT/Bundle/LumusMenu-Info.plist" "$MENU/Contents/Info.plist"
 cp "$BIN/LumusMenu" "$MENU/Contents/MacOS/"
+cp "$ROOT/Bundle/AppIcon.icon/Assets/Symbol.svg" "$MENU/Contents/Resources/"
 cp "$BIN/Lumus" "$BIN/lumusctl" "$CONTENTS/MacOS/"
 codesign --force --timestamp=none --sign "$IDENTITY" "$AGENT"
 codesign --force --timestamp=none --sign "$IDENTITY" "$MENU"
