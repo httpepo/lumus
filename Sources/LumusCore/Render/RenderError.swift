@@ -3,13 +3,14 @@ import Foundation
 
 public enum RenderError: Error, Equatable, Sendable {
     case metalUnavailable
-    case shaderCompilationFailed(String)
+    case shaderCompilationFailed([ShaderDiagnostic])
     case textureUnavailable
     case bitmapContextUnavailable
     case invalidSize(width: Int, height: Int)
     case displayUnavailable
     case pixelBufferUnavailable
     case encoderFailed(stage: String, status: Int32)
+    case gpuFailed(String)
     case framesDropped(Int)
     case writerFailed(String)
     case imageEncodingFailed(String)

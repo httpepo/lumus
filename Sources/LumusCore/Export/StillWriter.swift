@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 public enum StillWriter {
     private static let bytesPerPixel = 4
 
-    public static func writePNG(_ design: WallpaperDesign, size: VideoSize, to url: URL) throws(RenderError) {
+    public static func writePNG(_ look: WallpaperLook, size: VideoSize, to url: URL) throws(RenderError) {
         let renderer = try FrameRenderer()
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: .rgba8Unorm, width: size.width, height: size.height, mipmapped: false,
@@ -15,7 +15,7 @@ public enum StillWriter {
         descriptor.usage = .shaderWrite
         descriptor.storageMode = .shared
         guard let texture = renderer.device.makeTexture(descriptor: descriptor) else { throw .textureUnavailable }
-        try renderer.render(design, frame: .exported(frame: 0, speed: design.motion.speed, size: size), into: texture)
+        try renderer.render(look, frame: .exported(frame: 0, speed: look.motion.speed, size: size), into: texture)
         try write(texture, to: url)
     }
 

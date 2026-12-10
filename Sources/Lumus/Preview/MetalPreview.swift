@@ -3,12 +3,12 @@ import MetalKit
 import SwiftUI
 
 struct MetalPreview: NSViewRepresentable {
-    let design: WallpaperDesign
+    let look: WallpaperLook
     let renderer: FrameRenderer
     let onFailure: (RenderError) -> Void
 
     func makeCoordinator() -> PreviewCoordinator {
-        PreviewCoordinator(renderer: renderer, design: design, onFailure: onFailure)
+        PreviewCoordinator(renderer: renderer, look: look, onFailure: onFailure)
     }
 
     func makeNSView(context: Context) -> MTKView {
@@ -24,27 +24,28 @@ struct MetalPreview: NSViewRepresentable {
     }
 
     func updateNSView(_: MTKView, context: Context) {
-        context.coordinator.design = design
+        context.coordinator.look = look
         context.coordinator.onFailure = onFailure
     }
 }
 
 @MainActor
 final class PreviewCoordinator: NSObject, MTKViewDelegate {
-    var design: WallpaperDesign
+    var look: WallpaperLook
     var onFailure: (RenderError) -> Void
     private let renderer: FrameRenderer
     private let start = ContinuousClock.now
 
-    init(renderer: FrameRenderer, design: WallpaperDesign, onFailure: @escaping (RenderError) -> Void) {
+    init(renderer: FrameRenderer, look: WallpaperLook, onFailure: @escaping (RenderError) -> Void) {
         self.renderer = renderer
-        self.design = design
+        self.look = look
         self.onFailure = onFailure
     }
 
     func mtkView(_: MTKView, drawableSizeWillChange _: CGSize) {}
 
     func draw(in view: MTKView) {
+        guard renderer.isReadyToDraw(look.motion.animation) else { return }
         do {
             try render(in: view)
         } catch {
@@ -58,11 +59,11 @@ final class PreviewCoordinator: NSObject, MTKViewDelegate {
         let target = drawable.texture
         let frame = FrameParameters.preview(
             seconds: (ContinuousClock.now - start) / .seconds(1),
-            speed: design.motion.speed,
+            speed: look.motion.speed,
             aspect: Double(target.width) / Double(target.height),
         )
         let commands = try renderer.makeCommandBuffer()
-        try renderer.encode(design, frame: frame, into: target, commands: commands)
+        try renderer.encode(look, frame: frame, into: target, commands: commands)
         commands.present(drawable)
         commands.commit()
     }

@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A home screen with the Lumus logo and "What's new?". It shows the five starting styles, a "Novidades" panel and "Meus wallpapers", the library of the wallpapers you made.
+- The library saves each wallpaper while you edit it, with a thumbnail, in `~/Library/Application Support/Lumus/Library`. From the home screen you open, rename, duplicate or move a wallpaper to the Trash. A thumbnail older than its wallpaper, as after quitting right after an edit, is drawn again when the home screen opens.
+- Free elements on the wallpaper: texts in any font installed on the Mac, emojis and images, anywhere on the screen. On the preview you click to select, drag with a snap to the center lines, resize from the corner handle and double-click a text to edit it. Delete removes the selection and Esc clears it. The Elementos panel lists the layers and duplicates, reorders and removes them.
+- Custom animations. You write a Metal function `float3 animation(LumusInput in)` in a shader editor that shows errors as you type and keeps the last version that compiled. It comes with a reference, four examples (Ondas, Plasma, Listras and Bolhas) and import of `.metal` files. Command-Return uses the animation, so Return always types a new line. Saved animations live in `~/Library/Application Support/Lumus/Animations`.
+- Light and dark wallpapers. The "Muda com o tema do sistema" switch creates a dark version with a derived palette and light text, and the Claro/Escuro control in the editor edits each one. Apply renders one video per appearance, and the desktop crossfades when macOS switches between light and dark.
+- The lock screen aerial of a light and dark wallpaper carries a light and a dark variant.
+- `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
+
+### Changed
+
+- The app follows the Lumus design system from "Jobs of the future": its colors, gradients, capsule buttons and glass panels in light and dark, and the Inter and Instrument Serif typefaces when they are installed.
+- The mixed, sans and serif text styles render with Inter SemiBold and Instrument Serif Italic when those fonts are installed, and with the system fonts otherwise.
+- The home screen replaces the style gallery. In the editor, "Início" replaces "Novo wallpaper" and sits next to a field that renames the wallpaper.
+- The Texto tab is now Elementos, and a wallpaper holds any number of texts instead of a single headline.
+- Lumus opens a single window, and closing it quits the app after saving the wallpaper being edited. The desktop animation keeps playing.
+- `lumusctl status` lists the dark video next to the light one.
+
 ## [1.2.0] - 2026-12-10
 
 ### Added

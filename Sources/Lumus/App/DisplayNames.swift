@@ -29,16 +29,6 @@ extension Typography {
     }
 }
 
-extension HeadlinePosition {
-    var title: String {
-        switch self {
-        case .top: "Topo"
-        case .center: "Centro"
-        case .bottom: "Base"
-        }
-    }
-}
-
 extension ApplyTarget {
     var title: String {
         switch self {

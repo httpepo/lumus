@@ -11,19 +11,17 @@ public extension ApplySteps {
             render: { design, progress throws(ApplyFailure) in
                 let wallpaper: AppliedWallpaper
                 do throws(AppliedStoreError) {
-                    wallpaper = try store.prepareFolder()
+                    wallpaper = try store.prepareFolder(appearances: design.appearances)
                 } catch {
                     throw .storage(error)
                 }
                 do throws(RenderError) {
-                    try await LoopExporter(size: size).exportVideo(design, to: wallpaper.video, progress: progress)
-                    try StillWriter.writePNG(design, size: size, to: wallpaper.still)
-                    try StillWriter.writePNG(design, size: size.thumbnail, to: wallpaper.thumbnail)
+                    try await VariantWriter(size: size).writeEachLook(of: design, into: wallpaper, progress: progress)
                 } catch {
                     throw .rendering(error)
                 }
                 do {
-                    try JSONEncoder().encode(design).write(to: wallpaper.design, options: .atomic)
+                    try LumusJSON.encoder().encode(design).write(to: wallpaper.design, options: .atomic)
                     try store.publish(wallpaper)
                 } catch let error as AppliedStoreError {
                     throw .storage(error)

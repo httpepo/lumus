@@ -3,10 +3,7 @@ import SwiftUI
 
 struct ApplySheet: View {
     private enum Metrics {
-        static let width = 380.0
-        static let padding = 20.0
-        static let spacing = 14.0
-        static let toggleSpacing = 8.0
+        static let width = 420.0
     }
 
     let design: WallpaperDesign
@@ -14,33 +11,39 @@ struct ApplySheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.spacing) {
+        VStack(alignment: .leading, spacing: LumusSpacing.large) {
             Text("Aplicar wallpaper")
-                .font(.headline)
+                .lumusTextStyle(.heading)
+                .foregroundStyle(LumusColor.ink900)
             targetToggles
             ApplyStatus(phase: model.phase)
             actions
         }
-        .padding(Metrics.padding)
+        .padding(LumusSpacing.large)
         .frame(width: Metrics.width)
+        .background(LumusColor.ice50)
         .interactiveDismissDisabled(model.phase.isRunning)
     }
 
     private var targetToggles: some View {
-        VStack(alignment: .leading, spacing: Metrics.toggleSpacing) {
+        VStack(alignment: .leading, spacing: LumusSpacing.small) {
             ForEach(ApplyTarget.allCases, id: \.self) { target in
-                Toggle(target.title, isOn: selection(of: target))
+                TargetToggle(title: target.title, isOn: selection(of: target))
             }
         }
+        .padding(LumusSpacing.medium)
+        .lumusCard()
         .disabled(model.phase.isRunning)
     }
 
     private var actions: some View {
-        HStack {
+        HStack(spacing: LumusSpacing.small) {
             Spacer()
             Button(model.phase == .done ? "Fechar" : "Cancelar") { dismiss() }
+                .buttonStyle(.lumusSecondary)
                 .keyboardShortcut(.cancelAction)
             Button("Aplicar") { Task { await model.apply(design) } }
+                .buttonStyle(.lumusPrimary)
                 .keyboardShortcut(.defaultAction)
         }
         .disabled(model.phase.isRunning)
@@ -60,25 +63,68 @@ struct ApplySheet: View {
     }
 }
 
-private struct ApplyStatus: View {
-    private enum Metrics {
-        static let spacing = 6.0
-    }
+private struct TargetToggle: View {
+    let title: String
+    @Binding var isOn: Bool
 
+    var body: some View {
+        HStack {
+            Text(title)
+                .lumusTextStyle(.body)
+                .foregroundStyle(LumusColor.ink900)
+            Spacer()
+            Toggle(title, isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(LumusColor.cornflower600)
+        }
+    }
+}
+
+private struct ApplyStatus: View {
     let phase: ApplyPhase
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.spacing) {
-            if let progress = phase.progress {
-                ProgressView(value: progress)
+        VStack(alignment: .leading, spacing: LumusSpacing.small) {
+            progress
+                .tint(LumusColor.cornflower600)
+            if phase.isFailure {
+                ApplyFailureMessage(message: phase.statusText)
             } else {
-                ProgressView()
-                    .progressViewStyle(.linear)
+                Text(phase.statusText)
+                    .lumusTextStyle(.body)
+                    .foregroundStyle(LumusColor.ink600)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text(phase.statusText)
-                .font(.callout)
-                .foregroundStyle(phase.isFailure ? Color.red : Color.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    @ViewBuilder
+    private var progress: some View {
+        if let progress = phase.progress {
+            ProgressView(value: progress)
+        } else {
+            ProgressView()
+                .progressViewStyle(.linear)
+        }
+    }
+}
+
+private struct ApplyFailureMessage: View {
+    let message: String
+
+    var body: some View {
+        Label {
+            Text(message)
+                .lumusTextStyle(.body)
+                .foregroundStyle(LumusColor.ink900)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .symbolRenderingMode(.multicolor)
+        }
+        .padding(LumusSpacing.medium)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(LumusColor.sky200, in: .rect(cornerRadius: LumusRadius.medium, style: .continuous))
     }
 }

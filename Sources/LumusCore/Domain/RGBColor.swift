@@ -38,8 +38,34 @@ public struct RGBColor: Sendable, Equatable, Hashable {
         String(format: "#%02x%02x%02x", byte(red), byte(green), byte(blue))
     }
 
+    public var relativeLuminance: Double {
+        Luminance.redWeight * Luminance.linear(red)
+            + Luminance.greenWeight * Luminance.linear(green)
+            + Luminance.blueWeight * Luminance.linear(blue)
+    }
+
+    var byteQuantized: RGBColor {
+        RGBColor(rgb: UInt32(byte(red)) << 16 | UInt32(byte(green)) << 8 | UInt32(byte(blue)))
+    }
+
     private func byte(_ channel: Double) -> Int {
         Int((channel * Self.channelMax).rounded())
+    }
+}
+
+private enum Luminance {
+    static let redWeight = 0.2126
+    static let greenWeight = 0.7152
+    static let blueWeight = 0.0722
+    static let linearSegmentEnd = 0.04045
+    static let linearSegmentSlope = 12.92
+    static let curveOffset = 0.055
+    static let curveScale = 1.055
+    static let curveExponent = 2.4
+
+    static func linear(_ channel: Double) -> Double {
+        guard channel > linearSegmentEnd else { return channel / linearSegmentSlope }
+        return pow((channel + curveOffset) / curveScale, curveExponent)
     }
 }
 

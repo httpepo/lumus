@@ -13,7 +13,7 @@ struct LumusApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
 
     var body: some Scene {
-        WindowGroup("Lumus") {
+        Window("Lumus", id: "main") {
             RootView()
         }
         .defaultSize(width: WindowSize.width, height: WindowSize.height)

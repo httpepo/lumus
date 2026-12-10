@@ -1,8 +1,9 @@
 import Metal
 
 public final class FrameRenderer {
-    private struct MaskKey: Equatable {
-        let headline: Headline
+    private struct OverlayKey: Equatable {
+        let elements: [WallpaperElement]
+        let appearance: Appearance
         let width: Int
         let height: Int
     }
@@ -10,27 +11,39 @@ public final class FrameRenderer {
     private static let threadgroupSide = 16
 
     public let device: any MTLDevice
+    public let compiler: AnimationCompiler
     private let queue: any MTLCommandQueue
-    private let pipeline: any MTLComputePipelineState
-    private var mask: (key: MaskKey, texture: any MTLTexture)?
+    private var pipelines: PipelineCache
+    private let overlayRasterizer: OverlayRasterizer
+    private var overlay: (key: OverlayKey, texture: any MTLTexture)?
 
-    public init() throws(RenderError) {
+    public init(images: ImageAssetStore = .standard) throws(RenderError) {
         guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
             throw .metalUnavailable
         }
-        do {
-            let library = try device.makeLibrary(source: LiquidShader.source, options: nil)
-            guard let function = library.makeFunction(name: LiquidShader.functionName) else {
-                throw RenderError.shaderCompilationFailed("missing function \(LiquidShader.functionName)")
-            }
-            pipeline = try device.makeComputePipelineState(function: function)
-        } catch let error as RenderError {
-            throw error
-        } catch {
-            throw .shaderCompilationFailed(error.localizedDescription)
-        }
+        let compiler = AnimationCompiler(device: device)
+        pipelines = try PipelineCache(builtIn: compiler.compile(.builtIn(.liquid)))
+        self.compiler = compiler
         self.device = device
         self.queue = queue
+        overlayRasterizer = OverlayRasterizer(device: device, images: images)
+    }
+
+    public func compile(_ animation: Animation) throws(RenderError) -> CompiledAnimation {
+        if let cached = pipelines.compiled(animation) {
+            return cached
+        }
+        let compiled = try compiler.compile(animation)
+        pipelines.remember(compiled)
+        return compiled
+    }
+
+    public func isReadyToDraw(_ animation: Animation) -> Bool {
+        pipelines.contains(animation)
+    }
+
+    public func adopt(_ compiled: CompiledAnimation) {
+        pipelines.remember(compiled)
     }
 
     public func makeCommandBuffer() throws(RenderError) -> any MTLCommandBuffer {
@@ -39,17 +52,18 @@ public final class FrameRenderer {
     }
 
     public func encode(
-        _ design: WallpaperDesign,
+        _ look: WallpaperLook,
         frame: FrameParameters,
         into target: any MTLTexture,
         commands: any MTLCommandBuffer,
     ) throws(RenderError) {
-        let headlineMask = try headlineMask(for: design.headline, width: target.width, height: target.height)
+        let animation = try compile(look.motion.animation)
+        let elements = try overlayTexture(for: look, width: target.width, height: target.height)
         guard let encoder = commands.makeComputeCommandEncoder() else { throw .textureUnavailable }
-        let uniforms = ShaderUniforms(design: design, frame: frame)
-        encoder.setComputePipelineState(pipeline)
+        let uniforms = ShaderUniforms(look: look, frame: frame)
+        encoder.setComputePipelineState(animation.pipeline)
         encoder.setTexture(target, index: 0)
-        encoder.setTexture(headlineMask, index: 1)
+        encoder.setTexture(elements, index: 1)
         uniforms.values.withUnsafeBytes { bytes in
             if let base = bytes.baseAddress {
                 encoder.setBytes(base, length: bytes.count, index: 0)
@@ -63,23 +77,30 @@ public final class FrameRenderer {
     }
 
     public func render(
-        _ design: WallpaperDesign,
+        _ look: WallpaperLook,
         frame: FrameParameters,
         into target: any MTLTexture,
     ) throws(RenderError) {
         let commands = try makeCommandBuffer()
-        try encode(design, frame: frame, into: target, commands: commands)
+        try encode(look, frame: frame, into: target, commands: commands)
         commands.commit()
         commands.waitUntilCompleted()
+        if let failure = commands.error {
+            throw .gpuFailed(failure.localizedDescription)
+        }
     }
 
-    private func headlineMask(for headline: Headline, width: Int, height: Int) throws(RenderError) -> any MTLTexture {
-        let key = MaskKey(headline: headline, width: width, height: height)
-        if let mask, mask.key == key {
-            return mask.texture
+    private func overlayTexture(
+        for look: WallpaperLook,
+        width: Int,
+        height: Int,
+    ) throws(RenderError) -> any MTLTexture {
+        let key = OverlayKey(elements: look.elements, appearance: look.appearance, width: width, height: height)
+        if let overlay, overlay.key == key {
+            return overlay.texture
         }
-        let texture = try HeadlineRasterizer.makeMask(for: headline, width: width, height: height, device: device)
-        mask = (key, texture)
+        let texture = try overlayRasterizer.makeTexture(for: look, width: width, height: height)
+        overlay = (key, texture)
         return texture
     }
 }

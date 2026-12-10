@@ -1,17 +1,21 @@
 # Lumus
 
-Lumus is a macOS app for designing animated wallpapers. You pick colors, text and motion, watch a live preview, and apply the result to the desktop and the lock screen. The interface is in Brazilian Portuguese.
+Lumus is a macOS app for designing animated wallpapers. You pick colors and motion, place texts, emojis and images, watch a live preview, and apply the result to the desktop and the lock screen. A wallpaper can follow the system appearance and switch between light and dark by itself. The interface is in Brazilian Portuguese.
 
 ## Features
 
-- A gallery of five starting styles: Slide, Pôr do sol, Menta, Lavanda and Noite.
+- A home screen with the Lumus logo and "What's new?", five starting styles (Slide, Pôr do sol, Menta, Lavanda and Noite) and "Meus wallpapers", your library.
+- The library saves each wallpaper while you edit it. From the home screen you open, rename, duplicate or move a wallpaper to the Trash.
 - A full-screen editor with a floating panel:
-  - Colors: 2 to 6 colors with the system color picker, plus ready-made palettes.
-  - Motion: three styles (Líquido, Aurora, Malha), speed, intensity, glow and grain.
-  - Text: content, typography (mixed, sans or serif), position, size and color. You can also edit the text directly on the preview.
+  - Cores: 2 to 6 colors with the system color picker, ready-made palettes, and the switch that makes the wallpaper follow the system appearance.
+  - Movimento: three built-in styles (Líquido, Aurora, Malha) or an animation of your own, plus speed, intensity, glow and grain.
+  - Elementos: texts in any font installed on the Mac, emojis and images, with a list of layers.
+- Elements go anywhere on the preview. You drag them with a snap to the center lines, resize them from the corner handle and double-click a text to edit it.
+- A shader editor for animations of your own, written in Metal. It shows errors as you type, has a reference and four examples, and imports `.metal` files.
+- Light and dark versions of the same wallpaper. Lumus derives the dark palette and the Claro/Escuro control in the editor lets you adjust each version.
 - A live preview drawn by the same Metal renderer that exports the final video.
 - Apply renders a seamless 30-second loop at 60 fps, at the native resolution of the main display, as HEVC Main 10 with temporal layers.
-- The desktop animation runs in a background agent that starts at login.
+- The desktop animation runs in a background agent that starts at login. It crossfades between the light and dark videos when macOS switches appearance.
 - The lock screen plays the video as a custom macOS aerial. An optional target also selects it as the screen saver.
 - A menu bar icon turns the desktop animation off and on. When it is off, the agent process ends and the desktop shows your regular macOS wallpaper.
 - `lumusctl`, a command-line tool that applies, exports and inspects everything without the interface.
@@ -20,6 +24,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors, text an
 
 - macOS 26 or later on Apple silicon. Lumus was built and tested on macOS 27.2.1 with an M4.
 - Xcode 27 with Swift 6.4.
+- Optionally, the Inter and Instrument Serif fonts. When they are installed, the interface and the mixed, sans and serif text styles use them. Otherwise Lumus uses the system fonts.
 - A Developer ID Application or Apple Development signing identity in your keychain, and network access during the build. `scripts/build-app.sh` signs every bundle with the Developer ID identity when there is one, with the hardened runtime and a secure timestamp from Apple.
 
 ## Build
@@ -59,7 +64,7 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 ## Usage
 
 1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
-2. Pick a style in the gallery and adjust colors, text and motion.
+2. Pick a style on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
 3. Close System Settings, then click "Aplicar". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
 4. Use the menu bar icon to turn the desktop animation off or on, or to open the editor.
 
@@ -69,22 +74,22 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 
 | Command | What it does |
 | --- | --- |
-| `export [--preset NAME] [--text TEXT] [--size WxH] [--out DIR]` | Renders the video and a still image without installing them |
-| `apply [--preset NAME] [--text TEXT] [--targets desktop,lockScreen,screenSaver]` | Renders and installs a wallpaper |
+| `export [--preset NAME] [--text TEXT] [--design FILE] [--size WxH] [--out DIR] [--still-only]` | Renders the video and a still image without installing them |
+| `apply [--preset NAME] [--text TEXT] [--design FILE] [--targets desktop,lockScreen,screenSaver]` | Renders and installs a wallpaper |
 | `status` | Prints the applied wallpaper, the agents, the aerial selection and the catalog |
 | `repair-agent` | Registers the background helpers again when they are stale |
 | `animation` | Prints `on` or `off` |
 | `stop` | Turns the desktop animation off |
 | `start` | Turns the desktop animation on |
 
-Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`.
+Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`. `--design` reads a saved wallpaper, such as `~/Library/Application Support/Lumus/Library/<id>/wallpaper.json`, or a design JSON, and replaces `--preset` and `--text`. `--still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 
 ## How it works
 
 | Part | Role |
 | --- | --- |
-| `LumusCore` | Domain types, Metal renderer, video exporter and installers |
-| `Lumus` | The SwiftUI editor |
+| `LumusCore` | Domain types, Metal renderer, video exporter, library and installers |
+| `Lumus` | The SwiftUI app: home screen, library, editor and shader editor |
 | `LumusAgent` | Plays the applied video behind the desktop icons, in a window at the desktop level of every display |
 | `LumusMenu` | The menu bar icon, which keeps running while the desktop animation is off |
 | `lumusctl` | The command-line tool |
@@ -94,6 +99,8 @@ Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`.
 ## Limitations
 
 - The lock screen integration relies on the aerial catalog under `~/Library/Application Support/com.apple.wallpaper`. Apple does not document it, so a macOS update can change it. Applying again or running `lumusctl repair-agent` fixes the common cases.
+- A light and dark wallpaper installs one lock screen aerial with a light and a dark variant. Whether the lock screen switches with the appearance depends on macOS honoring those variants, which Apple does not document either.
+- A text keeps the PostScript name of its font. On a Mac without that font, the text renders in the system font.
 - Lumus is distributed outside the Mac App Store and does not use the App Sandbox, because the sandbox does not allow writing to the system wallpaper catalog.
 
 ## License

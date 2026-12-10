@@ -75,21 +75,30 @@ public struct LumusStatus: Sendable {
         lines.append(contentsOf: agentLines())
         lines.append(contentsOf: menuBarHelperLines())
         guard let applied else { return LumusStatus(lines: lines) }
-        let assetID = applied.id.uuidString
+        let aerials = LumusAerials(applied, system: system)
+        let assetID = aerials.representative.assetID.uuidString
         lines.append(contentsOf: storeIndexLines(assetID: assetID, system: system))
-        lines.append(contentsOf: catalogLines(assetID: assetID, system: system))
-        lines.append(contentsOf: aerialFileLines(assetID: assetID, system: system))
+        lines.append(contentsOf: catalogLines(aerials, system: system))
+        lines.append(contentsOf: aerialFileLines(aerials))
         lines.append(contentsOf: extensionLogLines(assetID: assetID))
         return LumusStatus(lines: lines)
     }
 
     private static func appliedLines(_ applied: AppliedWallpaper?) -> [String] {
         guard let applied else { return ["applied: none"] }
-        let movie = (try? MovieInspection(url: applied.video)).map { inspection in
+        let videos = applied.appearances.map { appearance in
+            let video = applied.video(for: appearance)
+            let label = appearance == .light ? "applied video" : "applied \(appearance.rawValue) video"
+            return "\(label): \(video.path) (\(movieSummary(video)))"
+        }
+        return ["applied: \(applied.id.uuidString)"] + videos
+    }
+
+    private static func movieSummary(_ video: URL) -> String {
+        (try? MovieInspection(url: video)).map { inspection in
             "hevc \(yes(inspection.isHEVC)), tscl+tsas \(yes(inspection.hasTemporalLayerGroups)), "
                 + "frames \(inspection.frameCount)"
         } ?? "unreadable"
-        return ["applied: \(applied.id.uuidString)", "applied video: \(applied.video.path) (\(movie))"]
     }
 
     private static func agentLines() -> [String] {
@@ -131,20 +140,20 @@ public struct LumusStatus: Sendable {
         ]
     }
 
-    private static func catalogLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
+    private static func catalogLines(_ aerials: LumusAerials, system: SystemWallpaperLocations) -> [String] {
         let builtIn = catalogVersion(at: system.builtInCatalog)
         guard let catalog = try? Data(contentsOf: system.catalog) else { return ["catalog: missing"] }
         let owned = AerialCatalog.ownedAssets(in: catalog).map(\.id)
         let version = catalogVersion(at: system.catalog)
-        let present = yes(owned.contains(assetID))
+        let present = yes(aerials.assetIDs.isSubset(of: owned))
         return [
             "catalog version: \(version.map(String.init) ?? "?") (built-in \(builtIn.map(String.init) ?? "?"))",
             "catalog Lumus assets: \(owned.joined(separator: ", ")) (current present \(present))",
         ]
     }
 
-    private static func aerialFileLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
-        [system.video(assetID: assetID), system.thumbnail(id: assetID)].map { file in
+    static func aerialFileLines(_ aerials: LumusAerials) -> [String] {
+        aerials.variants.flatMap { [$0.aerial.videoURL, $0.aerial.thumbnailURL] }.map { file in
             let exists = FileManager.default.fileExists(atPath: file.path)
             let sourceMatches = ExtendedAttributes.read("SourceURL", from: file) == file.absoluteString
             let etag = ExtendedAttributes.read("LastETag", from: file) ?? "none"

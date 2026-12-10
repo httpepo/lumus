@@ -6,27 +6,22 @@ struct EditorView: View {
         static let hudInset = 22.0
         static let minimumWidth = 760.0
         static let minimumHeight = 560.0
+        static let nameFieldWidth = 220.0
     }
 
     @Bindable var model: EditorModel
-    let onNewWallpaper: () -> Void
-    @State private var isEditingHeadline = false
+    @Binding var name: String
+    let onHome: () -> Void
     @State private var isApplySheetPresented = false
     @State private var desktopAnimation = DesktopAnimationModel()
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            PreviewView(design: model.design)
-                .ignoresSafeArea()
-            HeadlineEditingLayer(headline: $model.design.headline, isEditing: $isEditingHeadline)
+            PreviewView(look: model.look)
+                .overlay { ElementCanvas(model: model) }
                 .ignoresSafeArea()
             EditorHUD(model: model)
                 .padding([.horizontal, .bottom], Metrics.hudInset)
-        }
-        .overlay(alignment: .top) {
-            if !isEditingHeadline {
-                EditingHint()
-            }
         }
         .frame(minWidth: Metrics.minimumWidth, minHeight: Metrics.minimumHeight)
         .toolbar { toolbarContent }
@@ -48,34 +43,42 @@ struct EditorView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Button("Novo wallpaper", systemImage: "plus", action: onNewWallpaper)
-                .help("Escolher outro estilo")
+            Button("Início", systemImage: "house", action: onHome)
+                .help("Voltar ao início")
+        }
+        ToolbarItem(placement: .navigation) {
+            TextField("Nome do wallpaper", text: $name)
+                .textFieldStyle(.roundedBorder)
+                .frame(width: Metrics.nameFieldWidth)
+                .help("Renomear o wallpaper")
+        }
+        if model.followsSystemAppearance {
+            ToolbarItem(placement: .principal) {
+                AppearancePicker(appearance: $model.appearance)
+            }
         }
         ToolbarItem(placement: .primaryAction) {
             DesktopAnimationButton(model: desktopAnimation)
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Aplicar") { isApplySheetPresented = true }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.lumusPrimary)
         }
     }
 }
 
-private struct EditingHint: View {
-    private enum Metrics {
-        static let topInset = 10.0
-        static let horizontalPadding = 10.0
-        static let verticalPadding = 4.0
-    }
+private struct AppearancePicker: View {
+    @Binding var appearance: Appearance
 
     var body: some View {
-        Text("Clique no texto para editar direto na tela")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, Metrics.horizontalPadding)
-            .padding(.vertical, Metrics.verticalPadding)
-            .background(.thinMaterial, in: .capsule)
-            .padding(.top, Metrics.topInset)
-            .allowsHitTesting(false)
+        Picker("Tema em edição", selection: $appearance) {
+            ForEach(Appearance.allCases, id: \.self) { appearance in
+                Label(appearance.title, systemImage: appearance.systemImage)
+                    .tag(appearance)
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelStyle(.titleAndIcon)
+        .help("Escolhe o tema que a prévia mostra e que as cores editam")
     }
 }

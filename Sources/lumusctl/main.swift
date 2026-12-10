@@ -19,25 +19,43 @@ func describe(_ inspection: MovieInspection) -> String {
     "hevc \(inspection.isHEVC), tscl+tsas \(inspection.hasTemporalLayerGroups), frames \(inspection.frameCount)"
 }
 
-func runExport(_ request: DesignRequest, size: VideoSize?, folder: URL) async throws {
-    let size = try size ?? VideoSize.mainDisplay()
-    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    let video = folder.appending(path: "wallpaper.mov")
-    print("export \(request.preset.rawValue) \"\(request.text)\" at \(size.width)x\(size.height)")
-    try await LoopExporter(size: size).exportVideo(request.design, to: video, progress: ProgressPrinter().report)
-    try StillWriter.writePNG(request.design, size: size, to: folder.appending(path: "still.png"))
-    try StillWriter.writePNG(request.design, size: size.thumbnail, to: folder.appending(path: "thumbnail.png"))
-    try print("video: \(video.path) (\(describe(MovieInspection(url: video))))")
+func runExport(_ request: ExportRequest) async throws {
+    let design = try request.design.load()
+    let size = try request.size ?? VideoSize.mainDisplay()
+    try FileManager.default.createDirectory(at: request.folder, withIntermediateDirectories: true)
+    let output = AppliedWallpaper(id: UUID(), folder: request.folder, appearances: design.appearances)
+    let writer = VariantWriter(size: size)
+    print("export \(request.design.summary) at \(size.width)x\(size.height)")
+    switch request.contents {
+    case .stillsOnly:
+        for look in design.looks {
+            try writer.writeStills(of: look, into: output)
+        }
+    case .videoAndStills:
+        try await writer.writeEachLook(of: design, into: output, progress: ProgressPrinter().report)
+        for appearance in design.appearances {
+            let video = output.video(for: appearance)
+            try print("video: \(video.path) (\(describe(MovieInspection(url: video))))")
+        }
+    }
+    for appearance in design.appearances {
+        print("still: \(output.still(for: appearance).path)")
+        print("thumbnail: \(output.thumbnail(for: appearance).path)")
+    }
 }
 
-func runApply(_ request: DesignRequest, targets: Set<ApplyTarget>) async throws -> Bool {
+func runApply(_ source: DesignSource, targets: Set<ApplyTarget>) async throws -> Bool {
+    let design = try source.load()
     let size = try VideoSize.mainDisplay()
     let names = targets.map(\.rawValue).sorted().joined(separator: ",")
-    print("apply \(request.preset.rawValue) \"\(request.text)\" at \(size.width)x\(size.height) to \(names)")
+    print("apply \(source.summary) at \(size.width)x\(size.height) to \(names)")
     let printer = ProgressPrinter()
-    let final = await ApplyPipeline(steps: .live(size: size)).apply(request.design, to: targets, report: printer.phase)
+    let final = await ApplyPipeline(steps: .live(size: size)).apply(design, to: targets, report: printer.phase)
     if let applied = try AppliedStore(locations: .standard()).current() {
-        try print("exported video: \(applied.video.path) (\(describe(MovieInspection(url: applied.video))))")
+        for appearance in applied.appearances {
+            let video = applied.video(for: appearance)
+            try print("exported video: \(video.path) (\(describe(MovieInspection(url: video))))")
+        }
     }
     return final == .done
 }
@@ -61,11 +79,11 @@ func runRepairAgent() async throws {
 }
 
 do {
-    switch try Command.parse(Array(CommandLine.arguments.dropFirst())) {
-    case let .export(request, size, folder):
-        try await runExport(request, size: size, folder: folder)
-    case let .apply(request, targets):
-        let succeeded = try await runApply(request, targets: targets)
+    switch try ControlCommand.parse(Array(CommandLine.arguments.dropFirst())) {
+    case let .export(request):
+        try await runExport(request)
+    case let .apply(source, targets):
+        let succeeded = try await runApply(source, targets: targets)
         if targets.contains(.desktop) {
             await waitForDesktopAgent(toBeRunning: true)
         }
@@ -89,7 +107,7 @@ do {
         await waitForDesktopAgent(toBeRunning: true)
         runStatus()
     }
-} catch let error as UsageError {
+} catch let error as ControlUsageError {
     printError(error.description)
     exit(ExitCode.usage)
 } catch {

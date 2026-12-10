@@ -1,0 +1,79 @@
+import Foundation
+import LumusCore
+import SwiftUI
+
+struct HomeView: View {
+    private enum Metrics {
+        static let minimumWidth = 760.0
+        static let minimumHeight = 560.0
+    }
+
+    let library: LibraryModel
+    let onOpen: (SavedWallpaper) -> Void
+    let onCreate: (StylePreset) -> Void
+    @State private var renaming: SavedWallpaper?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                HomeHero(onCreate: onCreate)
+                WallpaperGrid(library: library, onOpen: onOpen) { renaming = $0 }
+                    .padding([.horizontal, .bottom], LumusSpacing.extraLarge)
+            }
+        }
+        .ignoresSafeArea(edges: .top)
+        .scrollEdgeEffectHidden(true, for: .top)
+        .background(LumusColor.ice50)
+        .frame(minWidth: Metrics.minimumWidth, minHeight: Metrics.minimumHeight)
+        .toolbar(removing: .title)
+        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+        .sheet(item: $renaming) { wallpaper in
+            RenameSheet(name: wallpaper.name) { name in library.rename(wallpaper, to: name) }
+        }
+    }
+}
+
+private enum HomeSample {
+    private static let minute = 60.0
+    private static let day = 86400.0
+
+    @MainActor static var library: LibraryModel {
+        let root = FileManager.default.temporaryDirectory.appending(path: "lumus-home-preview")
+        return LibraryModel(library: WallpaperLibrary(locations: LumusLocations(root: root)), wallpapers: wallpapers)
+    }
+
+    private static var wallpapers: [SavedWallpaper] {
+        var night = StylePreset.night.design()
+        night.followSystemAppearance()
+        return [
+            wallpaper("Slide", design: StylePreset.slide.design(), editedAgo: 3 * minute),
+            wallpaper("Noite", design: night, editedAgo: day),
+            wallpaper("Pôr do sol cópia", design: StylePreset.sunset.design(), editedAgo: 4 * day),
+            wallpaper("Menta", design: StylePreset.mint.design(), editedAgo: 12 * day),
+        ]
+    }
+
+    private static func wallpaper(
+        _ name: String,
+        design: WallpaperDesign,
+        editedAgo seconds: Double,
+    ) -> SavedWallpaper {
+        var saved = SavedWallpaper(name: name, design: design, createdAt: .now.addingTimeInterval(-seconds))
+        saved.modifiedAt = saved.createdAt
+        return saved
+    }
+}
+
+#Preview("Início") {
+    HomeView(library: HomeSample.library, onOpen: { _ in }, onCreate: { _ in })
+        .frame(width: 1200, height: 900)
+}
+
+#Preview("Início sem wallpapers") {
+    HomeView(
+        library: LibraryModel(library: WallpaperLibrary(locations: LumusLocations(root: URL(filePath: "/dev/null")))),
+        onOpen: { _ in },
+        onCreate: { _ in },
+    )
+    .frame(width: 900, height: 900)
+}
