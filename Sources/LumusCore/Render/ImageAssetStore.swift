@@ -12,7 +12,7 @@ public enum ImageAssetError: Error, Equatable, Sendable {
 }
 
 public final class ImageAssetStore: Sendable {
-    private struct DecodedImage: @unchecked Sendable {
+    private struct DecodedImage: Sendable {
         let image: CGImage
         let maximumPixelSize: Int
     }
