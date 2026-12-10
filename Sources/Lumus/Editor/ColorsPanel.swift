@@ -29,7 +29,7 @@ struct ColorsPanel: View {
         }
     }
 
-    private var swatchesTitle: String {
+    private var swatchesTitle: LocalizedStringKey {
         guard model.followsSystemAppearance else { return "Cores do degradê, da mais clara para a mais intensa" }
         return switch model.appearance {
         case .light: "Cores do degradê no tema claro"

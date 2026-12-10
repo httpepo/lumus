@@ -62,6 +62,16 @@
         }
       }
     },
+    "Animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation"
+          }
+        }
+      }
+    },
     "Animação da mesa" : {
       "localizations" : {
         "en" : {
@@ -112,12 +122,32 @@
         }
       }
     },
+    "Brilho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glow"
+          }
+        }
+      }
+    },
     "Buscar fonte" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search fonts"
+          }
+        }
+      }
+    },
+    "Camadas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layers"
           }
         }
       }
@@ -162,12 +192,72 @@
         }
       }
     },
+    "Cor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        }
+      }
+    },
     "Cor %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Color %lld"
+          }
+        }
+      }
+    },
+    "Cor no tema claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color in Light appearance"
+          }
+        }
+      }
+    },
+    "Cor no tema escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color in Dark appearance"
+          }
+        }
+      }
+    },
+    "Cores do degradê no tema claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors in Light appearance"
+          }
+        }
+      }
+    },
+    "Cores do degradê no tema escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors in Dark appearance"
+          }
+        }
+      }
+    },
+    "Cores do degradê, da mais clara para a mais intensa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors, from lightest to most intense"
           }
         }
       }
@@ -262,6 +352,16 @@
         }
       }
     },
+    "Entrada: LumusInput in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input: LumusInput in"
+          }
+        }
+      }
+    },
     "Escolha uma fonte do Mac para ver os estilos" : {
       "localizations" : {
         "en" : {
@@ -312,12 +412,62 @@
         }
       }
     },
+    "Fonte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        }
+      }
+    },
     "Fonte: %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Font: %@"
+          }
+        }
+      }
+    },
+    "Fontes do Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Fonts"
+          }
+        }
+      }
+    },
+    "Funções do Lumus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus Functions"
+          }
+        }
+      }
+    },
+    "Granulação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grain"
+          }
+        }
+      }
+    },
+    "Imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
           }
         }
       }
@@ -338,6 +488,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Import .metal…"
+          }
+        }
+      }
+    },
+    "Intensidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity"
           }
         }
       }
@@ -495,12 +655,32 @@
         }
       }
     },
+    "Outro emoji" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other emoji"
+          }
+        }
+      }
+    },
     "Painel" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Panel"
+          }
+        }
+      }
+    },
+    "Paletas prontas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset palettes"
           }
         }
       }
@@ -575,6 +755,26 @@
         }
       }
     },
+    "Sua função" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Function"
+          }
+        }
+      }
+    },
+    "Tamanho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        }
+      }
+    },
     "Tema em edição" : {
       "localizations" : {
         "en" : {
@@ -621,6 +821,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use Animation"
+          }
+        }
+      }
+    },
+    "Velocidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed"
           }
         }
       }

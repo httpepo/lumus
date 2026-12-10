@@ -5,7 +5,7 @@ import SwiftUI
 struct TextInspector: View {
     @Binding var element: WallpaperElement
     let appearance: Appearance
-    let colorTitle: String
+    let colorTitle: LocalizedStringKey
 
     var body: some View {
         Grid(

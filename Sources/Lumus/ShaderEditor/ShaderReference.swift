@@ -60,7 +60,7 @@ struct ShaderReference: View {
         .textSelection(.enabled)
     }
 
-    private func section(_ title: String, entries: [Entry]) -> some View {
+    private func section(_ title: LocalizedStringKey, entries: [Entry]) -> some View {
         VStack(alignment: .leading, spacing: LumusSpacing.small) {
             Text(title)
                 .lumusTextStyle(.caption)

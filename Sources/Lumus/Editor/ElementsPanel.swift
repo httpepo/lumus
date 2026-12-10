@@ -102,7 +102,7 @@ struct ElementsPanel: View {
         .buttonStyle(.lumusSecondary)
     }
 
-    private var colorTitle: String {
+    private var colorTitle: LocalizedStringKey {
         guard model.followsSystemAppearance else { return "Cor" }
         return switch model.appearance {
         case .light: "Cor no tema claro"
