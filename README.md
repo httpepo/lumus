@@ -28,7 +28,15 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors, text an
 scripts/build-app.sh
 ```
 
-The script builds the Swift package and writes the signed app to `build/Lumus.app`. To run the tests and the linter:
+The script builds the Swift package and writes the signed app to `build/Lumus.app`. To package the app for a release:
+
+```bash
+scripts/build-dmg.sh
+```
+
+The script builds the app again and writes `build/Lumus-<version>.dmg`, which holds the app and a shortcut to Applications. The app is signed for development and is not notarized, so on a Mac that downloaded the DMG, Gatekeeper blocks the first launch until you allow it in System Settings > Privacy & Security.
+
+To run the tests and the linter:
 
 ```bash
 swift test
