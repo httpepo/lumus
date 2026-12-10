@@ -30,7 +30,10 @@ struct RootView: View {
             EditingScreen(session: session, onHome: goHome)
         } else {
             HomeView(library: library, onOpen: open, onCreate: create)
-                .task { library.reload() }
+                .task {
+                    library.reload()
+                    await library.renderOutdatedThumbnails()
+                }
         }
     }
 

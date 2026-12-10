@@ -21,6 +21,7 @@ final class LibraryModel {
     private(set) var wallpapers: [SavedWallpaper]
     private(set) var thumbnailsRevision = 0
     private(set) var failure: String?
+    @ObservationIgnored private var lastThumbnailRender: Task<Void, Never>?
 
     init(library: WallpaperLibrary, wallpapers: [SavedWallpaper] = []) {
         self.library = library
@@ -91,13 +92,27 @@ final class LibraryModel {
         library.thumbnail(of: wallpaper, for: appearance)
     }
 
-    func renderThumbnails(of wallpaper: SavedWallpaper) async {
-        do throws(RenderError) {
-            try await Self.writeThumbnails(of: wallpaper, in: library)
-            thumbnailsRevision += 1
-        } catch {
-            Self.log.error("Cannot render the thumbnails: \(String(describing: error), privacy: .public)")
+    func renderOutdatedThumbnails() async {
+        let outdated = wallpapers.filter { !library.hasCurrentThumbnails(of: $0) }
+        for wallpaper in outdated {
+            guard !Task.isCancelled else { return }
+            await renderThumbnails(of: wallpaper)
         }
+    }
+
+    func renderThumbnails(of wallpaper: SavedWallpaper) async {
+        let earlierRender = lastThumbnailRender
+        let render = Task {
+            await earlierRender?.value
+            do throws(RenderError) {
+                try await Self.writeThumbnails(of: wallpaper, in: library)
+                thumbnailsRevision += 1
+            } catch {
+                Self.log.error("Cannot render the thumbnails: \(String(describing: error), privacy: .public)")
+            }
+        }
+        lastThumbnailRender = render
+        await render.value
     }
 
     @concurrent
