@@ -8,10 +8,14 @@ AGENT="$CONTENTS/Library/LoginItems/LumusAgent.app"
 MENU="$CONTENTS/Library/LoginItems/LumusMenu.app"
 ASSET_INFO="$ROOT/build/AssetInfo.plist"
 MINIMUM_SYSTEM_VERSION="$(plutil -extract LSMinimumSystemVersion raw "$ROOT/Bundle/Info.plist")"
-IDENTITY="$(security find-identity -v -p codesigning | awk '/"Apple Development: / { print $2; exit }')"
+IDENTITIES="$(security find-identity -v -p codesigning)"
+IDENTITY="$(awk '/"Developer ID Application: / { print $2; exit }' <<< "$IDENTITIES")"
+if [[ -z "$IDENTITY" ]]; then
+  IDENTITY="$(awk '/"Apple Development: / { print $2; exit }' <<< "$IDENTITIES")"
+fi
 
 if [[ -z "$IDENTITY" ]]; then
-  print -u2 "no Apple Development signing identity in the keychain: SMAppService pins an ad hoc agent to one cdhash"
+  print -u2 "no Developer ID Application or Apple Development signing identity in the keychain: SMAppService pins an ad hoc agent to one cdhash"
   exit 1
 fi
 
@@ -40,10 +44,10 @@ cp "$ROOT/Bundle/LumusMenu-Info.plist" "$MENU/Contents/Info.plist"
 cp "$BIN/LumusMenu" "$MENU/Contents/MacOS/"
 cp "$ROOT/Bundle/AppIcon.icon/Assets/Symbol.svg" "$MENU/Contents/Resources/"
 cp "$BIN/Lumus" "$BIN/lumusctl" "$CONTENTS/MacOS/"
-codesign --force --timestamp --sign "$IDENTITY" "$AGENT"
-codesign --force --timestamp --sign "$IDENTITY" "$MENU"
-codesign --force --timestamp --sign "$IDENTITY" --identifier local.lumus.ctl "$CONTENTS/MacOS/lumusctl"
-codesign --force --timestamp --sign "$IDENTITY" "$APP"
+codesign --force --timestamp --options runtime --sign "$IDENTITY" "$AGENT"
+codesign --force --timestamp --options runtime --sign "$IDENTITY" "$MENU"
+codesign --force --timestamp --options runtime --sign "$IDENTITY" --identifier local.lumus.ctl "$CONTENTS/MacOS/lumusctl"
+codesign --force --timestamp --options runtime --sign "$IDENTITY" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 "$ROOT/scripts/check-bundle-identity.sh" "$APP"
 echo "built $APP"
