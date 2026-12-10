@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Releases include `Lumus-<version>.dmg`, built by `scripts/build-dmg.sh`. You install it by dragging Lumus to Applications.
+- Opened from a read-only location, such as the mounted disk image, Lumus asks you to move it to Applications and quits, instead of registering its helpers there.
 
 ### Changed
 

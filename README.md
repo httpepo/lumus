@@ -48,7 +48,7 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 
 ## Usage
 
-1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, the menu bar helper and the desktop agent register on that volume and stop when you eject it. If you built Lumus yourself, open `build/Lumus.app`.
+1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
 2. Pick a style in the gallery and adjust colors, text and motion.
 3. Close System Settings, then click "Aplicar". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
 4. Use the menu bar icon to turn the desktop animation off or on, or to open the editor.
