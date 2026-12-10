@@ -1227,6 +1227,16 @@
         }
       }
     },
+    "Novo wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Wallpaper"
+          }
+        }
+      }
+    },
     "Não deu para usar a imagem" : {
       "localizations" : {
         "en" : {

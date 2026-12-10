@@ -2,7 +2,7 @@ import LumusCore
 import SwiftUI
 
 enum NewWallpaper {
-    static let title = "Novo wallpaper"
+    static let title = String(localized: "Novo wallpaper")
     static let symbol = "plus"
     static let shortcut: KeyEquivalent = "n"
     static let style = StylePreset.slide
