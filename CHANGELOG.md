@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 - A Quit item (⌘Q) at the bottom of the menu bar menu, and `lumusctl quit`. They quit the editor after it saves the wallpaper being edited and end the desktop agent and the menu bar icon. Lumus comes back at the next login or when you open it.
 - A "+" in the home screen toolbar (⌘N) and a "Novo wallpaper" card at the start of "Meus wallpapers". Both create a wallpaper in the Slide style and open it in the editor, and the card also shows when the library is empty.
-- The interface in English and Brazilian Portuguese, in the app and in the menu bar icon. Lumus uses the language of macOS, and System Settings > General > Language & Region can give Lumus a language of its own. A Mac whose language list has neither English nor Portuguese shows Brazilian Portuguese.
+- The interface in English and Brazilian Portuguese, in the app and in the menu bar icon. Lumus uses the language of macOS, and System Settings > General > Language & Region can give Lumus a language of its own, which the menu bar icon also uses from its next start. A Mac whose language list has neither English nor Portuguese shows Brazilian Portuguese.
 - `scripts/sync-strings.sh`, which updates `Bundle/Localizable.xcstrings`, the catalog of interface text, from the code. `scripts/build-app.sh` stops when the catalog does not match the code, and `swift test` fails while an entry has no English value.
 
 ### Changed

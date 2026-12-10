@@ -19,7 +19,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 - The desktop animation runs in a background agent that starts at login. It crossfades between the light and dark videos when macOS switches appearance.
 - The lock screen plays the video as a custom macOS aerial. An optional target also selects it as the screen saver.
 - A menu bar icon turns the desktop animation off and on. When it is off, the agent process ends and the desktop shows your regular macOS wallpaper. Its Quit item ends the editor, the desktop agent and the menu bar icon itself. Lumus comes back at the next login or when you open it.
-- English and Brazilian Portuguese. Lumus uses the language of macOS. To give Lumus a language of its own, add it under Applications in System Settings > General > Language & Region.
+- English and Brazilian Portuguese. Lumus uses the language of macOS. To give Lumus a language of its own, add it under Applications in System Settings > General > Language & Region. The menu bar icon uses that language from its next start, for example after you quit Lumus from the menu bar and open it again.
 - `lumusctl`, a command-line tool that applies, exports and inspects everything without the interface.
 
 ## Requirements
@@ -113,7 +113,6 @@ Preset names are `slide`, `sunset`, `mint`, `lavender` and `night`. `--design` r
 - A light and dark wallpaper installs one lock screen aerial with a light and a dark variant. Whether the lock screen switches with the appearance depends on macOS honoring those variants, which Apple does not document either.
 - A text keeps the PostScript name of its font. On a Mac without that font, the text renders in the system font.
 - A Mac whose language list has neither English nor Portuguese shows Lumus in Brazilian Portuguese.
-- The menu bar icon uses the language of macOS, even when System Settings gives Lumus a language of its own.
 - Lumus is distributed outside the Mac App Store and does not use the App Sandbox, because the sandbox does not allow writing to the system wallpaper catalog.
 
 ## License
