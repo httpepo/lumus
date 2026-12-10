@@ -532,6 +532,26 @@
         }
       }
     },
+    "Editado %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edited %@"
+          }
+        }
+      }
+    },
+    "Editado agora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edited just now"
+          }
+        }
+      }
+    },
     "Editar código…" : {
       "localizations" : {
         "en" : {

@@ -112,15 +112,15 @@ enum EditedDateText {
     private static let justNowInterval = 60.0
     private static let formatter = {
         let formatter = RelativeDateTimeFormatter()
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Bundle.main.preferredLocalizations.first.map(Locale.init(identifier:)) ?? .current
         formatter.dateTimeStyle = .numeric
         formatter.unitsStyle = .full
         return formatter
     }()
 
     static func text(for date: Date, relativeTo now: Date) -> String {
-        guard now.timeIntervalSince(date) >= justNowInterval else { return "Editado agora" }
-        return "Editado \(formatter.localizedString(for: date, relativeTo: now))"
+        guard now.timeIntervalSince(date) >= justNowInterval else { return String(localized: "Editado agora") }
+        return String(localized: "Editado \(formatter.localizedString(for: date, relativeTo: now))")
     }
 }
 
