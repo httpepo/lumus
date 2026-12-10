@@ -17,7 +17,8 @@ struct EditorView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            PreviewView(look: model.design.look(for: .light))
+            PreviewView(look: model.look)
+                .overlay { ElementCanvas(model: model) }
                 .ignoresSafeArea()
             EditorHUD(model: model)
                 .padding([.horizontal, .bottom], Metrics.hudInset)
