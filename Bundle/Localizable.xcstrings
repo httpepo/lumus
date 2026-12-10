@@ -12,6 +12,26 @@
       },
       "shouldTranslate" : false
     },
+    "A GPU não terminou de desenhar a animação. Se ela é sua, deixe o código mais leve e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GPU didn't finish drawing the animation. If it's yours, make the code lighter and try again."
+          }
+        }
+      }
+    },
+    "A prévia ao vivo parou de funcionar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The live preview stopped working."
+          }
+        }
+      }
+    },
     "A prévia aparece quando o código compilar." : {
       "localizations" : {
         "en" : {
@@ -48,6 +68,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open"
+          }
+        }
+      }
+    },
+    "Abrir Aplicativos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Applications"
           }
         }
       }
@@ -112,12 +142,32 @@
         }
       }
     },
+    "Aurora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aurora"
+          }
+        }
+      }
+    },
     "Biblioteca" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Library"
+          }
+        }
+      }
+    },
+    "Branco" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
           }
         }
       }
@@ -158,6 +208,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
           }
         }
       }
@@ -228,6 +288,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Color in Dark appearance"
+          }
+        }
+      }
+    },
+    "Cores" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colors"
           }
         }
       }
@@ -332,6 +402,16 @@
         }
       }
     },
+    "Elementos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elements"
+          }
+        }
+      }
+    },
     "Emoji" : {
       "localizations" : {
         "en" : {
@@ -348,6 +428,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emoji %@"
+          }
+        }
+      }
+    },
+    "Emoji: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji: %@"
           }
         }
       }
@@ -382,6 +472,36 @@
         }
       }
     },
+    "Escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "Esse arquivo não é uma imagem que o Lumus consiga abrir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file isn't an image Lumus can open."
+          }
+        }
+      }
+    },
+    "Este Mac não oferece Metal para a prévia ao vivo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac doesn't support Metal for the live preview."
+          }
+        }
+      }
+    },
     "Estilo" : {
       "localizations" : {
         "en" : {
@@ -408,6 +528,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Close"
+          }
+        }
+      }
+    },
+    "Feche os Ajustes do Sistema e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit System Settings and try again."
           }
         }
       }
@@ -452,6 +582,26 @@
         }
       }
     },
+    "Gera o vídeo na resolução da sua tela e instala nos lugares marcados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renders the video at your screen's resolution and installs it in the places you checked."
+          }
+        }
+      }
+    },
+    "Gerando o vídeo… %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the video… %@"
+          }
+        }
+      }
+    },
     "Granulação" : {
       "localizations" : {
         "en" : {
@@ -492,6 +642,26 @@
         }
       }
     },
+    "Iniciando a mesa animada…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting the animated desktop…"
+          }
+        }
+      }
+    },
+    "Instalando na tela de bloqueio…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing on the lock screen…"
+          }
+        }
+      }
+    },
     "Intensidade" : {
       "localizations" : {
         "en" : {
@@ -512,6 +682,16 @@
         }
       }
     },
+    "Já existe uma aplicação em andamento. Espere ela terminar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus is already applying a wallpaper. Wait for it to finish."
+          }
+        }
+      }
+    },
     "Liga ou desliga o wallpaper animado da mesa" : {
       "localizations" : {
         "en" : {
@@ -525,12 +705,52 @@
     "Lumus" : {
       "shouldTranslate" : false
     },
+    "Líquido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid"
+          }
+        }
+      }
+    },
     "Mais emojis…" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "More Emoji…"
+          }
+        }
+      }
+    },
+    "Malha" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh"
+          }
+        }
+      }
+    },
+    "Marque pelo menos um lugar para aplicar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check at least one place to apply to."
+          }
+        }
+      }
+    },
+    "Mesa animada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animated desktop"
           }
         }
       }
@@ -545,12 +765,42 @@
         }
       }
     },
+    "Misto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixed"
+          }
+        }
+      }
+    },
+    "Mova o Lumus para Aplicativos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Lumus to Applications"
+          }
+        }
+      }
+    },
     "Mover para o Lixo" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move to Trash"
+          }
+        }
+      }
+    },
+    "Movimento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motion"
           }
         }
       }
@@ -635,6 +885,16 @@
         }
       }
     },
+    "Novo texto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New text"
+          }
+        }
+      }
+    },
     "Não deu para usar a imagem" : {
       "localizations" : {
         "en" : {
@@ -645,12 +905,222 @@
         }
       }
     },
+    "Não foi possível abrir suas animações" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open your animations"
+          }
+        }
+      }
+    },
+    "Não foi possível criar o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't create the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível desligar a animação da mesa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't turn off the desktop animation."
+          }
+        }
+      }
+    },
+    "Não foi possível duplicar o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't duplicate the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível gerar o vídeo. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't render the video. Try again."
+          }
+        }
+      }
+    },
+    "Não foi possível iniciar a mesa animada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't start the animated desktop."
+          }
+        }
+      }
+    },
+    "Não foi possível instalar o vídeo na tela de bloqueio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't install the video on the lock screen."
+          }
+        }
+      }
+    },
+    "Não foi possível ler a resolução da tela principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read the main display's resolution."
+          }
+        }
+      }
+    },
+    "Não foi possível ler seus wallpapers." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read your wallpapers."
+          }
+        }
+      }
+    },
+    "Não foi possível mover a animação para o Lixo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't move the animation to the Trash"
+          }
+        }
+      }
+    },
+    "Não foi possível mover o wallpaper para o Lixo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't move the wallpaper to the Trash."
+          }
+        }
+      }
+    },
+    "Não foi possível renomear o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't rename the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível salvar o wallpaper. As mudanças mais recentes ainda não estão guardadas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the wallpaper. Your latest changes aren't saved yet."
+          }
+        }
+      }
+    },
+    "Não foi possível salvar os arquivos do wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the wallpaper files."
+          }
+        }
+      }
+    },
     "O Lumus cria a versão escura e troca sozinho quando o Mac muda de tema." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumus creates the dark version and switches on its own when the Mac changes appearance."
+          }
+        }
+      }
+    },
+    "O Lumus está aberto de um local só de leitura, como a imagem de disco. Arraste o Lumus para a pasta Aplicativos e abra de lá. Assim o fundo animado e o ícone da barra de menus continuam funcionando depois que você ejetar a imagem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus is running from a read-only location, such as the disk image. Drag Lumus to the Applications folder and open it from there. That way the animated desktop and the menu bar icon keep working after you eject the image."
+          }
+        }
+      }
+    },
+    "O Lumus não conseguiu guardar uma cópia da imagem. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus couldn't save a copy of the image. %@"
+          }
+        }
+      }
+    },
+    "O Lumus não conseguiu ler o arquivo. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus couldn't read the file. %@"
+          }
+        }
+      }
+    },
+    "O macOS não manteve o vídeo na tela de bloqueio. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn't keep the video on the lock screen. Try again."
+          }
+        }
+      }
+    },
+    "O macOS não reiniciou o serviço de papel de parede. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn't restart the wallpaper service. Try again."
+          }
+        }
+      }
+    },
+    "O player da mesa animada não está dentro do app. Reinstale o Lumus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The animated desktop player isn't inside the app. Reinstall Lumus."
+          }
+        }
+      }
+    },
+    "O renderizador da prévia não compilou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview renderer didn't compile."
           }
         }
       }
@@ -705,6 +1175,46 @@
         }
       }
     },
+    "Permita o Lumus nos Itens de Início dos Ajustes do Sistema e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Lumus in Login Items in System Settings and try again."
+          }
+        }
+      }
+    },
+    "Preto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        }
+      }
+    },
+    "Pronto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done."
+          }
+        }
+      }
+    },
+    "Protetor de tela" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen saver"
+          }
+        }
+      }
+    },
     "Remover cor %lld" : {
       "localizations" : {
         "en" : {
@@ -755,6 +1265,36 @@
         }
       }
     },
+    "Sair" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Sans" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans"
+          }
+        }
+      }
+    },
+    "Serifa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        }
+      }
+    },
     "Sua função" : {
       "localizations" : {
         "en" : {
@@ -775,6 +1315,16 @@
         }
       }
     },
+    "Tela de bloqueio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock screen"
+          }
+        }
+      }
+    },
     "Tema em edição" : {
       "localizations" : {
         "en" : {
@@ -791,6 +1341,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        }
+      }
+    },
+    "Texto vazio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty text"
+          }
+        }
+      }
+    },
+    "Texto: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text: %@"
+          }
+        }
+      }
+    },
+    "Tinta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink"
           }
         }
       }

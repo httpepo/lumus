@@ -6,7 +6,7 @@ import Observation
 @Observable
 final class EditorModel {
     private enum NewElement {
-        static let text = "Novo texto"
+        static let text = String(localized: "Novo texto")
         static let emoji: Character = "✨"
     }
 

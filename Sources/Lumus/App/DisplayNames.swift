@@ -6,9 +6,9 @@ typealias RGBColor = LumusCore.RGBColor
 extension MotionStyle {
     var title: String {
         switch self {
-        case .liquid: "Líquido"
-        case .aurora: "Aurora"
-        case .mesh: "Malha"
+        case .liquid: String(localized: "Líquido")
+        case .aurora: String(localized: "Aurora")
+        case .mesh: String(localized: "Malha")
         }
     }
 }
@@ -22,9 +22,9 @@ extension LoopSpeed {
 extension Typography {
     var title: String {
         switch self {
-        case .mixed: "Misto"
-        case .sans: "Sans"
-        case .serif: "Serifa"
+        case .mixed: String(localized: "Misto")
+        case .sans: String(localized: "Sans")
+        case .serif: String(localized: "Serifa")
         }
     }
 }
@@ -32,9 +32,9 @@ extension Typography {
 extension ApplyTarget {
     var title: String {
         switch self {
-        case .desktop: "Mesa animada"
-        case .lockScreen: "Tela de bloqueio"
-        case .screenSaver: "Protetor de tela"
+        case .desktop: String(localized: "Mesa animada")
+        case .lockScreen: String(localized: "Tela de bloqueio")
+        case .screenSaver: String(localized: "Protetor de tela")
         }
     }
 }

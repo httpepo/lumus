@@ -9,12 +9,14 @@ final class LibraryModel {
     private nonisolated static let log = Logger(subsystem: "local.lumus.app", category: "library")
 
     private enum Failure {
-        static let reading = "Não foi possível ler seus wallpapers."
-        static let creating = "Não foi possível criar o wallpaper."
-        static let saving = "Não foi possível salvar o wallpaper. As mudanças mais recentes ainda não estão guardadas."
-        static let renaming = "Não foi possível renomear o wallpaper."
-        static let duplicating = "Não foi possível duplicar o wallpaper."
-        static let trashing = "Não foi possível mover o wallpaper para o Lixo."
+        static let reading = String(localized: "Não foi possível ler seus wallpapers.")
+        static let creating = String(localized: "Não foi possível criar o wallpaper.")
+        static let saving = String(localized: """
+        Não foi possível salvar o wallpaper. As mudanças mais recentes ainda não estão guardadas.
+        """)
+        static let renaming = String(localized: "Não foi possível renomear o wallpaper.")
+        static let duplicating = String(localized: "Não foi possível duplicar o wallpaper.")
+        static let trashing = String(localized: "Não foi possível mover o wallpaper para o Lixo.")
     }
 
     let library: WallpaperLibrary

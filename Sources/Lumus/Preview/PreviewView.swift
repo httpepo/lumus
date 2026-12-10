@@ -97,9 +97,9 @@ private struct PreviewUnavailable: View {
 
     private var message: String {
         switch error {
-        case .metalUnavailable: "Este Mac não oferece Metal para a prévia ao vivo."
-        case .shaderCompilationFailed: "O renderizador da prévia não compilou."
-        default: "A prévia ao vivo parou de funcionar."
+        case .metalUnavailable: String(localized: "Este Mac não oferece Metal para a prévia ao vivo.")
+        case .shaderCompilationFailed: String(localized: "O renderizador da prévia não compilou.")
+        default: String(localized: "A prévia ao vivo parou de funcionar.")
         }
     }
 }

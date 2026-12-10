@@ -73,9 +73,9 @@ private enum TextColorChoice: CaseIterable {
 
     var title: String {
         switch self {
-        case .ink: "Tinta"
-        case .white: "Branco"
-        case .black: "Preto"
+        case .ink: String(localized: "Tinta")
+        case .white: String(localized: "Branco")
+        case .black: String(localized: "Preto")
         }
     }
 

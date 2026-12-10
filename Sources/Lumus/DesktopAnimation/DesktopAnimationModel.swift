@@ -7,7 +7,7 @@ import os
 @Observable
 final class DesktopAnimationModel {
     private nonisolated static let log = Logger(subsystem: "local.lumus.app", category: "agent")
-    private nonisolated static let turnOffFailure = "Não foi possível desligar a animação da mesa."
+    private nonisolated static let turnOffFailure = String(localized: "Não foi possível desligar a animação da mesa.")
 
     private(set) var animation = DesktopAnimation.turnedOff
     private(set) var isSwitching = false
