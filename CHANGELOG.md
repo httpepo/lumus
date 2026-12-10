@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Builds sign with a secure timestamp from Apple, so the signature stays valid after the certificate expires.
+- Builds sign with the hardened runtime, and with a Developer ID when the keychain has one.
+
+### Fixed
+
+- The release DMG is signed with a Developer ID, notarized and stapled, so Gatekeeper opens Lumus on a Mac that downloaded it instead of saying Apple could not verify it.
 
 ## [1.1.0] - 2026-12-09
 
