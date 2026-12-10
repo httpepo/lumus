@@ -28,11 +28,14 @@ public enum AnimationTemplates {
 
     float3 animation(LumusInput in) {
         float2 drift = lumusOrbit(in, WOBBLE_DRIFT);
-        float wobble = (lumusNoise(in.p * WOBBLE_SCALE + drift) - 0.5) * WOBBLE_DEPTH * in.intensity;
+        float noise = lumusNoise(in.p * WOBBLE_SCALE + drift) - 0.5;
+        float wobble = noise * WOBBLE_DEPTH * in.intensity;
         float distanceFromCenter = length(in.p) + wobble;
 
-        float wave = sin(distanceFromCenter * RING_DENSITY - in.phase * RINGS_PER_TURN);
-        float shade = saturate(distanceFromCenter * EDGE_DARKENING + wave * RING_CONTRAST * in.intensity);
+        float ringTravel = in.phase * RINGS_PER_TURN;
+        float wave = sin(distanceFromCenter * RING_DENSITY - ringTravel);
+        float ring = wave * RING_CONTRAST * in.intensity;
+        float shade = saturate(distanceFromCenter * EDGE_DARKENING + ring);
         float3 color = lumusPalette(in, shade);
 
         float crest = pow(0.5 + 0.5 * wave, CREST_SHARPNESS);
@@ -52,17 +55,20 @@ public enum AnimationTemplates {
     float3 animation(LumusInput in) {
         float2 p = in.p * PLASMA_SCALE;
         float turn = in.phase;
-        float2 swingingCenter = CENTER_SWING * PLASMA_SCALE * float2(sin(turn), cos(2.0 * turn));
+        float2 swing = float2(sin(turn), cos(2.0 * turn));
+        float2 swingingCenter = swing * CENTER_SWING * PLASMA_SCALE;
 
         float field = sin(p.x + turn)
             + sin(0.8 * p.y - turn)
             + sin(0.6 * (p.x + p.y) + 2.0 * turn)
             + sin(1.4 * length(p - swingingCenter) - turn);
 
-        float bandStrength = CALM_BANDS + (1.0 - CALM_BANDS) * in.intensity;
+        float bandStrength = mix(CALM_BANDS, 1.0, in.intensity);
         float bands = 0.5 + 0.5 * sin(field * BAND_COUNT * bandStrength);
         float3 color = lumusPalette(in, bands);
-        return mix(color, float3(1.0), pow(bands, HIGHLIGHT_SHARPNESS) * HIGHLIGHT_LIGHT * in.glow);
+
+        float highlight = pow(bands, HIGHLIGHT_SHARPNESS) * HIGHLIGHT_LIGHT;
+        return mix(color, float3(1.0), highlight * in.glow);
     }
     """)
 
@@ -80,18 +86,23 @@ public enum AnimationTemplates {
 
     float3 animation(LumusInput in) {
         float2 p = lumusRotation(STRIPE_ANGLE) * in.p;
-        float sway = (lumusNoise(p * SWAY_SCALE + lumusOrbit(in, SWAY_DRIFT)) - 0.5) * SWAY_DEPTH * in.intensity;
-        float turnsSoFar = in.phase / (2.0 * M_PI_F);
-        float stripe = fract((p.x + sway) * STRIPES_ACROSS - turnsSoFar * STRIPES_PER_TURN);
+        float noise = lumusNoise(p * SWAY_SCALE + lumusOrbit(in, SWAY_DRIFT));
+        float sway = (noise - 0.5) * SWAY_DEPTH * in.intensity;
 
-        float distanceFromStripeMiddle = abs(stripe * 2.0 - 1.0);
-        float isPale = smoothstep(0.5 - EDGE_SOFTNESS, 0.5 + EDGE_SOFTNESS, distanceFromStripeMiddle);
+        float turnsSoFar = in.phase / (2.0 * M_PI_F);
+        float travel = turnsSoFar * STRIPES_PER_TURN;
+        float stripe = fract((p.x + sway) * STRIPES_ACROSS - travel);
+
+        float fromMiddle = abs(stripe * 2.0 - 1.0);
+        float edgeOffset = fromMiddle - 0.5;
+        float isPale = smoothstep(-EDGE_SOFTNESS, EDGE_SOFTNESS, edgeOffset);
         float along = saturate(0.5 + p.y * SHADE_ALONG);
         float3 paleStripe = lumusPalette(in, 0.2 * along);
         float3 deepStripe = lumusPalette(in, 0.55 + 0.45 * along);
         float3 color = mix(deepStripe, paleStripe, isPale);
 
-        float sheen = pow(1.0 - abs(distanceFromStripeMiddle - 0.5) * 2.0, SHEEN_SHARPNESS);
+        float nearEdge = 1.0 - abs(edgeOffset) * 2.0;
+        float sheen = pow(nearEdge, SHEEN_SHARPNESS);
         return mix(color, float3(1.0), sheen * SHEEN_LIGHT * in.glow);
     }
     """)
@@ -103,7 +114,7 @@ public enum AnimationTemplates {
     constant float RISE_HEIGHT = 0.3;
     constant float SWAY_WIDTH = 0.12;
     constant float SURFACE = 1.0;
-    constant float SURFACE_SOFTNESS = 0.05;
+    constant float SOFTNESS = 0.05;
     constant float CLOSEST_DISTANCE = 0.0001;
     constant float WAX_TOP = 0.55;
     constant float WAX_BOTTOM = 0.95;
@@ -113,9 +124,9 @@ public enum AnimationTemplates {
     float2 blobCenter(LumusInput in, int index) {
         float seed = float(index);
         float lane = (seed + 0.5) / float(BLOB_COUNT) - 0.5;
-        float lapsPerTurn = float(index % 2 + 1);
-        float rise = sin(in.phase * lapsPerTurn + seed * 2.1) * RISE_HEIGHT;
-        float sway = cos(in.phase * lapsPerTurn + seed * 1.3) * SWAY_WIDTH * in.intensity;
+        float turn = in.phase * float(index % 2 + 1);
+        float rise = sin(turn + seed * 2.1) * RISE_HEIGHT;
+        float sway = cos(turn + seed * 1.3) * SWAY_WIDTH * in.intensity;
         return float2(lane * in.aspect * SPREAD + sway, rise);
     }
 
@@ -123,15 +134,17 @@ public enum AnimationTemplates {
         float field = 0.0;
         for (int index = 0; index < BLOB_COUNT; index++) {
             float2 offset = in.p - blobCenter(in, index);
-            field += BLOB_SIZE * BLOB_SIZE / max(dot(offset, offset), CLOSEST_DISTANCE);
+            float distanceSquared = max(dot(offset, offset), CLOSEST_DISTANCE);
+            field += BLOB_SIZE * BLOB_SIZE / distanceSquared;
         }
 
-        float inside = smoothstep(SURFACE - SURFACE_SOFTNESS, SURFACE + SURFACE_SOFTNESS, field);
+        float aboveSurface = field - SURFACE;
+        float inside = smoothstep(-SOFTNESS, SOFTNESS, aboveSurface);
         float3 lamp = lumusPalette(in, 0.1 + 0.25 * in.uv.y);
         float3 wax = lumusPalette(in, mix(WAX_TOP, WAX_BOTTOM, in.uv.y));
         float3 color = mix(lamp, wax, inside);
 
-        float rim = exp(-abs(field - SURFACE) * RIM_SHARPNESS);
+        float rim = exp(-abs(aboveSurface) * RIM_SHARPNESS);
         return mix(color, float3(1.0), rim * RIM_LIGHT * in.glow);
     }
     """)
