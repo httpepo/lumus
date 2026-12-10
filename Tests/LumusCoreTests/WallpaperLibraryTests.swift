@@ -200,6 +200,11 @@ struct WallpaperNameTests {
         #expect(WallpaperName.copy(of: "Pôr do sol") == "Pôr do sol cópia")
     }
 
+    @Test func `a usable name is trimmed and never blank`() {
+        #expect(WallpaperName.cleaned("  Noite \n") == "Noite")
+        #expect(WallpaperName.cleaned(" \n\t ") == nil)
+    }
+
     @Test func `renaming trims the new name`() {
         let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design())
 

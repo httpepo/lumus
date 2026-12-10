@@ -35,14 +35,18 @@ public enum WallpaperName {
     public static func copy(of name: String) -> String {
         "\(name) \(copySuffix)"
     }
+
+    public static func cleaned(_ name: String) -> String? {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
 }
 
 public extension SavedWallpaper {
     func renamed(to newName: String) -> SavedWallpaper {
-        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return self }
+        guard let cleaned = WallpaperName.cleaned(newName) else { return self }
         var renamed = self
-        renamed.name = trimmed
+        renamed.name = cleaned
         return renamed
     }
 }
