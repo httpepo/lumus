@@ -36,8 +36,10 @@ enum AerialCatalog {
     private static let categoryName = "Lumus"
     private static let categoryDescription = "Wallpapers criados no Lumus."
     private static let videoKey = "url-4K-SDR-240FPS"
+    private static let variantOrientation = "landscape"
+    private static let variantVideoGravity = "resize"
 
-    static func catalog(builtIn: Data, adding aerial: LumusAerial) throws(AerialInstallError) -> Data {
+    static func catalog(builtIn: Data, adding aerials: LumusAerials) throws(AerialInstallError) -> Data {
         guard
             var catalog = try? JSONSerialization.jsonObject(with: builtIn) as? [String: Any],
             let version = catalog["version"] as? Int,
@@ -46,8 +48,8 @@ enum AerialCatalog {
         else { throw .catalogMalformed("built-in catalog lacks version, assets or categories") }
         let nextOrder = (categories.compactMap { $0["preferredOrder"] as? Int }.max() ?? 0) + 1
         catalog["version"] = version + 1
-        catalog["assets"] = assets + [asset(aerial)]
-        catalog["categories"] = categories + [category(aerial, order: nextOrder)]
+        catalog["assets"] = assets + assetEntries(aerials)
+        catalog["categories"] = categories + [category(aerials, order: nextOrder)]
         do {
             return try JSONSerialization.data(
                 withJSONObject: catalog,
@@ -73,6 +75,24 @@ enum AerialCatalog {
         }
     }
 
+    private static func assetEntries(_ aerials: LumusAerials) -> [[String: Any]] {
+        guard case .followingAppearance = aerials else { return [asset(aerials.representative)] }
+        return aerials.variants.enumerated().map { order, variant in
+            asset(variant.aerial).merging([
+                "preferredOrder": order,
+                "variant": ["appearance": appleAppearance(variant.appearance), "orientation": variantOrientation],
+                "videoGravity": variantVideoGravity,
+            ]) { _, variantValue in variantValue }
+        }
+    }
+
+    private static func appleAppearance(_ appearance: Appearance) -> String {
+        switch appearance {
+        case .light: "light"
+        case .dark: "dark"
+        }
+    }
+
     private static func asset(_ aerial: LumusAerial) -> [String: Any] {
         [
             "accessibilityLabel": aerial.name,
@@ -90,24 +110,30 @@ enum AerialCatalog {
         ]
     }
 
-    private static func category(_ aerial: LumusAerial, order: Int) -> [String: Any] {
-        [
+    private static func category(_ aerials: LumusAerials, order: Int) -> [String: Any] {
+        let aerial = aerials.representative
+        return [
             "id": categoryID,
             "localizedDescriptionKey": categoryDescription,
             "localizedNameKey": categoryName,
             "preferredOrder": order,
             "previewImage": aerial.thumbnailURL.absoluteString,
             "representativeAssetID": aerial.assetID.uuidString,
-            "subcategories": [
-                [
-                    "id": subcategoryID,
-                    "localizedDescriptionKey": categoryDescription,
-                    "localizedNameKey": aerial.name,
-                    "preferredOrder": 0,
-                    "previewImage": aerial.thumbnailURL.absoluteString,
-                    "representativeAssetID": aerial.assetID.uuidString,
-                ],
-            ],
+            "subcategories": [subcategory(aerials)],
         ]
+    }
+
+    private static func subcategory(_ aerials: LumusAerials) -> [String: Any] {
+        let aerial = aerials.representative
+        let subcategory: [String: Any] = [
+            "id": subcategoryID,
+            "localizedDescriptionKey": categoryDescription,
+            "localizedNameKey": aerial.name,
+            "preferredOrder": 0,
+            "previewImage": aerial.thumbnailURL.absoluteString,
+            "representativeAssetID": aerial.assetID.uuidString,
+        ]
+        guard case .followingAppearance = aerials else { return subcategory }
+        return subcategory.merging(["combineVariants": true]) { _, combined in combined }
     }
 }

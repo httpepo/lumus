@@ -97,3 +97,156 @@ struct LumusAerialsTests {
         #expect(id.uuidString == "886313E1-3B8A-5372-9B90-0C9AEE199E5D")
     }
 }
+
+struct ThemedAerialCatalogTests {
+    @Test func `the catalog of a wallpaper without a dark variant stays byte for byte the proven one`() throws {
+        let aerials = try LumusAerials(AerialFixture.wallpaper(appearances: [.light]), system: AerialFixture.system)
+
+        let catalog = try AerialCatalog.catalog(builtIn: AerialFixture.builtIn, adding: aerials)
+
+        #expect(String(bytes: catalog, encoding: .utf8) == Self.provenSingleCatalog)
+    }
+
+    @Test func `adds a light and a dark asset that each point at their own video and thumbnail`() throws {
+        let aerials = try AerialFixture.themedAerials()
+
+        let catalog = try AerialFixture.parse(AerialCatalog.catalog(builtIn: AerialFixture.builtIn, adding: aerials))
+
+        let assets = try AerialFixture.lumusAssets(in: catalog)
+        #expect(assets.count == 2)
+        for variant in aerials.variants {
+            let asset = try #require(assets[variant.aerial.assetID.uuidString])
+            #expect(asset["url-4K-SDR-240FPS"] as? String == variant.aerial.videoURL.absoluteString)
+            #expect(asset["previewImage"] as? String == variant.aerial.thumbnailURL.absoluteString)
+            #expect(asset["subcategories"] as? [String] == [AerialCatalog.subcategoryID])
+        }
+    }
+
+    @Test func `marks each asset with its appearance in landscape, like Apple's dynamic aerial`() throws {
+        let aerials = try AerialFixture.themedAerials()
+
+        let catalog = try AerialFixture.parse(AerialCatalog.catalog(builtIn: AerialFixture.builtIn, adding: aerials))
+
+        let assets = try AerialFixture.lumusAssets(in: catalog)
+        for (appearance, variant) in zip(["light", "dark"], aerials.variants) {
+            let asset = try #require(assets[variant.aerial.assetID.uuidString])
+            #expect(asset["variant"] as? [String: String] == ["appearance": appearance, "orientation": "landscape"])
+            #expect(asset["videoGravity"] as? String == "resize")
+        }
+    }
+
+    @Test func `combines the variants in the Lumus subcategory, represented by the light asset`() throws {
+        let aerials = try AerialFixture.themedAerials()
+
+        let catalog = try AerialFixture.parse(AerialCatalog.catalog(builtIn: AerialFixture.builtIn, adding: aerials))
+
+        let lightID = try AerialFixture.lightID().uuidString
+        let categories = try #require(catalog["categories"] as? [[String: Any]])
+        let category = try #require(categories.first { $0["id"] as? String == AerialCatalog.categoryID })
+        let subcategory = try #require((category["subcategories"] as? [[String: Any]])?.first)
+        #expect(subcategory["combineVariants"] as? Bool == true)
+        #expect(subcategory["representativeAssetID"] as? String == lightID)
+        #expect(category["representativeAssetID"] as? String == lightID)
+    }
+
+    @Test func `stale cleanup keeps both assets of the current wallpaper and removes older Lumus assets`() throws {
+        let aerials = try AerialFixture.themedAerials()
+        var catalog = try AerialFixture.parse(AerialCatalog.catalog(builtIn: AerialFixture.builtIn, adding: aerials))
+        var assets = try #require(catalog["assets"] as? [[String: Any]])
+        assets.append([
+            "id": "OLD",
+            "categories": [AerialCatalog.categoryID],
+            "subcategories": [AerialCatalog.subcategoryID, "OLD-SUB"],
+        ])
+        catalog["assets"] = assets
+        let installer = AerialInstaller(
+            system: AerialFixture.system,
+            lumus: LumusLocations(root: URL(filePath: "/Users/me/Library/Application Support/Lumus")),
+        )
+
+        let stale = try installer.staleFiles(in: JSONSerialization.data(withJSONObject: catalog), keeping: aerials)
+
+        let system = AerialFixture.system
+        #expect(stale == [system.video(assetID: "OLD"), system.thumbnail(id: "OLD"), system.thumbnail(id: "OLD-SUB")])
+    }
+
+    @Test func `status reports the video and thumbnail of both aerials`() throws {
+        let aerials = try AerialFixture.themedAerials()
+
+        let lines = LumusStatus.aerialFileLines(aerials)
+
+        let files = aerials.variants.flatMap { variant in
+            [variant.aerial.videoURL.lastPathComponent, variant.aerial.thumbnailURL.lastPathComponent]
+        }
+        #expect(lines.count == files.count)
+        for (line, file) in zip(lines, files) {
+            #expect(line.hasPrefix("aerial file \(file): present no"))
+        }
+    }
+
+    // swiftlint:disable line_length
+    private static let provenSingleCatalog = """
+    {
+      "assets" : [
+        {
+          "categories" : [
+            "landscapes"
+          ],
+          "id" : "APPLE-1",
+          "subcategories" : [
+            "S1"
+          ]
+        },
+        {
+          "accessibilityLabel" : "Lumus",
+          "categories" : [
+            "2F925892-E2EE-46BD-8905-3D714091D8EA"
+          ],
+          "id" : "6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B",
+          "includeInShuffle" : false,
+          "localizedNameKey" : "Lumus",
+          "pointsOfInterest" : {
+
+          },
+          "preferredOrder" : 0,
+          "previewImage" : "file:///Users/me/Library/Application%20Support/com.apple.wallpaper/aerials/thumbnails/6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B.png",
+          "shotID" : "6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B",
+          "showInTopLevel" : true,
+          "subcategories" : [
+            "B0ED938D-B4BD-4E39-804D-7588FF1127B7"
+          ],
+          "url-4K-SDR-240FPS" : "file:///Users/me/Library/Application%20Support/com.apple.wallpaper/aerials/videos/6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B.mov"
+        }
+      ],
+      "categories" : [
+        {
+          "id" : "landscapes",
+          "preferredOrder" : 7,
+          "subcategories" : [
+
+          ]
+        },
+        {
+          "id" : "2F925892-E2EE-46BD-8905-3D714091D8EA",
+          "localizedDescriptionKey" : "Wallpapers criados no Lumus.",
+          "localizedNameKey" : "Lumus",
+          "preferredOrder" : 8,
+          "previewImage" : "file:///Users/me/Library/Application%20Support/com.apple.wallpaper/aerials/thumbnails/6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B.png",
+          "representativeAssetID" : "6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B",
+          "subcategories" : [
+            {
+              "id" : "B0ED938D-B4BD-4E39-804D-7588FF1127B7",
+              "localizedDescriptionKey" : "Wallpapers criados no Lumus.",
+              "localizedNameKey" : "Lumus",
+              "preferredOrder" : 0,
+              "previewImage" : "file:///Users/me/Library/Application%20Support/com.apple.wallpaper/aerials/thumbnails/6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B.png",
+              "representativeAssetID" : "6F1C2B8E-3D4A-4E5F-9A1B-2C3D4E5F6A7B"
+            }
+          ]
+        }
+      ],
+      "version" : 3
+    }
+    """
+    // swiftlint:enable line_length
+}

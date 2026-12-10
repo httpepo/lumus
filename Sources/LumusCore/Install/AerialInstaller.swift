@@ -49,27 +49,30 @@ public struct AerialInstaller: Sendable {
 
     public func install(_ wallpaper: AppliedWallpaper, for targets: Set<ApplyTarget>) async throws(AerialInstallError) {
         guard !WallpaperProcesses.isSystemSettingsRunning() else { throw .systemSettingsOpen }
-        let assetID = wallpaper.id.uuidString
-        let aerial = LumusAerial(
-            assetID: wallpaper.id,
-            name: Self.aerialName,
-            videoURL: system.video(assetID: assetID),
-            thumbnailURL: system.thumbnail(id: assetID),
-        )
+        let aerials = LumusAerials(wallpaper, system: system)
         try backUpSystemState()
-        try removeStaleAssets(keeping: assetID)
-        let video = wallpaper.video(for: .light)
-        let thumbnail = wallpaper.thumbnail(for: .light)
-        try place(video, at: aerial.videoURL, sourceURL: aerial.videoURL, assetID: assetID)
-        try place(thumbnail, at: aerial.thumbnailURL, sourceURL: aerial.thumbnailURL, assetID: assetID)
+        try removeStaleAssets(keeping: aerials)
+        for variant in aerials.variants {
+            try placeFiles(of: variant, from: wallpaper)
+        }
+        let representative = aerials.representative
         try place(
-            thumbnail,
+            wallpaper.thumbnail(for: .light),
             at: system.thumbnail(id: AerialCatalog.subcategoryID),
-            sourceURL: aerial.thumbnailURL,
-            assetID: assetID,
+            sourceURL: representative.thumbnailURL,
+            assetID: representative.assetID.uuidString,
         )
-        try writeCatalog(adding: aerial)
-        try await select(assetID: assetID, kinds: Self.contentKinds(for: targets))
+        try writeCatalog(adding: aerials)
+        try await select(assetID: representative.assetID.uuidString, kinds: Self.contentKinds(for: targets))
+    }
+
+    func staleFiles(in catalog: Data, keeping aerials: LumusAerials) -> [URL] {
+        let kept = aerials.assetIDs
+        let stale = AerialCatalog.ownedAssets(in: catalog).filter { !kept.contains($0.id) }
+        return stale.flatMap { asset in
+            [system.video(assetID: asset.id), system.thumbnail(id: asset.id)]
+                + asset.subcategoryIDs.filter { $0 != AerialCatalog.subcategoryID }.map { system.thumbnail(id: $0) }
+        }
     }
 
     private static func contentKinds(for targets: Set<ApplyTarget>) -> Set<WallpaperContentKind> {
@@ -100,18 +103,31 @@ public struct AerialInstaller: Sendable {
         }
     }
 
-    private func removeStaleAssets(keeping assetID: String) throws(AerialInstallError) {
+    private func removeStaleAssets(keeping aerials: LumusAerials) throws(AerialInstallError) {
         guard let catalog = try? Data(contentsOf: system.catalog) else { return }
-        let stale = AerialCatalog.ownedAssets(in: catalog).filter { $0.id != assetID }
-        let files = stale.flatMap { asset in
-            [system.video(assetID: asset.id), system.thumbnail(id: asset.id)]
-                + asset.subcategoryIDs.filter { $0 != AerialCatalog.subcategoryID }.map { system.thumbnail(id: $0) }
-        }
+        let files = staleFiles(in: catalog, keeping: aerials)
         try performFileOperation {
             for file in files where FileManager.default.fileExists(atPath: file.path) {
                 try FileManager.default.removeItem(at: file)
             }
         }
+    }
+
+    private func placeFiles(of variant: AerialVariant, from wallpaper: AppliedWallpaper) throws(AerialInstallError) {
+        let aerial = variant.aerial
+        let assetID = aerial.assetID.uuidString
+        try place(
+            wallpaper.video(for: variant.appearance),
+            at: aerial.videoURL,
+            sourceURL: aerial.videoURL,
+            assetID: assetID,
+        )
+        try place(
+            wallpaper.thumbnail(for: variant.appearance),
+            at: aerial.thumbnailURL,
+            sourceURL: aerial.thumbnailURL,
+            assetID: assetID,
+        )
     }
 
     private func place(_ source: URL, at destination: URL, sourceURL: URL, assetID: String) throws(AerialInstallError) {
@@ -129,14 +145,14 @@ public struct AerialInstaller: Sendable {
         }
     }
 
-    private func writeCatalog(adding aerial: LumusAerial) throws(AerialInstallError) {
+    private func writeCatalog(adding aerials: LumusAerials) throws(AerialInstallError) {
         let builtIn: Data
         do {
             builtIn = try Data(contentsOf: system.builtInCatalog)
         } catch {
             throw .catalogMalformed("built-in catalog unreadable: \(error.localizedDescription)")
         }
-        let catalog = try AerialCatalog.catalog(builtIn: builtIn, adding: aerial)
+        let catalog = try AerialCatalog.catalog(builtIn: builtIn, adding: aerials)
         try performFileOperation {
             try FileManager.default.createDirectory(
                 at: system.catalog.deletingLastPathComponent(),

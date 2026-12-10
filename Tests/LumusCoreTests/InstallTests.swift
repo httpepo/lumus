@@ -13,13 +13,13 @@ struct AerialCatalogTests {
     )
 
     @Test func `moves the version one past the built-in catalog`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: aerial))
+        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
 
         #expect(catalog["version"] as? Int == 3)
     }
 
     @Test func `adds the asset pointing at the local video and thumbnail`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: aerial))
+        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
 
         let assets = try #require(catalog["assets"] as? [[String: Any]])
         let added = try #require(assets.first { $0["id"] as? String == aerial.assetID.uuidString })
@@ -33,7 +33,7 @@ struct AerialCatalogTests {
     }
 
     @Test func `adds the Lumus category after the built-in ones`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: aerial))
+        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
 
         let categories = try #require(catalog["categories"] as? [[String: Any]])
         let added = try #require(categories.last)
@@ -44,21 +44,21 @@ struct AerialCatalogTests {
     }
 
     @Test func `produces the same catalog every time from the same input`() throws {
-        let first = try AerialCatalog.catalog(builtIn: builtIn, adding: aerial)
+        let first = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
 
-        let second = try AerialCatalog.catalog(builtIn: builtIn, adding: aerial)
+        let second = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
 
         #expect(first == second)
     }
 
     @Test func `rejects a built-in catalog without a version`() {
         #expect(throws: AerialInstallError.self) {
-            try AerialCatalog.catalog(builtIn: Data(#"{"assets":[],"categories":[]}"#.utf8), adding: aerial)
+            try AerialCatalog.catalog(builtIn: Data(#"{"assets":[],"categories":[]}"#.utf8), adding: .single(aerial))
         }
     }
 
     @Test func `finds assets Lumus installed earlier, including the prototype one`() throws {
-        let installed = try AerialCatalog.catalog(builtIn: builtIn, adding: aerial)
+        let installed = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
         var catalog = try parse(installed)
         var assets = try #require(catalog["assets"] as? [[String: Any]])
         assets.append(["id": "PROTO", "categories": ["8EFA87F4-67BA-4BFD-AAED-036A1E249570"], "subcategories": ["SUB"]])
