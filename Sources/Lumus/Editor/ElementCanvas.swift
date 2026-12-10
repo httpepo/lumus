@@ -57,9 +57,9 @@ struct ElementCanvas: View {
         if let editingTextID, let element = model.design.element(withID: editingTextID), element.textContent != nil {
             InlineTextField(
                 text: textBinding(of: editingTextID),
-                frame: ElementLayout.frame(of: element, canvas: canvas),
-                canvasWidth: canvas.width,
-                onEnd: endEditingText,
+                placement: ElementPlacement(element: element, canvas: canvas),
+                onCommit: commitEditingText,
+                onFocusLoss: stopEditingText,
             )
         }
     }
@@ -83,13 +83,19 @@ struct ElementCanvas: View {
         editingTextID = element.id
     }
 
-    private func endEditingText() {
-        editingTextID = nil
+    private func commitEditingText() {
+        stopEditingText()
         isFocused = true
     }
 
+    private func stopEditingText() {
+        guard let editingTextID else { return }
+        self.editingTextID = nil
+        model.finishEditingText(editingTextID)
+    }
+
     private func clearSelection() {
-        editingTextID = nil
+        stopEditingText()
         model.select(nil)
         isFocused = true
     }
@@ -272,9 +278,9 @@ private struct InlineTextField: View {
     }
 
     @Binding var text: String
-    let frame: CGRect
-    let canvasWidth: Double
-    let onEnd: () -> Void
+    let placement: ElementPlacement
+    let onCommit: () -> Void
+    let onFocusLoss: () -> Void
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -285,12 +291,12 @@ private struct InlineTextField: View {
             .foregroundStyle(LumusColor.ink900)
             .multilineTextAlignment(.center)
             .focused($isFocused)
-            .onSubmit(onEnd)
-            .onExitCommand(perform: onEnd)
+            .onSubmit(onCommit)
+            .onExitCommand(perform: onCommit)
             .onAppear { isFocused = true }
             .onChange(of: isFocused) { _, isFocused in
                 if !isFocused {
-                    onEnd()
+                    onFocusLoss()
                 }
             }
             .padding(.horizontal, LumusSpacing.medium)
@@ -298,10 +304,10 @@ private struct InlineTextField: View {
             .background(.regularMaterial, in: .capsule)
             .overlay(Capsule().strokeBorder(LumusColor.borderStrong, lineWidth: Metrics.ringWidth))
             .frame(width: width)
-            .position(x: frame.midX, y: frame.midY)
+            .position(placement.center)
     }
 
     private var width: Double {
-        min(max(frame.width, Metrics.minimumWidth), canvasWidth * Metrics.maximumWidthFraction)
+        min(max(placement.frame.width, Metrics.minimumWidth), placement.canvas.width * Metrics.maximumWidthFraction)
     }
 }

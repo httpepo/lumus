@@ -106,6 +106,12 @@ final class EditorModel {
         design.editElement(withID: id) { $0.size = size }
     }
 
+    func finishEditingText(_ id: WallpaperElement.ID) {
+        design.removeTextIfEmpty(withID: id)
+        guard selectedElementID == id, design.element(withID: id) == nil else { return }
+        selectedElementID = nil
+    }
+
     func removeSelectedElement() {
         guard let selectedElementID else { return }
         design.removeElement(withID: selectedElementID)
