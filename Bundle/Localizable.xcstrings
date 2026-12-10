@@ -122,6 +122,16 @@
         }
       }
     },
+    "Ajustes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "Animação" : {
       "localizations" : {
         "en" : {
@@ -822,6 +832,16 @@
         }
       }
     },
+    "Idioma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
     "Idioma do sistema" : {
       "localizations" : {
         "en" : {
@@ -1453,6 +1473,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumus couldn't read the file. %@"
+          }
+        }
+      }
+    },
+    "O Lumus reabre no idioma escolhido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus reopens in the chosen language."
           }
         }
       }

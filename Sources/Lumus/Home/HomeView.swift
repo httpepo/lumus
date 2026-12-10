@@ -28,6 +28,12 @@ struct HomeView: View {
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                SettingsLink {
+                    Label(AppSettings.title, systemImage: AppSettings.symbol)
+                }
+                .help(AppSettings.title)
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button(NewWallpaper.title, systemImage: NewWallpaper.symbol, action: createNewWallpaper)
                     .help(NewWallpaper.title)
                     .keyboardShortcut(NewWallpaper.shortcut)

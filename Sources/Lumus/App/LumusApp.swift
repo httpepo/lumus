@@ -17,6 +17,9 @@ struct LumusApp: App {
             RootView()
         }
         .defaultSize(width: WindowSize.width, height: WindowSize.height)
+        Settings {
+            LanguageSettings()
+        }
     }
 }
 
@@ -36,6 +39,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .writable:
             Task { await Self.repairHelpers() }
         }
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_: NSApplication) -> Bool {
+        true
     }
 
     @objc private func quitWhenAsked(_: Notification) {
