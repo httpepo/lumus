@@ -8,6 +8,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     private static let symbolExtension = "svg"
     private static let symbolSize = NSSize(width: 16, height: 16)
     private static let controlTool = "Contents/MacOS/lumusctl"
+    private static let quitKey = "q"
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let switchItem = NSMenuItem()
@@ -21,12 +22,16 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         switchItem.target = self
         let openItem = NSMenuItem(title: "Abrir Lumus", action: #selector(openEditor), keyEquivalent: "")
         openItem.target = self
+        let quitItem = NSMenuItem(title: "Quit", action: #selector(quitLumus), keyEquivalent: Self.quitKey)
+        quitItem.target = self
         let menu = NSMenu()
         menu.autoenablesItems = false
         menu.delegate = self
         menu.addItem(switchItem)
         menu.addItem(.separator())
         menu.addItem(openItem)
+        menu.addItem(.separator())
+        menu.addItem(quitItem)
         statusItem.menu = menu
     }
 
@@ -54,7 +59,16 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     @objc private func switchAnimation() {
-        guard let command = animation?.switchCommand, let control = controlProcess(command) else { return }
+        guard let command = animation?.switchCommand else { return }
+        runControl(command)
+    }
+
+    @objc private func quitLumus() {
+        runControl(.quit)
+    }
+
+    private func runControl(_ command: AnimationControl) {
+        guard let control = controlProcess(command) else { return }
         control.terminationHandler = { [log] finished in
             guard finished.terminationStatus != 0 else { return }
             log.error("lumusctl \(command.rawValue, privacy: .public) exited with status \(finished.terminationStatus)")
