@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 - A Quit item (⌘Q) at the bottom of the menu bar menu, and `lumusctl quit`. They quit the editor after it saves the wallpaper being edited and end the desktop agent and the menu bar icon. Lumus comes back at the next login or when you open it.
 - A "+" in the home screen toolbar (⌘N) and a "Novo wallpaper" card at the start of "Meus wallpapers". Both create a wallpaper in the Slide style and open it in the editor, and the card also shows when the library is empty.
+- The interface in English and Brazilian Portuguese, in the app and in the menu bar icon. Lumus uses the language of macOS, and System Settings > General > Language & Region can give Lumus a language of its own. A Mac whose language list has neither English nor Portuguese shows Brazilian Portuguese.
+- `scripts/sync-strings.sh`, which updates `Bundle/Localizable.xcstrings`, the catalog of interface text, from the code. `scripts/build-app.sh` stops when the catalog does not match the code, and `swift test` fails while an entry has no English value.
 
 ### Changed
 
@@ -26,6 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Texto tab is now Elementos, and a wallpaper holds any number of texts instead of a single headline.
 - Lumus opens a single window, and closing it quits the app after saving the wallpaper being edited. The desktop animation keeps playing.
 - `lumusctl status` lists the dark video next to the light one.
+- In Brazilian Portuguese, the home screen title reads "O que há de novo?" and the Quit item of the menu bar icon reads "Encerrar".
+- The names that Lumus gives to new wallpapers, copies, texts and animations follow the interface language. Names you already saved do not change.
 
 ### Fixed
 
