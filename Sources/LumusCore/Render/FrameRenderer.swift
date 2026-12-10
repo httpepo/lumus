@@ -85,6 +85,9 @@ public final class FrameRenderer {
         try encode(look, frame: frame, into: target, commands: commands)
         commands.commit()
         commands.waitUntilCompleted()
+        if let failure = commands.error {
+            throw .gpuFailed(failure.localizedDescription)
+        }
     }
 
     private func overlayTexture(

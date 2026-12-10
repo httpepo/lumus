@@ -10,6 +10,7 @@ public enum RenderError: Error, Equatable, Sendable {
     case displayUnavailable
     case pixelBufferUnavailable
     case encoderFailed(stage: String, status: Int32)
+    case gpuFailed(String)
     case framesDropped(Int)
     case writerFailed(String)
     case imageEncodingFailed(String)

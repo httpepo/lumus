@@ -53,6 +53,8 @@ extension ApplyFailure {
     private static func message(for error: RenderError) -> String {
         switch error {
         case .displayUnavailable: "Não foi possível ler a resolução da tela principal."
+        case .gpuFailed:
+            "A GPU não terminou de desenhar a animação. Se ela é sua, deixe o código mais leve e tente de novo."
         default: "Não foi possível gerar o vídeo. Tente de novo."
         }
     }
