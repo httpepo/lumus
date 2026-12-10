@@ -46,6 +46,26 @@ public struct Palette: Sendable, Equatable, Hashable {
         edited[index] = color
         return Palette(validColors: edited)
     }
+
+    public var darkCounterpart: Palette {
+        let lastIndex = Double(colors.count - 1)
+        let darkColors = colors.enumerated().map { index, color in
+            DarkRamp.stop(for: color, at: Double(index) / lastIndex)
+        }
+        return Palette(validColors: darkColors)
+    }
+}
+
+private enum DarkRamp {
+    static let darkestLightness = 0.07
+    static let darkestSaturationCap = 0.55
+
+    static func stop(for color: RGBColor, at progress: Double) -> RGBColor {
+        var hsl = HSLColor(color)
+        hsl.lightness = darkestLightness + (hsl.lightness - darkestLightness) * progress
+        hsl.saturation = min(hsl.saturation, darkestSaturationCap + (1 - darkestSaturationCap) * progress)
+        return hsl.rgb.byteQuantized
+    }
 }
 
 extension Palette: Codable {
