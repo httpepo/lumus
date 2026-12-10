@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Light and dark wallpapers. The "Muda com o tema do sistema" switch creates a dark version with a derived palette and light text, and the Claro/Escuro control in the editor edits each one. Apply renders one video per appearance, and the desktop crossfades when macOS switches between light and dark.
 - The lock screen aerial of a light and dark wallpaper carries a light and a dark variant.
 - `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
+- A Quit item (⌘Q) at the bottom of the menu bar menu, and `lumusctl quit`. They quit the editor after it saves the wallpaper being edited and end the desktop agent and the menu bar icon. Lumus comes back at the next login or when you open it.
 
 ### Changed
 
