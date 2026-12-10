@@ -102,6 +102,16 @@
         }
       }
     },
+    "Abrir Lumus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Lumus"
+          }
+        }
+      }
+    },
     "Adicionar cor" : {
       "localizations" : {
         "en" : {
@@ -578,6 +588,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emoji: %@"
+          }
+        }
+      }
+    },
+    "Encerrar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
           }
         }
       }

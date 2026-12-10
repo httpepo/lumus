@@ -18,9 +18,17 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         switchItem.title = DesktopAnimation.turnedOn.switchTitle
         switchItem.action = #selector(switchAnimation)
         switchItem.target = self
-        let openItem = NSMenuItem(title: "Abrir Lumus", action: #selector(openEditor), keyEquivalent: "")
+        let openItem = NSMenuItem(
+            title: String(localized: "Abrir Lumus"),
+            action: #selector(openEditor),
+            keyEquivalent: "",
+        )
         openItem.target = self
-        let quitItem = NSMenuItem(title: "Quit", action: #selector(quitLumus), keyEquivalent: Self.quitKey)
+        let quitItem = NSMenuItem(
+            title: String(localized: "Encerrar"),
+            action: #selector(quitLumus),
+            keyEquivalent: Self.quitKey,
+        )
         quitItem.target = self
         let menu = NSMenu()
         menu.autoenablesItems = false
