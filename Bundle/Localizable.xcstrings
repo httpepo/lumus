@@ -22,6 +22,16 @@
         }
       }
     },
+    "A cor i da paleta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color i of the palette."
+          }
+        }
+      }
+    },
     "A prévia ao vivo parou de funcionar." : {
       "localizations" : {
         "en" : {
@@ -152,6 +162,16 @@
         }
       }
     },
+    "As cores da paleta, da primeira à última." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The palette colors, from first to last."
+          }
+        }
+      }
+    },
     "Aurora" : {
       "localizations" : {
         "en" : {
@@ -188,6 +208,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Glow"
+          }
+        }
+      }
+    },
+    "Brilho, de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glow, from 0 to 1."
           }
         }
       }
@@ -258,6 +288,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start with a Style"
+          }
+        }
+      }
+    },
+    "Compilando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compiling…"
+          }
+        }
+      }
+    },
+    "Coordenada do pixel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixel coordinate."
           }
         }
       }
@@ -392,6 +442,26 @@
         }
       }
     },
+    "Código da animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation code"
+          }
+        }
+      }
+    },
+    "De 0 a 1 ao longo do loop. Use dentro de funções periódicas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From 0 to 1 over the loop. Use it inside periodic functions."
+          }
+        }
+      }
+    },
     "Digite ou cole" : {
       "localizations" : {
         "en" : {
@@ -502,6 +572,16 @@
         }
       }
     },
+    "Escreva esta função. Ela devolve a cor do pixel, RGB de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write this function. It returns the pixel color, RGB from 0 to 1."
+          }
+        }
+      }
+    },
     "Escreva um shader Metal no Lumus ou importe um arquivo .metal." : {
       "localizations" : {
         "en" : {
@@ -538,6 +618,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This Mac doesn't support Metal for the live preview."
+          }
+        }
+      }
+    },
+    "Este Mac não oferece Metal para compilar a animação." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac doesn't support Metal to compile the animation."
           }
         }
       }
@@ -712,6 +802,16 @@
         }
       }
     },
+    "Intensidade, de 0 a 1,6." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity, from 0 to 1.6."
+          }
+        }
+      }
+    },
     "Início" : {
       "localizations" : {
         "en" : {
@@ -732,12 +832,54 @@
         }
       }
     },
+    "Largura dividida pela altura." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width divided by height."
+          }
+        }
+      }
+    },
     "Liga ou desliga o wallpaper animado da mesa" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turns the animated desktop wallpaper on or off"
+          }
+        }
+      }
+    },
+    "Linha %lld, coluna %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line %lld, column %lld: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Linha %1$lld, coluna %2$lld: %3$@"
+          }
+        }
+      }
+    },
+    "Linha %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line %lld: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Linha %1$lld: %2$@"
           }
         }
       }
@@ -781,6 +923,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check at least one place to apply to."
+          }
+        }
+      }
+    },
+    "Matriz que gira um float2 pelo ângulo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix that rotates a float2 by the angle."
           }
         }
       }
@@ -1025,6 +1177,16 @@
         }
       }
     },
+    "Não foi possível ler o arquivo .metal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read the .metal file"
+          }
+        }
+      }
+    },
     "Não foi possível ler seus wallpapers." : {
       "localizations" : {
         "en" : {
@@ -1061,6 +1223,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't rename the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível salvar a animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the animation"
           }
         }
       }
@@ -1121,6 +1293,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumus couldn't read the file. %@"
+          }
+        }
+      }
+    },
+    "O código compila sem erros." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code compiles without errors."
+          }
+        }
+      }
+    },
+    "O código não compilou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code didn't compile."
+          }
+        }
+      }
+    },
+    "O degradê da paleta, com t de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The palette gradient, with t from 0 to 1."
           }
         }
       }
@@ -1245,6 +1447,26 @@
         }
       }
     },
+    "Posição centrada, com altura 1 e y para cima." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centered position, with height 1 and y pointing up."
+          }
+        }
+      }
+    },
+    "Posição de 0 a 1 a partir do canto superior esquerdo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position from 0 to 1 from the top-left corner."
+          }
+        }
+      }
+    },
     "Preto" : {
       "localizations" : {
         "en" : {
@@ -1325,6 +1547,26 @@
         }
       }
     },
+    "Ruído fractal de 0 a 1, com mais detalhe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fractal noise from 0 to 1, with more detail."
+          }
+        }
+      }
+    },
+    "Ruído suave de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth noise from 0 to 1."
+          }
+        }
+      }
+    },
     "Sair" : {
       "localizations" : {
         "en" : {
@@ -1381,6 +1623,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Size"
+          }
+        }
+      }
+    },
+    "Tamanho do quadro em pixels." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame size in pixels."
           }
         }
       }
@@ -1465,6 +1717,26 @@
         }
       }
     },
+    "Um número pseudoaleatório de 0 a 1 para cada ponto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pseudorandom number from 0 to 1 for each point."
+          }
+        }
+      }
+    },
+    "Um ponto que dá uma volta por ciclo. Ruído amostrado nele fecha o loop." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A point that goes around once per cycle. Noise sampled at it closes the loop."
+          }
+        }
+      }
+    },
     "Usar a animação no wallpaper (⌘↩)" : {
       "localizations" : {
         "en" : {
@@ -1505,12 +1777,52 @@
         }
       }
     },
+    "Voltas por loop, a velocidade escolhida." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns per loop, the chosen speed."
+          }
+        }
+      }
+    },
+    "lumusOrbit(in, raio)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lumusOrbit(in, radius)"
+          }
+        }
+      }
+    },
+    "lumusRotation(ângulo)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lumusRotation(angle)"
+          }
+        }
+      }
+    },
     "novo?" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "new?"
+          }
+        }
+      }
+    },
+    "Ângulo do loop. sin(in.phase) e cos(in.phase) fecham o loop de 30 s." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loop angle. sin(in.phase) and cos(in.phase) close the 30 s loop."
           }
         }
       }

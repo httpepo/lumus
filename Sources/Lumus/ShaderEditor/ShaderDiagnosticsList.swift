@@ -39,10 +39,10 @@ struct ShaderDiagnosticsList: View {
 private extension ShaderCompileState {
     var summary: String {
         switch self {
-        case .compiling: "Compilando…"
-        case .compiled: "O código compila sem erros."
-        case .failed: "O código não compilou."
-        case .metalUnavailable: "Este Mac não oferece Metal para compilar a animação."
+        case .compiling: String(localized: "Compilando…")
+        case .compiled: String(localized: "O código compila sem erros.")
+        case .failed: String(localized: "O código não compilou.")
+        case .metalUnavailable: String(localized: "Este Mac não oferece Metal para compilar a animação.")
         }
     }
 
@@ -69,8 +69,8 @@ private struct DiagnosticLabelStyle: LabelStyle {
 private extension ShaderDiagnostic {
     var readableText: String {
         switch (line, column) {
-        case let (line?, column?): "Linha \(line), coluna \(column): \(message)"
-        case let (line?, nil): "Linha \(line): \(message)"
+        case let (line?, column?): String(localized: "Linha \(line), coluna \(column): \(message)")
+        case let (line?, nil): String(localized: "Linha \(line): \(message)")
         case (nil, _): message
         }
     }
