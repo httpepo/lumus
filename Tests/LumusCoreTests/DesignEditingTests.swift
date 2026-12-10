@@ -105,6 +105,41 @@ struct DesignLayerTests {
         #expect(design.elements[0] == untouched)
     }
 
+    @Test(arguments: ["", "   ", " \n\t "])
+    func `a text left empty goes away`(emptied: String) {
+        var design = Self.design(layers: 2)
+        let kept = design.elements[0].id
+        let emptiedID = design.elements[1].id
+        design.editElement(withID: emptiedID) { element in
+            element.content = .text(TextElement(text: emptied, font: .lumus(.sans), color: Self.black))
+        }
+
+        design.removeTextIfEmpty(withID: emptiedID)
+
+        #expect(design.elements.map(\.id) == [kept])
+    }
+
+    @Test func `a text with words stays`() {
+        var design = Self.design(layers: 1)
+        design.editElement(withID: design.elements[0].id) { element in
+            element.content = .text(TextElement(text: "  Bom dia ", font: .lumus(.sans), color: Self.black))
+        }
+        let unchanged = design
+
+        design.removeTextIfEmpty(withID: design.elements[0].id)
+
+        #expect(design == unchanged)
+    }
+
+    @Test func `an emoji is never taken for an empty text`() {
+        var design = Self.design(layers: 0)
+        let id = design.addElement(.emoji(EmojiElement(character: "🌙")))
+
+        design.removeTextIfEmpty(withID: id)
+
+        #expect(design.elements.map(\.id) == [id])
+    }
+
     private static func design(layers: Int) -> WallpaperDesign {
         var design = StylePreset.slide.design()
         design.elements = (0 ..< layers).map { index in

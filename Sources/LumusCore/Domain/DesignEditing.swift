@@ -53,6 +53,13 @@ public extension WallpaperDesign {
         elements.removeAll { $0.id == id }
     }
 
+    mutating func removeTextIfEmpty(withID id: WallpaperElement.ID) {
+        guard case let .text(text)? = element(withID: id)?.content,
+              text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        else { return }
+        removeElement(withID: id)
+    }
+
     @discardableResult
     mutating func duplicateElement(withID id: WallpaperElement.ID) -> WallpaperElement.ID? {
         guard let index = elements.firstIndex(where: { $0.id == id }) else { return nil }
