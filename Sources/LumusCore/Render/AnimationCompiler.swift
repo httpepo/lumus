@@ -50,6 +50,11 @@ struct PipelineCache {
         self.builtIn = builtIn
     }
 
+    func contains(_ animation: Animation) -> Bool {
+        let source = animation.shaderSource
+        return source == builtIn.source || recentCustoms.contains { $0.source == source }
+    }
+
     mutating func compiled(_ animation: Animation) -> CompiledAnimation? {
         let source = animation.shaderSource
         if source == builtIn.source {

@@ -3,40 +3,80 @@ import SwiftUI
 
 struct PreviewView: View {
     private enum PreviewState {
-        case loading
-        case ready(FrameRenderer)
-        case failed(RenderError)
+        case starting
+        case preparing(FrameRenderer)
+        case live(FrameRenderer)
+        case failed(RenderError, FrameRenderer?)
+
+        var renderer: FrameRenderer? {
+            switch self {
+            case .starting: nil
+            case let .preparing(renderer), let .live(renderer): renderer
+            case let .failed(_, renderer): renderer
+            }
+        }
     }
 
     let look: WallpaperLook
-    @State private var state = PreviewState.loading
+    @State private var state = PreviewState.starting
 
     var body: some View {
         content
-            .task { startRenderer() }
+            .task(id: look.motion.animation) { await prepare(look.motion.animation) }
     }
 
     @ViewBuilder
     private var content: some View {
         switch state {
-        case .loading:
+        case .starting, .preparing:
             Rectangle().fill(look.palette.gradient)
-        case let .ready(renderer):
-            MetalPreview(look: look, renderer: renderer) { state = .failed($0) }
-        case let .failed(error):
+        case let .live(renderer):
+            MetalPreview(look: look, renderer: renderer) { state = .failed($0, renderer) }
+        case let .failed(error, _):
             Rectangle()
                 .fill(look.palette.gradient)
                 .overlay { PreviewUnavailable(error: error) }
         }
     }
 
-    private func startRenderer() {
-        guard case .loading = state else { return }
-        do {
-            state = try .ready(FrameRenderer())
-        } catch {
-            state = .failed(error)
+    private func prepare(_ animation: LumusCore.Animation) async {
+        guard let renderer = state.renderer ?? startRenderer() else { return }
+        guard !renderer.isReadyToDraw(animation) else {
+            state = .live(renderer)
+            return
         }
+        let compiled = await Self.compile(animation, with: renderer.compiler)
+        guard !Task.isCancelled else { return }
+        show(compiled, with: renderer)
+    }
+
+    private func startRenderer() -> FrameRenderer? {
+        do {
+            let renderer = try FrameRenderer()
+            state = .preparing(renderer)
+            return renderer
+        } catch {
+            state = .failed(error, nil)
+            return nil
+        }
+    }
+
+    private func show(_ compiled: Result<CompiledAnimation, RenderError>, with renderer: FrameRenderer) {
+        switch compiled {
+        case let .success(animation):
+            renderer.adopt(animation)
+            state = .live(renderer)
+        case let .failure(error):
+            state = .failed(error, renderer)
+        }
+    }
+
+    @concurrent
+    private static func compile(
+        _ animation: LumusCore.Animation,
+        with compiler: AnimationCompiler,
+    ) async -> Result<CompiledAnimation, RenderError> {
+        Result { () throws(RenderError) in try compiler.compile(animation) }
     }
 }
 

@@ -38,6 +38,10 @@ public final class FrameRenderer {
         return compiled
     }
 
+    public func isReadyToDraw(_ animation: Animation) -> Bool {
+        pipelines.contains(animation)
+    }
+
     public func adopt(_ compiled: CompiledAnimation) {
         pipelines.remember(compiled)
     }

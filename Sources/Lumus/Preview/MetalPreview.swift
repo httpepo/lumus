@@ -45,6 +45,7 @@ final class PreviewCoordinator: NSObject, MTKViewDelegate {
     func mtkView(_: MTKView, drawableSizeWillChange _: CGSize) {}
 
     func draw(in view: MTKView) {
+        guard renderer.isReadyToDraw(look.motion.animation) else { return }
         do {
             try render(in: view)
         } catch {

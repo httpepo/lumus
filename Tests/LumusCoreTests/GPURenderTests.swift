@@ -159,6 +159,27 @@ struct GPURenderTests {
         #expect(try renderer.compile(animation).pipeline === compiled.pipeline)
     }
 
+    @Test func `every built-in animation is ready to draw from the start`() throws {
+        let renderer = try FrameRenderer()
+
+        let ready = MotionStyle.allCases.filter { renderer.isReadyToDraw(.builtIn($0)) }
+
+        #expect(ready == MotionStyle.allCases)
+    }
+
+    @Test func `a custom animation is ready to draw only once its compiled form is adopted`() async throws {
+        let renderer = try FrameRenderer()
+        let compiler = renderer.compiler
+        let animation = Animation.custom(CustomAnimation(name: "Plain", source: Self.plainSource))
+        let wasReadyBefore = renderer.isReadyToDraw(animation)
+
+        let compiled = try await Task.detached { try compiler.compile(animation) }.value
+        renderer.adopt(compiled)
+
+        #expect(wasReadyBefore == false)
+        #expect(renderer.isReadyToDraw(animation))
+    }
+
     @Test func `keeps the built-in animation while custom ones come and go`() throws {
         let renderer = try FrameRenderer()
         let builtIn = try renderer.compile(.builtIn(.aurora))
