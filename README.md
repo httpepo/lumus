@@ -20,7 +20,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors, text an
 
 - macOS 26 or later on Apple silicon. Lumus was built and tested on macOS 27.2.1 with an M4.
 - Xcode 27 with Swift 6.4.
-- An Apple Development signing identity in your keychain. `scripts/build-app.sh` signs every bundle with it.
+- An Apple Development signing identity in your keychain, and network access during the build. `scripts/build-app.sh` signs every bundle with that identity and a secure timestamp from Apple.
 
 ## Build
 
@@ -28,13 +28,14 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors, text an
 scripts/build-app.sh
 ```
 
-The script builds the Swift package and writes the signed app to `build/Lumus.app`. To package the app for a release:
+The script builds the Swift package and writes the signed app to `build/Lumus.app`. To package a release, check out its tag and run the DMG script:
 
 ```bash
+git checkout v<version>
 scripts/build-dmg.sh
 ```
 
-The script builds the app again and writes `build/Lumus-<version>.dmg`, which holds the app and a shortcut to Applications. The app is signed for development and is not notarized, so on a Mac that downloaded the DMG, Gatekeeper blocks the first launch until you allow it in System Settings > Privacy & Security.
+The script stops if the working tree has changes, if HEAD is not the tag `v<version>`, or if the three plists in `Bundle` disagree on the version. It builds the app again and writes `build/Lumus-<version>.dmg`, which holds the app and a shortcut to Applications. Then it checks the signature of the app inside the image. The app is signed for development and is not notarized, so on a Mac that downloaded the DMG, Gatekeeper blocks the first launch until you allow it in System Settings > Privacy & Security.
 
 To run the tests and the linter:
 
@@ -47,14 +48,14 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 
 ## Usage
 
-1. Open `build/Lumus.app`.
+1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, the menu bar helper and the desktop agent register on that volume and stop when you eject it. If you built Lumus yourself, open `build/Lumus.app`.
 2. Pick a style in the gallery and adjust colors, text and motion.
 3. Close System Settings, then click "Aplicar". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
 4. Use the menu bar icon to turn the desktop animation off or on, or to open the editor.
 
 ## lumusctl
 
-`lumusctl` lives inside the app bundle at `build/Lumus.app/Contents/MacOS/lumusctl`.
+`lumusctl` lives inside the app bundle. After a DMG install it is at `/Applications/Lumus.app/Contents/MacOS/lumusctl`. In a local build it is at `build/Lumus.app/Contents/MacOS/lumusctl`.
 
 | Command | What it does |
 | --- | --- |

@@ -4,6 +4,16 @@ All notable changes to Lumus are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Lumus follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Releases include `Lumus-<version>.dmg`, built by `scripts/build-dmg.sh`. You install it by dragging Lumus to Applications.
+
+### Changed
+
+- Builds sign with a secure timestamp from Apple, so the signature stays valid after the certificate expires.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added
@@ -30,5 +40,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
+[Unreleased]: https://github.com/httpepo/lumus/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/httpepo/lumus/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/httpepo/lumus/releases/tag/v1.0.0
