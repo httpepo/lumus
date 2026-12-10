@@ -14,7 +14,7 @@ struct HomeHero: View {
     }
 
     private static let supportingLine =
-        "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios."
+        String(localized: "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios.")
 
     let onCreate: (StylePreset) -> Void
     @State private var width = Metrics.wideLayoutWidth
@@ -56,7 +56,11 @@ struct HomeHero: View {
         VStack(alignment: .leading, spacing: LumusSpacing.large) {
             LumusWordmark()
             VStack(alignment: .leading, spacing: LumusSpacing.medium) {
-                LumusDisplayTitle("What's", emphasis: "new?", size: titleSize)
+                LumusDisplayTitle(
+                    String(localized: "O que há de"),
+                    emphasis: String(localized: "novo?"),
+                    size: titleSize,
+                )
                 Text(Self.supportingLine)
                     .lumusTextStyle(.body)
                     .foregroundStyle(LumusColor.ink600)

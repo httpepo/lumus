@@ -112,6 +112,16 @@
         }
       }
     },
+    "Animações próprias" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Own Animations"
+          }
+        }
+      }
+    },
     "Apagar" : {
       "localizations" : {
         "en" : {
@@ -372,6 +382,16 @@
         }
       }
     },
+    "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create animated wallpapers with your colors, text, emoji, images and even your own shaders."
+          }
+        }
+      }
+    },
     "Digite ou cole" : {
       "localizations" : {
         "en" : {
@@ -408,6 +428,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elements"
+          }
+        }
+      }
+    },
+    "Elementos livres" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free-Form Elements"
           }
         }
       }
@@ -468,6 +498,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chooses the appearance that the preview shows and the colors edit"
+          }
+        }
+      }
+    },
+    "Escreva um shader Metal no Lumus ou importe um arquivo .metal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write a Metal shader in Lumus or import a .metal file."
           }
         }
       }
@@ -1115,12 +1155,32 @@
         }
       }
     },
+    "O que há de" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's"
+          }
+        }
+      }
+    },
     "O renderizador da prévia não compilou." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The preview renderer didn't compile."
+          }
+        }
+      }
+    },
+    "O wallpaper troca sozinho com o tema do Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The wallpaper switches on its own with the Mac's appearance."
           }
         }
       }
@@ -1295,6 +1355,16 @@
         }
       }
     },
+    "Seus wallpapers ficam salvos para continuar depois." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wallpapers stay saved so you can pick up later."
+          }
+        }
+      }
+    },
     "Sua função" : {
       "localizations" : {
         "en" : {
@@ -1365,6 +1435,16 @@
         }
       }
     },
+    "Textos com as fontes do seu Mac, emojis e imagens onde você quiser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text in your Mac's fonts, emoji and images wherever you want."
+          }
+        }
+      }
+    },
     "Tinta" : {
       "localizations" : {
         "en" : {
@@ -1421,6 +1501,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go back to Home"
+          }
+        }
+      }
+    },
+    "novo?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "new?"
           }
         }
       }
