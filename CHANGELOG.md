@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
 ### Added
 
 - Releases include `Lumus-<version>.dmg`, built by `scripts/build-dmg.sh`. You install it by dragging Lumus to Applications.
@@ -46,6 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/httpepo/lumus/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/httpepo/lumus/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/httpepo/lumus/releases/tag/v1.0.0
