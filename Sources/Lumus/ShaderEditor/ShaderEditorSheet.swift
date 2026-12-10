@@ -123,7 +123,8 @@ struct ShaderEditorSheet: View {
                 .keyboardShortcut(.cancelAction)
                 .buttonStyle(.lumusSecondary)
             Button("Usar animação", action: useAnimation)
-                .keyboardShortcut(.defaultAction)
+                .keyboardShortcut(.return, modifiers: .command)
+                .help("Usar a animação no wallpaper (⌘↩)")
                 .buttonStyle(.lumusPrimary)
                 .disabled(!model.canUseAnimation)
         }
