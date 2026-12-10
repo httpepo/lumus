@@ -144,6 +144,16 @@ public struct WallpaperLibrary: Sendable {
         return folder(of: wallpaper).appending(path: "\(FileName.thumbnail)\(suffix).\(FileName.image)")
     }
 
+    public func hasCurrentThumbnails(of wallpaper: SavedWallpaper) -> Bool {
+        guard let saved = Self.modificationDate(of: file(of: wallpaper)) else { return false }
+        return wallpaper.design.appearances.allSatisfy { appearance in
+            guard let rendered = Self.modificationDate(of: thumbnail(of: wallpaper, for: appearance)) else {
+                return false
+            }
+            return rendered >= saved
+        }
+    }
+
     public func writeThumbnails(of wallpaper: SavedWallpaper) throws(RenderError) {
         let size = try VideoSize(width: Thumbnail.width, height: Thumbnail.height)
         for look in wallpaper.design.looks {
@@ -190,6 +200,11 @@ public struct WallpaperLibrary: Sendable {
         } catch {
             throw .writeFailed(error.localizedDescription)
         }
+    }
+
+    private static func modificationDate(of file: URL) -> Date? {
+        let attributes = try? FileManager.default.attributesOfItem(atPath: file.path)
+        return attributes?[.modificationDate] as? Date
     }
 
     private static func isFolder(_ url: URL) -> Bool {

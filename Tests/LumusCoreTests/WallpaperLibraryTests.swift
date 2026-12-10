@@ -172,6 +172,60 @@ struct WallpaperLibraryTests {
         #expect(library.thumbnail(of: themed, for: .dark) == folder.appending(path: "thumbnail-dark.png"))
     }
 
+    @Test func `a wallpaper without a thumbnail file has outdated thumbnails`() throws {
+        let saved = wallpaper("Manhã", modifiedAfter: 0)
+        try library.save(saved)
+
+        #expect(library.hasCurrentThumbnails(of: saved) == false)
+    }
+
+    @Test func `thumbnails written after the wallpaper are current`() throws {
+        let saved = wallpaper("Manhã", modifiedAfter: 0)
+        try library.save(saved)
+        try stamp(wallpaperFile(of: saved), at: Self.created)
+        try writePlaceholderThumbnail(of: saved, for: .light, at: Self.created.addingTimeInterval(1))
+
+        #expect(library.hasCurrentThumbnails(of: saved))
+    }
+
+    @Test func `a wallpaper saved after its thumbnails has outdated thumbnails`() throws {
+        let saved = wallpaper("Manhã", modifiedAfter: 0)
+        try library.save(saved)
+        try writePlaceholderThumbnail(of: saved, for: .light, at: Self.created)
+        try stamp(wallpaperFile(of: saved), at: Self.created.addingTimeInterval(0.5))
+
+        #expect(library.hasCurrentThumbnails(of: saved) == false)
+    }
+
+    @Test func `a wallpaper that follows the theme without its dark thumbnail has outdated thumbnails`() throws {
+        var design = StylePreset.night.design()
+        design.followSystemAppearance()
+        let saved = wallpaper("Noite", design: design, modifiedAfter: 0)
+        try library.save(saved)
+        try stamp(wallpaperFile(of: saved), at: Self.created)
+        try writePlaceholderThumbnail(of: saved, for: .light, at: Self.created.addingTimeInterval(1))
+
+        #expect(library.hasCurrentThumbnails(of: saved) == false)
+    }
+
+    private func wallpaperFile(of saved: SavedWallpaper) -> URL {
+        root.appending(path: "Library/\(saved.id.uuidString)/wallpaper.json")
+    }
+
+    private func writePlaceholderThumbnail(
+        of saved: SavedWallpaper,
+        for appearance: Appearance,
+        at date: Date,
+    ) throws {
+        let thumbnail = library.thumbnail(of: saved, for: appearance)
+        try Data(appearance.rawValue.utf8).write(to: thumbnail)
+        try stamp(thumbnail, at: date)
+    }
+
+    private func stamp(_ file: URL, at date: Date) throws {
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: file.path)
+    }
+
     private func wallpaper(
         _ name: String,
         design: WallpaperDesign = StylePreset.slide.design(),
