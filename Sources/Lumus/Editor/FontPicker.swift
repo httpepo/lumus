@@ -118,6 +118,11 @@ private struct FontList: View {
         static let mixedSplit = 3
     }
 
+    private struct Choice {
+        let name: String
+        let isSelected: Bool
+    }
+
     @Binding var font: TextFont
     let onPick: () -> Void
     @State private var query = ""
@@ -178,7 +183,7 @@ private struct FontList: View {
     }
 
     private func lumusRow(_ typography: Typography) -> some View {
-        row(isSelected: font == .lumus(typography), accessibilityName: typography.title) {
+        row(for: Choice(name: typography.title, isSelected: font == .lumus(typography))) {
             font = .lumus(typography)
         } label: {
             sample(of: typography)
@@ -186,7 +191,7 @@ private struct FontList: View {
     }
 
     private func familyRow(_ family: String) -> some View {
-        row(isSelected: selectedFamily == family, accessibilityName: family) {
+        row(for: Choice(name: family, isSelected: selectedFamily == family)) {
             guard let postScriptName = FontCatalog.regularPostScriptName(of: family) else { return }
             font = .installed(postScriptName: postScriptName)
         } label: {
@@ -195,8 +200,7 @@ private struct FontList: View {
     }
 
     private func row(
-        isSelected: Bool,
-        accessibilityName: String,
+        for choice: Choice,
         pick: @escaping () -> Void,
         @ViewBuilder label: () -> some View,
     ) -> some View {
@@ -209,7 +213,7 @@ private struct FontList: View {
                     .lineLimit(1)
                     .foregroundStyle(LumusColor.ink900)
                 Spacer(minLength: LumusSpacing.small)
-                if isSelected {
+                if choice.isSelected {
                     Image(systemName: "checkmark")
                         .foregroundStyle(LumusColor.cornflower600)
                 }
@@ -218,8 +222,8 @@ private struct FontList: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(accessibilityName)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityLabel(choice.name)
+        .accessibilityAddTraits(choice.isSelected ? .isSelected : [])
     }
 
     private func sample(of typography: Typography) -> Text {
