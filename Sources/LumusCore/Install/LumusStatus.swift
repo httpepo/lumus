@@ -31,9 +31,19 @@ public struct LaunchdJob: Sendable, Equatable {
         userJob(MenuBarHelper.identifier)
     }
 
-    private static func userJob(_ label: String) -> LaunchdJob {
-        LaunchdJob(launchctlPrint: CommandOutput.run("/bin/launchctl", ["print", "gui/\(getuid())/\(label)"]))
+    static func userJob(_ label: String) -> LaunchdJob {
+        LaunchdJob(launchctlPrint: CommandOutput.run(launchctl, ["print", serviceTarget(label: label)]))
     }
+
+    static func bootOut(_ label: String) {
+        _ = CommandOutput.run(launchctl, ["bootout", serviceTarget(label: label)])
+    }
+
+    static func serviceTarget(label: String, uid: uid_t = getuid()) -> String {
+        "gui/\(uid)/\(label)"
+    }
+
+    private static let launchctl = "/bin/launchctl"
 }
 
 struct LaunchServicesEntry: Sendable, Equatable {

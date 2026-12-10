@@ -29,6 +29,7 @@ public enum ControlUsageError: Error, Equatable, CustomStringConvertible {
           lumusctl animation
           lumusctl stop
           lumusctl start
+          lumusctl quit
         --design FILE reads a saved wallpaper or a design JSON.
         --still-only writes the still and thumbnail PNGs and skips the video.
         A design that follows the system appearance also gets its -dark files.
@@ -86,6 +87,7 @@ public enum ControlCommand: Equatable, Sendable {
     case animation
     case stop
     case start
+    case quit
 
     private enum Option {
         static let preset = "--preset"
@@ -152,6 +154,7 @@ public enum ControlCommand: Equatable, Sendable {
         case AnimationControl.state.rawValue: .animation
         case AnimationControl.stop.rawValue: .stop
         case AnimationControl.start.rawValue: .start
+        case AnimationControl.quit.rawValue: .quit
         default: throw .unknownCommand(name)
         }
     }

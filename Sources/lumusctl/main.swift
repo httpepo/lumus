@@ -1,7 +1,12 @@
-import Foundation
+import AppKit
 import LumusCore
 
 enum AgentLaunchdWait {
+    static let timeout = Duration.seconds(5)
+    static let pollInterval = Duration.milliseconds(200)
+}
+
+enum EditorExitWait {
     static let timeout = Duration.seconds(5)
     static let pollInterval = Duration.milliseconds(200)
 }
@@ -68,6 +73,39 @@ func waitForDesktopAgent(toBeRunning expected: Bool) async {
     }
 }
 
+func runningEditors() -> [pid_t] {
+    NSRunningApplication.runningApplications(withBundleIdentifier: LumusProcesses.editorIdentifier)
+        .map(\.processIdentifier)
+}
+
+func isAlive(_ pid: pid_t) -> Bool {
+    kill(pid, 0) == 0
+}
+
+func waitForExit(of pids: [pid_t]) async -> [pid_t] {
+    let clock = ContinuousClock()
+    let deadline = clock.now.advanced(by: EditorExitWait.timeout)
+    while clock.now < deadline, pids.contains(where: isAlive) {
+        try? await Task.sleep(for: EditorExitWait.pollInterval)
+    }
+    return pids.filter(isAlive)
+}
+
+func editorLine(_ pids: [pid_t]) -> String {
+    guard !pids.isEmpty else { return "editor: not running" }
+    return "editor: running, pid \(pids.map(String.init).joined(separator: ", "))"
+}
+
+func runQuit() async throws {
+    let editors = runningEditors()
+    let launchdJobs = Result { () throws(LumusQuitError) in try LumusProcesses.quit() }
+    let remainingEditors = await waitForExit(of: editors)
+    print(editorLine(remainingEditors))
+    runStatus()
+    try launchdJobs.get()
+    guard remainingEditors.isEmpty else { throw LumusQuitError.stillRunning([LumusProcesses.editorIdentifier]) }
+}
+
 func runStatus() {
     LumusStatus.gather().lines.forEach { print($0) }
 }
@@ -106,6 +144,8 @@ do {
         try DesktopAgent.start()
         await waitForDesktopAgent(toBeRunning: true)
         runStatus()
+    case .quit:
+        try await runQuit()
     }
 } catch let error as ControlUsageError {
     printError(error.description)

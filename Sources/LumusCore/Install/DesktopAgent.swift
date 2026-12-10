@@ -30,6 +30,7 @@ enum DesktopAgentHealth: Equatable, Sendable {
 public enum DesktopAgent {
     public static let label = "local.lumus.agent"
     public static let didApplyNotification = Notification.Name("lumus.didApply")
+    public static let quitEditorNotification = Notification.Name("lumus.quitEditor")
     private static let bundleProgramKey = "BundleProgram"
     private static let processPathCapacity = 4 * Int(MAXPATHLEN)
     private static let maximumRepairPasses = 2
@@ -145,6 +146,12 @@ public enum DesktopAgent {
         } catch {
             throw registrationStatus == .notFound ? .notFoundInBundle : .registrationFailed(error.localizedDescription)
         }
+    }
+
+    static func askEditorToQuit() {
+        DistributedNotificationCenter.default().postNotificationName(
+            quitEditorNotification, object: nil, userInfo: nil, deliverImmediately: true,
+        )
     }
 
     public static func announceNewWallpaper() {

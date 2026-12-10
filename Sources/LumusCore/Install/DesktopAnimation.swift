@@ -4,6 +4,7 @@ public enum AnimationControl: String, Sendable {
     case state = "animation"
     case stop
     case start
+    case quit
 }
 
 public enum DesktopAnimation: String, Sendable {

@@ -91,6 +91,17 @@ struct ControlCommandTests {
         }
     }
 
+    @Test func `parses quit and rejects options after it`() throws {
+        #expect(try ControlCommand.parse(["quit"]) == .quit)
+        #expect(throws: ControlUsageError.unknownOption("--force")) {
+            try ControlCommand.parse(["quit", "--force"])
+        }
+    }
+
+    @Test func `the usage text lists quit`() {
+        #expect(ControlUsageError.unknownCommand(nil).description.contains("lumusctl quit"))
+    }
+
     @Test func `the usage text explains the design file and the still only flag`() {
         let usage = ControlUsageError.unknownCommand("help").description
 
