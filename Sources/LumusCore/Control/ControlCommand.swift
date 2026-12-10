@@ -203,7 +203,7 @@ public enum ControlCommand: Equatable, Sendable {
             }
             return .file(URL(filePath: file))
         }
-        let presetName = options.values[Option.preset] ?? StylePreset.slide.rawValue
+        let presetName = options.values[Option.preset] ?? StylePreset.sky.rawValue
         guard let preset = StylePreset.allCases.first(where: {
             $0.rawValue.caseInsensitiveCompare(presetName) == .orderedSame
         }) else {

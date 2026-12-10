@@ -111,7 +111,7 @@ struct AppliedWallpaperTests {
 
 struct LookRenderingTests {
     @Test func `a design that follows the theme renders both looks with combined progress`() async throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         let progress = ProgressRecorder()
         var rendered: [WallpaperLook] = []
@@ -129,7 +129,7 @@ struct LookRenderingTests {
     @Test func `a design with one look reports its own progress`() async throws {
         let progress = ProgressRecorder()
         var appearances: [Appearance] = []
-        let design = StylePreset.slide.design()
+        let design = StylePreset.sky.design()
 
         try await LookRendering.renderEach(lookOf: design, progress: progress.record) { look, part in
             appearances.append(look.appearance)
@@ -141,7 +141,7 @@ struct LookRenderingTests {
     }
 
     @Test func `stops at the first look that fails`() async {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         var attempts = 0
 
@@ -167,7 +167,7 @@ struct ApplyPipelineTests {
         let pipeline = ApplyPipeline(steps: fakeSteps())
 
         let final = await pipeline.apply(
-            StylePreset.slide.design(),
+            StylePreset.sky.design(),
             to: [.desktop, .lockScreen],
             report: recorder.record,
         )
@@ -181,7 +181,7 @@ struct ApplyPipelineTests {
         let recorder = PhaseRecorder()
         let pipeline = ApplyPipeline(steps: fakeSteps())
 
-        _ = await pipeline.apply(StylePreset.slide.design(), to: [.desktop], report: recorder.record)
+        _ = await pipeline.apply(StylePreset.sky.design(), to: [.desktop], report: recorder.record)
 
         #expect(recorder.kinds == ["rendering", "startingDesktopAgent", "done"])
     }
@@ -190,7 +190,7 @@ struct ApplyPipelineTests {
         let recorder = PhaseRecorder()
         let pipeline = ApplyPipeline(steps: fakeSteps())
 
-        _ = await pipeline.apply(StylePreset.slide.design(), to: [.screenSaver], report: recorder.record)
+        _ = await pipeline.apply(StylePreset.sky.design(), to: [.screenSaver], report: recorder.record)
 
         #expect(recorder.kinds == ["rendering", "installingLockScreen", "done"])
     }
@@ -199,7 +199,7 @@ struct ApplyPipelineTests {
         let recorder = PhaseRecorder()
         let pipeline = ApplyPipeline(steps: fakeSteps())
 
-        let final = await pipeline.apply(StylePreset.slide.design(), to: [], report: recorder.record)
+        let final = await pipeline.apply(StylePreset.sky.design(), to: [], report: recorder.record)
 
         #expect(final == .failed(.noTargets))
         #expect(recorder.kinds == ["failed"])
@@ -212,7 +212,7 @@ struct ApplyPipelineTests {
         let pipeline = ApplyPipeline(steps: steps)
 
         let final = await pipeline.apply(
-            StylePreset.slide.design(),
+            StylePreset.sky.design(),
             to: [.desktop, .lockScreen],
             report: recorder.record,
         )
@@ -234,7 +234,7 @@ struct ApplyPipelineTests {
             return wallpaper
         }
         let pipeline = ApplyPipeline(steps: steps)
-        let design = StylePreset.slide.design()
+        let design = StylePreset.sky.design()
 
         async let first = pipeline.apply(design, to: [.desktop], report: { _ in })
         for await _ in started {

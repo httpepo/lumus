@@ -3,11 +3,11 @@ import Foundation
 import Testing
 
 struct ControlCommandTests {
-    @Test func `export defaults to the slide preset, video and stills`() throws {
+    @Test func `export defaults to the sky preset, video and stills`() throws {
         let command = try ControlCommand.parse(["export"])
 
         #expect(command == .export(ExportRequest(
-            design: .preset(.slide, text: StylePreset.standardText),
+            design: .preset(.sky, text: StylePreset.standardText),
             size: nil,
             folder: URL(filePath: "lumus-export"),
             contents: .videoAndStills,
@@ -47,6 +47,12 @@ struct ControlCommandTests {
         let command = try ControlCommand.parse(["apply", "--preset", "Night", "--text", "Olá"])
 
         #expect(command == .apply(.preset(.night, text: "Olá"), targets: [.desktop, .lockScreen]))
+    }
+
+    @Test func `the sky preset is named sky on the command line`() throws {
+        let command = try ControlCommand.parse(["apply", "--preset", "sky"])
+
+        #expect(command == .apply(.preset(.sky, text: StylePreset.standardText), targets: [.desktop, .lockScreen]))
     }
 
     @Test(arguments: [["--preset", "night"], ["--text", "Olá"]])

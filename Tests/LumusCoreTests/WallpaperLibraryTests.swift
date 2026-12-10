@@ -13,7 +13,7 @@ struct WallpaperLibraryTests {
     }
 
     @Test func `keeps each wallpaper in its own folder of the Lumus library`() throws {
-        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design(), createdAt: Self.created)
+        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.sky.design(), createdAt: Self.created)
 
         try library.save(saved)
 
@@ -87,7 +87,7 @@ struct WallpaperLibraryTests {
     }
 
     @Test func `creates a wallpaper named after its style`() throws {
-        let created = try library.create(named: "Slide", design: StylePreset.slide.design(), at: Self.created)
+        let created = try library.create(named: "Slide", design: StylePreset.sky.design(), at: Self.created)
 
         #expect(created.name == "Slide")
         #expect(created.createdAt == Self.created)
@@ -95,9 +95,9 @@ struct WallpaperLibraryTests {
     }
 
     @Test func `numbers a new wallpaper whose name is taken`() throws {
-        let first = try library.create(named: "Slide", design: StylePreset.slide.design())
-        let second = try library.create(named: "Slide", design: StylePreset.slide.design())
-        let third = try library.create(named: "Slide", design: StylePreset.slide.design())
+        let first = try library.create(named: "Slide", design: StylePreset.sky.design())
+        let second = try library.create(named: "Slide", design: StylePreset.sky.design())
+        let third = try library.create(named: "Slide", design: StylePreset.sky.design())
 
         #expect([first.name, second.name, third.name] == ["Slide", "Slide 2", "Slide 3"])
     }
@@ -228,7 +228,7 @@ struct WallpaperLibraryTests {
 
     private func wallpaper(
         _ name: String,
-        design: WallpaperDesign = StylePreset.slide.design(),
+        design: WallpaperDesign = StylePreset.sky.design(),
         modifiedAfter seconds: TimeInterval,
     ) -> SavedWallpaper {
         var saved = SavedWallpaper(name: name, design: design, createdAt: Self.created)
@@ -260,13 +260,13 @@ struct WallpaperNameTests {
     }
 
     @Test func `renaming trims the new name`() {
-        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design())
+        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.sky.design())
 
         #expect(saved.renamed(to: "\n Noite  ").name == "Noite")
     }
 
     @Test func `renaming to a blank name keeps the old one`() {
-        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design())
+        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.sky.design())
 
         #expect(saved.renamed(to: "   ") == saved)
     }
@@ -295,7 +295,7 @@ struct LibraryThumbnailTests {
     @Test func `a wallpaper that does not follow the theme gets only the light thumbnail`() throws {
         let library = WallpaperLibrary(locations: LumusLocations(root: root))
         defer { try? FileManager.default.removeItem(at: root) }
-        let saved = SavedWallpaper(name: "Slide", design: StylePreset.slide.design())
+        let saved = SavedWallpaper(name: "Slide", design: StylePreset.sky.design())
         try library.save(saved)
 
         try library.writeThumbnails(of: saved)

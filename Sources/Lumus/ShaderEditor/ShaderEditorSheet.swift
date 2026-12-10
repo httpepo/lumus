@@ -155,7 +155,7 @@ struct ShaderEditorSheet: View {
     ShaderEditorSheet(
         model: ShaderEditorModel(
             editing: AnimationTemplates.ripples,
-            design: StylePreset.slide.design(),
+            design: StylePreset.sky.design(),
             appearance: .light,
         ),
         library: AnimationLibrary(locations: LumusLocations(root: FileManager.default.temporaryDirectory)),

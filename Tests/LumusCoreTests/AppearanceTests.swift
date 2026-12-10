@@ -83,7 +83,7 @@ struct DarkPaletteTests {
     }
 
     @Test func `darkens on a ramp toward the last color`() {
-        let dark = StylePreset.slide.palette.darkCounterpart.colors.map(\.relativeLuminance)
+        let dark = StylePreset.sky.palette.darkCounterpart.colors.map(\.relativeLuminance)
 
         #expect(dark == dark.sorted())
     }

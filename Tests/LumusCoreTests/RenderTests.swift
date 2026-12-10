@@ -6,13 +6,13 @@ struct ShaderUniformsTests {
     private let frame = FrameParameters(phase: 1.5, aspect: 16.0 / 9.0, frameIndex: 42)
 
     @Test func `packs into the byte size of the shader struct`() {
-        let uniforms = ShaderUniforms(look: StylePreset.slide.design().look(for: .light), frame: frame)
+        let uniforms = ShaderUniforms(look: StylePreset.sky.design().look(for: .light), frame: frame)
 
         #expect(uniforms.values.count * MemoryLayout<Float>.stride == ShaderProgram.uniformsByteCount)
     }
 
     @Test func `pads unused palette slots with the last color`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0x0000FF)])
 
         let uniforms = ShaderUniforms(look: design.look(for: .light), frame: frame)
@@ -38,7 +38,7 @@ struct ShaderUniformsTests {
     }
 
     @Test func `carries the loop progress and the cycles per loop`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.motion.speed = .fast
         let size = try VideoSize(width: 320, height: 180)
         let quarter = FrameParameters.exported(frame: LoopTiming.frameCount / 4, speed: .fast, size: size)
@@ -50,7 +50,7 @@ struct ShaderUniformsTests {
     }
 
     @Test func `the dark look packs the dark palette`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.darkPalette = try Palette([RGBColor(rgb: 0x00FF00), RGBColor(rgb: 0x0000FF)])
 
         let uniforms = ShaderUniforms(look: design.look(for: .dark), frame: frame)
@@ -60,7 +60,7 @@ struct ShaderUniformsTests {
     }
 
     @Test func `a custom animation gets the first style slot`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.motion.animation = .custom(CustomAnimation(name: "Plain", source: ""))
 
         let uniforms = ShaderUniforms(look: design.look(for: .light), frame: frame)

@@ -6,14 +6,14 @@ struct SavedWallpaperTests {
     private static let created = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test func `a new wallpaper was modified when it was created`() {
-        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design(), createdAt: Self.created)
+        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.sky.design(), createdAt: Self.created)
 
         #expect(saved.modifiedAt == Self.created)
         #expect(saved.createdAt == Self.created)
     }
 
     @Test func `each new wallpaper gets its own identity`() {
-        let design = StylePreset.slide.design()
+        let design = StylePreset.sky.design()
 
         #expect(SavedWallpaper(name: "A", design: design).id != SavedWallpaper(name: "A", design: design).id)
     }
@@ -31,7 +31,7 @@ struct SavedWallpaperTests {
     }
 
     @Test func `writes dates as ISO 8601 text`() throws {
-        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.slide.design(), createdAt: Self.created)
+        let saved = SavedWallpaper(name: "Manhã", design: StylePreset.sky.design(), createdAt: Self.created)
 
         let text = try String(bytes: LumusJSON.encoder().encode(saved), encoding: .utf8)
 

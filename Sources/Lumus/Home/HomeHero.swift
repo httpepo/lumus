@@ -83,7 +83,7 @@ struct HomeHero: View {
     }
 
     private static func stageLook(for colorScheme: ColorScheme) -> WallpaperLook {
-        let preset: StylePreset = colorScheme == .dark ? .night : .slide
+        let preset: StylePreset = colorScheme == .dark ? .night : .sky
         var design = preset.design()
         design.elements = []
         return design.look(for: .light)

@@ -57,7 +57,7 @@ public struct WallpaperLook: Sendable, Hashable {
 }
 
 public enum StylePreset: String, Codable, Sendable, CaseIterable {
-    case slide
+    case sky
     case sunset
     case mint
     case lavender
@@ -67,7 +67,7 @@ public enum StylePreset: String, Codable, Sendable, CaseIterable {
 
     public var displayName: String {
         switch self {
-        case .slide: String(localized: "Slide")
+        case .sky: String(localized: "Céu")
         case .sunset: String(localized: "Pôr do sol")
         case .mint: String(localized: "Menta")
         case .lavender: String(localized: "Lavanda")
@@ -82,7 +82,7 @@ public enum StylePreset: String, Codable, Sendable, CaseIterable {
     public var textColor: RGBColor {
         switch self {
         case .night: RGBColor(rgb: 0xFFFFFF)
-        case .slide, .sunset, .mint, .lavender: RGBColor(rgb: 0x000000)
+        case .sky, .sunset, .mint, .lavender: RGBColor(rgb: 0x000000)
         }
     }
 
@@ -104,7 +104,7 @@ public enum StylePreset: String, Codable, Sendable, CaseIterable {
 
     private var colors: [UInt32] {
         switch self {
-        case .slide: [0xEEFBFF, 0xDBF6FF, 0xA6E2FE, 0x79BFFF, 0x62A0FF]
+        case .sky: [0xEEFBFF, 0xDBF6FF, 0xA6E2FE, 0x79BFFF, 0x62A0FF]
         case .sunset: [0xFFF4E6, 0xFFD6A5, 0xFF9F80, 0xF76F8E, 0x9B5DE5]
         case .mint: [0xF0FFF8, 0xC8F7E1, 0x8EE3C8, 0x4CC9A7, 0x2A9D8F]
         case .lavender: [0xF7F0FF, 0xE4D4FF, 0xC3A6FF, 0x9B7BFF, 0x6C5CE7]

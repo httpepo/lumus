@@ -59,7 +59,7 @@ private enum HomeSample {
         var night = StylePreset.night.design()
         night.followSystemAppearance()
         return [
-            wallpaper("Slide", design: StylePreset.slide.design(), editedAgo: 3 * minute),
+            wallpaper("Céu", design: StylePreset.sky.design(), editedAgo: 3 * minute),
             wallpaper("Noite", design: night, editedAgo: day),
             wallpaper("Pôr do sol cópia", design: StylePreset.sunset.design(), editedAgo: 4 * day),
             wallpaper("Menta", design: StylePreset.mint.design(), editedAgo: 12 * day),

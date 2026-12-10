@@ -10,7 +10,7 @@ private enum PreviewMetrics {
 }
 
 #Preview("Editor") {
-    EditorView(model: .sample(), name: .constant("Slide"), onHome: {})
+    EditorView(model: .sample(), name: .constant("Céu"), onHome: {})
         .frame(width: PreviewMetrics.windowWidth, height: PreviewMetrics.windowHeight)
 }
 
@@ -26,7 +26,7 @@ private enum PreviewMetrics {
 @MainActor
 private extension EditorModel {
     static func sample() -> EditorModel {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         var moon = WallpaperElement(
             content: .emoji(EmojiElement(character: "🌙")),
             position: PreviewMetrics.moonPosition,

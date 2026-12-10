@@ -482,6 +482,16 @@
         }
       }
     },
+    "Céu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sky"
+          }
+        }
+      }
+    },
     "Código da animação" : {
       "localizations" : {
         "en" : {
@@ -1823,16 +1833,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your wallpapers stay saved so you can pick up later."
-          }
-        }
-      }
-    },
-    "Slide" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slide"
           }
         }
       }
