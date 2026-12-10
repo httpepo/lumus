@@ -25,6 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private nonisolated static let log = Logger(subsystem: "local.lumus.app", category: "agent")
 
     func applicationDidFinishLaunching(_: Notification) {
+        DistributedNotificationCenter.default().addObserver(
+            self, selector: #selector(quitWhenAsked), name: DesktopAgent.quitEditorNotification, object: nil,
+        )
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate()
         switch Self.readBundleLocation() {
@@ -33,6 +36,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .writable:
             Task { await Self.repairHelpers() }
         }
+    }
+
+    @objc private func quitWhenAsked(_: Notification) {
+        NSApplication.shared.terminate(nil)
     }
 
     private static func readBundleLocation() -> AppLocation {
