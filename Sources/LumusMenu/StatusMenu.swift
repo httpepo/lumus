@@ -10,6 +10,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let switchItem = NSMenuItem()
+    private let languageMenu = NSMenu()
     private let log = Logger(subsystem: MenuBarHelper.identifier, category: "menu")
     private var animation: DesktopAnimation?
 
@@ -24,6 +25,14 @@ final class StatusMenu: NSObject, NSMenuDelegate {
             keyEquivalent: "",
         )
         openItem.target = self
+        for language in InterfaceLanguage.allCases {
+            let item = NSMenuItem(title: language.displayName, action: #selector(chooseLanguage), keyEquivalent: "")
+            item.target = self
+            item.representedObject = language
+            languageMenu.addItem(item)
+        }
+        let languageItem = NSMenuItem(title: String(localized: "Idioma"), action: nil, keyEquivalent: "")
+        languageItem.submenu = languageMenu
         let quitItem = NSMenuItem(
             title: String(localized: "Encerrar"),
             action: #selector(quitLumus),
@@ -36,6 +45,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         menu.addItem(switchItem)
         menu.addItem(.separator())
         menu.addItem(openItem)
+        menu.addItem(languageItem)
         menu.addItem(.separator())
         menu.addItem(quitItem)
         statusItem.menu = menu
@@ -53,6 +63,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     func menuNeedsUpdate(_: NSMenu) {
+        markChosenLanguage()
         animation = readAnimation()
         guard let animation else {
             switchItem.isEnabled = false
@@ -71,8 +82,20 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         runControl(.quit)
     }
 
-    private func runControl(_ command: AnimationControl) {
-        guard let control = controlProcess(command) else { return }
+    @objc private func chooseLanguage(_ item: NSMenuItem) {
+        guard let language = item.representedObject as? InterfaceLanguage, item.state == .off else { return }
+        runControl(.language, arguments: [language.rawValue])
+    }
+
+    private func markChosenLanguage() {
+        let chosen = AppLanguageChoice.current(ofApp: LumusProcesses.editorIdentifier)
+        for item in languageMenu.items {
+            item.state = item.representedObject as? InterfaceLanguage == chosen ? .on : .off
+        }
+    }
+
+    private func runControl(_ command: AnimationControl, arguments: [String] = []) {
+        guard let control = controlProcess(command, arguments: arguments) else { return }
         control.terminationHandler = { [log] finished in
             guard finished.terminationStatus != 0 else { return }
             log.error("lumusctl \(command.rawValue, privacy: .public) exited with status \(finished.terminationStatus)")
@@ -131,14 +154,14 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         }
     }
 
-    private func controlProcess(_ command: AnimationControl) -> Process? {
+    private func controlProcess(_ command: AnimationControl, arguments: [String] = []) -> Process? {
         guard let lumus = Self.lumusApplication else {
             log.error("The menu bar helper is not inside Lumus.app, so there is no lumusctl to run")
             return nil
         }
         let control = Process()
         control.executableURL = lumus.appending(path: Self.controlTool)
-        control.arguments = [command.rawValue]
+        control.arguments = [command.rawValue] + arguments
         return control
     }
 
