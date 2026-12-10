@@ -21,7 +21,7 @@ public extension ApplySteps {
                     throw .rendering(error)
                 }
                 do {
-                    try JSONEncoder().encode(design).write(to: wallpaper.design, options: .atomic)
+                    try LumusJSON.encoder().encode(design).write(to: wallpaper.design, options: .atomic)
                     try store.publish(wallpaper)
                 } catch let error as AppliedStoreError {
                     throw .storage(error)
