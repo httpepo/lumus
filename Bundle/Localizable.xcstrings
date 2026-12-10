@@ -822,6 +822,16 @@
         }
       }
     },
+    "Idioma do sistema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Language"
+          }
+        }
+      }
+    },
     "Imagem" : {
       "localizations" : {
         "en" : {
