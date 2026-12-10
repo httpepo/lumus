@@ -26,7 +26,7 @@ struct RootView: View {
         if let session {
             EditingScreen(session: session, onHome: goHome)
         } else {
-            GalleryView(onPick: create)
+            HomeView(library: library, onOpen: open, onCreate: create)
                 .task { library.reload() }
         }
     }
