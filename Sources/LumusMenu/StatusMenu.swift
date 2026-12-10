@@ -4,8 +4,6 @@ import os
 
 @MainActor
 final class StatusMenu: NSObject, NSMenuDelegate {
-    private static let symbolResource = "Symbol"
-    private static let symbolExtension = "svg"
     private static let symbolSize = NSSize(width: 16, height: 16)
     private static let controlTool = "Contents/MacOS/lumusctl"
     private static let quitKey = "q"
@@ -36,10 +34,8 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     func show() {
-        guard let symbolURL = Bundle.main.url(forResource: Self.symbolResource, withExtension: Self.symbolExtension),
-              let symbol = NSImage(contentsOf: symbolURL)
-        else {
-            log.error("The menu bar helper has no \(Self.symbolResource, privacy: .public) image in its resources")
+        guard let symbol = LumusSymbol.makeImage() else {
+            log.error("The Lumus symbol SVG does not decode into an image, so the menu bar icon is empty")
             return
         }
         symbol.isTemplate = true

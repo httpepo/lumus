@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The lock screen aerial of a light and dark wallpaper carries a light and a dark variant.
 - `lumusctl export` and `apply` take `--design FILE`, a saved wallpaper or a design JSON. `export --still-only` writes the still and thumbnail PNGs and skips the video. A design that follows the system appearance also gets its `-dark` files.
 - A Quit item (⌘Q) at the bottom of the menu bar menu, and `lumusctl quit`. They quit the editor after it saves the wallpaper being edited and end the desktop agent and the menu bar icon. Lumus comes back at the next login or when you open it.
+- A "+" in the home screen toolbar (⌘N) and a "Novo wallpaper" card at the start of "Meus wallpapers". Both create a wallpaper in the Slide style and open it in the editor, and the card also shows when the library is empty.
 
 ### Changed
 
@@ -25,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Texto tab is now Elementos, and a wallpaper holds any number of texts instead of a single headline.
 - Lumus opens a single window, and closing it quits the app after saving the wallpaper being edited. The desktop animation keeps playing.
 - `lumusctl status` lists the dark video next to the light one.
+
+### Fixed
+
+- The Lumus logo on the home screen was empty when Lumus ran from Xcode or `swift run`, because it read a `Symbol.svg` that only `scripts/build-app.sh` copied into the bundle. The logo and the menu bar icon now draw the symbol from the code.
 
 ## [1.2.0] - 2026-12-10
 

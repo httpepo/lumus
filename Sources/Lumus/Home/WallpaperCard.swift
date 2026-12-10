@@ -2,14 +2,15 @@ import AppKit
 import LumusCore
 import SwiftUI
 
+enum WallpaperCardLayout {
+    static let borderWidth = 1.0
+    static let lineSpacing = 2.0
+    static let thumbnailAspectRatio = 16.0 / 9.0
+    static let shape = RoundedRectangle(cornerRadius: LumusRadius.large, style: .continuous)
+    static let thumbnailShape = RoundedRectangle(cornerRadius: LumusRadius.medium, style: .continuous)
+}
+
 struct WallpaperCard: View {
-    private enum Metrics {
-        static let borderWidth = 1.0
-        static let lineSpacing = 2.0
-    }
-
-    private static let shape = RoundedRectangle(cornerRadius: LumusRadius.large, style: .continuous)
-
     let wallpaper: SavedWallpaper
     let library: LibraryModel
     let onOpen: () -> Void
@@ -35,11 +36,11 @@ struct WallpaperCard: View {
             .padding(LumusSpacing.medium)
             .lumusCard()
             .overlay {
-                Self.shape
-                    .strokeBorder(LumusColor.borderStrong, lineWidth: Metrics.borderWidth)
+                WallpaperCardLayout.shape
+                    .strokeBorder(LumusColor.borderStrong, lineWidth: WallpaperCardLayout.borderWidth)
                     .opacity(isHovered ? 1 : 0)
             }
-            .contentShape(Self.shape)
+            .contentShape(WallpaperCardLayout.shape)
         }
         .buttonStyle(.plain)
         .hoverLift(isHovered)
@@ -52,7 +53,7 @@ struct WallpaperCard: View {
     }
 
     private var details: some View {
-        VStack(alignment: .leading, spacing: Metrics.lineSpacing) {
+        VStack(alignment: .leading, spacing: WallpaperCardLayout.lineSpacing) {
             Text(wallpaper.name)
                 .lumusTextStyle(.body)
                 .fontWeight(.semibold)
@@ -67,10 +68,6 @@ private struct WallpaperThumbnail: View {
     private struct Source: Hashable {
         let file: URL
         let revision: Int
-    }
-
-    private enum Metrics {
-        static let aspectRatio = 16.0 / 9.0
     }
 
     let file: URL
@@ -88,8 +85,8 @@ private struct WallpaperThumbnail: View {
                         .scaledToFill()
                 }
             }
-            .aspectRatio(Metrics.aspectRatio, contentMode: .fit)
-            .clipShape(.rect(cornerRadius: LumusRadius.medium, style: .continuous))
+            .aspectRatio(WallpaperCardLayout.thumbnailAspectRatio, contentMode: .fit)
+            .clipShape(WallpaperCardLayout.thumbnailShape)
             .task(id: Source(file: file, revision: revision)) {
                 image = NSImage(contentsOf: file)
             }

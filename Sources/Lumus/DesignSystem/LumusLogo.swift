@@ -1,13 +1,9 @@
 import AppKit
+import LumusCore
 import os
 import SwiftUI
 
 struct LumusLogo: View {
-    private enum Symbol {
-        static let resource = "Symbol"
-        static let fileExtension = "svg"
-    }
-
     private static let log = Logger(subsystem: "local.lumus.app", category: "design-system")
     private static let symbol = loadSymbol()
 
@@ -32,10 +28,8 @@ struct LumusLogo: View {
     }
 
     private static func loadSymbol() -> NSImage? {
-        guard let url = Bundle.main.url(forResource: Symbol.resource, withExtension: Symbol.fileExtension),
-              let image = NSImage(contentsOf: url)
-        else {
-            log.error("Lumus has no \(Symbol.resource, privacy: .public) image in its resources, so the logo is empty")
+        guard let image = LumusSymbol.makeImage() else {
+            log.error("The Lumus symbol SVG does not decode into an image, so the logo is empty")
             return nil
         }
         return image

@@ -6,6 +6,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 
 - A home screen with the Lumus logo and "What's new?", five starting styles (Slide, Pôr do sol, Menta, Lavanda and Noite) and "Meus wallpapers", your library.
 - The library saves each wallpaper while you edit it. From the home screen you open, rename, duplicate or move a wallpaper to the Trash.
+- The "+" in the toolbar (⌘N) and the "Novo wallpaper" card at the start of "Meus wallpapers" create a wallpaper in the Slide style and open it in the editor.
 - A full-screen editor with a floating panel:
   - Cores: 2 to 6 colors with the system color picker, ready-made palettes, and the switch that makes the wallpaper follow the system appearance.
   - Movimento: three built-in styles (Líquido, Aurora, Malha) or an animation of your own, plus speed, intensity, glow and grain.
@@ -59,12 +60,12 @@ swift test
 swiftlint lint --quiet Sources Tests
 ```
 
-You can also open the package in Xcode with `xed .` to run the tests and to work on the editor.
+You can also open the package in Xcode with `xed .` to run the tests and to work on the editor. Running the Lumus scheme there starts only the editor. The menu bar icon and the desktop animation are helper apps that exist only inside the bundle that `scripts/build-app.sh` assembles, so open `build/Lumus.app` to try them.
 
 ## Usage
 
 1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
-2. Pick a style on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
+2. Pick a style or click "+" on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
 3. Close System Settings, then click "Aplicar". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
 4. Use the menu bar icon to turn the desktop animation off or on, to open the editor, or to quit every part of Lumus.
 

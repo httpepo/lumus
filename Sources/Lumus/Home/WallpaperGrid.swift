@@ -9,7 +9,8 @@ struct WallpaperGrid: View {
 
     let library: LibraryModel
     let onOpen: (SavedWallpaper) -> Void
-    let onRename: (SavedWallpaper) -> Void
+    let onCreateNew: () -> Void
+    @State private var renaming: SavedWallpaper?
 
     var body: some View {
         VStack(alignment: .leading, spacing: LumusSpacing.large) {
@@ -17,15 +18,18 @@ struct WallpaperGrid: View {
                 .lumusSectionTitle()
             if library.wallpapers.isEmpty {
                 EmptyLibrary()
-            } else {
-                grid
             }
+            grid
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .sheet(item: $renaming) { wallpaper in
+            RenameSheet(name: wallpaper.name) { name in library.rename(wallpaper, to: name) }
+        }
     }
 
     private var grid: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: LumusSpacing.large) {
+            NewWallpaperCard(onCreate: onCreateNew)
             ForEach(library.wallpapers) { wallpaper in
                 WallpaperCard(wallpaper: wallpaper, library: library) { onOpen(wallpaper) }
                     .contextMenu { menu(for: wallpaper) }
@@ -44,7 +48,7 @@ struct WallpaperGrid: View {
     @ViewBuilder
     private func menu(for wallpaper: SavedWallpaper) -> some View {
         Button("Abrir") { onOpen(wallpaper) }
-        Button("Renomear…") { onRename(wallpaper) }
+        Button("Renomear…") { renaming = wallpaper }
         Button("Duplicar") { library.duplicate(wallpaper) }
         Divider()
         Button("Mover para o Lixo", role: .destructive) { library.moveToTrash(wallpaper) }
@@ -68,7 +72,7 @@ private struct EmptyLibrary: View {
                     .lumusTextStyle(.body)
                     .fontWeight(.semibold)
                     .foregroundStyle(LumusColor.ink900)
-                Text("Escolha um estilo acima para criar o primeiro. O Lumus salva tudo enquanto você edita.")
+                Text("Crie o primeiro com o + ou escolha um estilo acima. O Lumus salva tudo enquanto você edita.")
                     .lumusTextStyle(.caption)
                     .foregroundStyle(LumusColor.ink600)
                     .fixedSize(horizontal: false, vertical: true)
