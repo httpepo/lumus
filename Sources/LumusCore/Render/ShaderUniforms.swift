@@ -63,7 +63,7 @@ struct ShaderUniforms: Equatable {
         values[Offset.glow] = Float(design.motion.glow)
         values[Offset.grain] = Float(design.motion.grain)
         values[Offset.colorCount] = Float(colors.count)
-        values[Offset.style] = Float(Self.styleIndex(design.motion.style))
+        values[Offset.style] = Float(Self.styleIndex(design.motion.animation))
         values[Offset.frameIndex] = Float(frame.frameIndex % Self.frameIndexWrap)
         self.values = values
     }
@@ -109,11 +109,11 @@ struct ShaderUniforms: Equatable {
         [Float(color.red), Float(color.green), Float(color.blue), 1]
     }
 
-    private static func styleIndex(_ style: MotionStyle) -> Int {
-        switch style {
-        case .liquid: 0
-        case .aurora: 1
-        case .mesh: 2
+    private static func styleIndex(_ animation: Animation) -> Int {
+        switch animation {
+        case .builtIn(.liquid), .custom: 0
+        case .builtIn(.aurora): 1
+        case .builtIn(.mesh): 2
         }
     }
 }

@@ -1,11 +1,5 @@
 import Foundation
 
-public enum MotionStyle: String, Codable, Sendable, CaseIterable {
-    case liquid
-    case aurora
-    case mesh
-}
-
 public enum LoopSpeed: Int, Codable, Sendable, CaseIterable {
     case calm = 1
     case steady
@@ -20,9 +14,15 @@ public enum LoopSpeed: Int, Codable, Sendable, CaseIterable {
 public struct Motion: Sendable, Equatable, Hashable {
     public static let intensityRange = 0.0 ... 1.6
     public static let unitRange = 0.0 ... 1.0
-    public static let standard = Motion(style: .liquid, speed: .calm, intensity: 1, glow: 0.7, grain: 0.25)
+    public static let standard = Motion(
+        animation: .builtIn(.liquid),
+        speed: .calm,
+        intensity: 1,
+        glow: 0.7,
+        grain: 0.25,
+    )
 
-    public var style: MotionStyle
+    public var animation: Animation
     public var speed: LoopSpeed
     public var intensity: Double {
         didSet { intensity = intensity.clamped(to: Self.intensityRange) }
@@ -36,8 +36,8 @@ public struct Motion: Sendable, Equatable, Hashable {
         didSet { grain = grain.clamped(to: Self.unitRange) }
     }
 
-    public init(style: MotionStyle, speed: LoopSpeed, intensity: Double, glow: Double, grain: Double) {
-        self.style = style
+    public init(animation: Animation, speed: LoopSpeed, intensity: Double, glow: Double, grain: Double) {
+        self.animation = animation
         self.speed = speed
         self.intensity = intensity.clamped(to: Self.intensityRange)
         self.glow = glow.clamped(to: Self.unitRange)
@@ -47,13 +47,13 @@ public struct Motion: Sendable, Equatable, Hashable {
 
 extension Motion: Codable {
     private enum CodingKeys: String, CodingKey {
-        case style, speed, intensity, glow, grain
+        case animation, speed, intensity, glow, grain
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(
-            style: container.decode(MotionStyle.self, forKey: .style),
+            animation: container.decode(Animation.self, forKey: .animation),
             speed: container.decode(LoopSpeed.self, forKey: .speed),
             intensity: container.decode(Double.self, forKey: .intensity),
             glow: container.decode(Double.self, forKey: .glow),

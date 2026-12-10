@@ -25,7 +25,7 @@ struct ShaderUniformsTests {
 
     @Test func `carries motion and frame parameters`() {
         var design = StylePreset.night.design()
-        design.motion = Motion(style: .mesh, speed: .fast, intensity: 0.5, glow: 0.25, grain: 0.75)
+        design.motion = Motion(animation: .builtIn(.mesh), speed: .fast, intensity: 0.5, glow: 0.25, grain: 0.75)
 
         let uniforms = ShaderUniforms(design: design, frame: frame)
 
@@ -36,6 +36,15 @@ struct ShaderUniformsTests {
         #expect(uniforms.phase == 1.5)
         #expect(uniforms.frameIndex == 42)
         #expect(uniforms.headlineColor == [1, 1, 1, 1])
+    }
+
+    @Test func `a custom animation gets the first style slot`() {
+        var design = StylePreset.slide.design()
+        design.motion.animation = .custom(CustomAnimation(name: "Plain", source: ""))
+
+        let uniforms = ShaderUniforms(design: design, frame: frame)
+
+        #expect(uniforms.style == 0)
     }
 }
 

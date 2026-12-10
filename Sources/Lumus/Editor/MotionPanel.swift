@@ -11,7 +11,7 @@ struct MotionPanel: View {
             verticalSpacing: FieldMetrics.rowSpacing,
         ) {
             GridRow {
-                PickerField(title: "Estilo", selection: $motion.style, label: \.title)
+                PickerField(title: "Estilo", selection: builtInStyle, label: \.title)
                     .gridCellColumns(2)
             }
             GridRow {
@@ -23,5 +23,19 @@ struct MotionPanel: View {
                 SliderField(title: "Granulação", value: $motion.grain, range: Motion.unitRange)
             }
         }
+    }
+
+    private var builtInStyle: Binding<MotionStyle> {
+        Binding(
+            get: { motion.animation.builtInStyle ?? .liquid },
+            set: { motion.animation = .builtIn($0) },
+        )
+    }
+}
+
+private extension LumusCore.Animation {
+    var builtInStyle: MotionStyle? {
+        guard case let .builtIn(style) = self else { return nil }
+        return style
     }
 }

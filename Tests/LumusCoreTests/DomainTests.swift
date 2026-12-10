@@ -90,7 +90,7 @@ struct PaletteTests {
 
 struct MotionTests {
     @Test func `clamps sliders into their ranges`() {
-        let motion = Motion(style: .aurora, speed: .steady, intensity: 9, glow: -1, grain: 2)
+        let motion = Motion(animation: .builtIn(.aurora), speed: .steady, intensity: 9, glow: -1, grain: 2)
 
         #expect(motion.intensity == Motion.intensityRange.upperBound)
         #expect(motion.glow == 0)
@@ -106,13 +106,42 @@ struct MotionTests {
     }
 
     @Test func `decoding clamps out of range values`() throws {
-        let json = Data(#"{"style":"mesh","speed":3,"intensity":5,"glow":0.5,"grain":0.1}"#.utf8)
+        let json = Data(#"{"animation":{"builtIn":"mesh"},"speed":3,"intensity":5,"glow":0.5,"grain":0.1}"#.utf8)
 
         let motion = try JSONDecoder().decode(Motion.self, from: json)
 
         let maximum = Motion.intensityRange.upperBound
-        let expected = Motion(style: .mesh, speed: .lively, intensity: maximum, glow: 0.5, grain: 0.1)
+        let expected = Motion(animation: .builtIn(.mesh), speed: .lively, intensity: maximum, glow: 0.5, grain: 0.1)
         #expect(motion == expected)
+    }
+}
+
+struct AnimationTests {
+    @Test func `encodes a built-in animation by its style`() throws {
+        let data = try JSONEncoder().encode(Animation.builtIn(.aurora))
+
+        #expect(String(bytes: data, encoding: .utf8) == #"{"builtIn":"aurora"}"#)
+    }
+
+    @Test func `round trips a custom animation with its source`() throws {
+        let custom = CustomAnimation(name: "Ondas", source: "float3 animation(LumusInput in) { return float3(1.0); }")
+        var motion = Motion.standard
+        motion.animation = .custom(custom)
+
+        let decoded = try JSONDecoder().decode(Motion.self, from: JSONEncoder().encode(motion))
+
+        #expect(decoded == motion)
+        #expect(decoded.animation == .custom(custom))
+    }
+
+    @Test func `the standard motion is the liquid animation`() {
+        #expect(Motion.standard.animation == .builtIn(.liquid))
+    }
+
+    @Test func `rejects an animation of an unknown kind`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Animation.self, from: Data(#"{"plugin":"x"}"#.utf8))
+        }
     }
 }
 
@@ -211,12 +240,12 @@ struct StylePresetTests {
 
     @Test func `applying A preset keeps text and motion`() {
         var design = StylePreset.slide.design(text: "Keep me")
-        design.motion.style = .mesh
+        design.motion.animation = .builtIn(.mesh)
 
         let restyled = StylePreset.night.applied(to: design)
 
         #expect(restyled.headline.text == "Keep me")
-        #expect(restyled.motion.style == .mesh)
+        #expect(restyled.motion.animation == .builtIn(.mesh))
         #expect(restyled.palette == StylePreset.night.palette)
         #expect(restyled.headline.color == RGBColor(rgb: 0xFFFFFF))
     }
@@ -225,7 +254,7 @@ struct StylePresetTests {
 struct WallpaperDesignTests {
     @Test func `round trips through JSON`() throws {
         var design = StylePreset.sunset.design(text: "Olá")
-        design.motion = Motion(style: .aurora, speed: .fast, intensity: 1.2, glow: 0.4, grain: 0.6)
+        design.motion = Motion(animation: .builtIn(.aurora), speed: .fast, intensity: 1.2, glow: 0.4, grain: 0.6)
         design.headline.position = .bottom
 
         let decoded = try JSONDecoder().decode(WallpaperDesign.self, from: JSONEncoder().encode(design))
