@@ -54,6 +54,9 @@ final class DesktopPlayer {
 
     func showOnAllScreens() {
         guard let current else { return }
+        fadingOut?.stop()
+        fadingOut = nil
+        current.detachLayers()
         windows.forEach { $0.orderOut(nil) }
         windows = NSScreen.screens.map { makeWindow(for: $0, showing: current) }
     }
@@ -134,6 +137,10 @@ private final class LoopingVideo {
     func stop() {
         looper.disableLooping()
         player.removeAllItems()
+        detachLayers()
+    }
+
+    func detachLayers() {
         layers.forEach { $0.removeFromSuperlayer() }
         layers = []
     }
