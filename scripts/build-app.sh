@@ -6,6 +6,8 @@ APP="$ROOT/build/Lumus.app"
 CONTENTS="$APP/Contents"
 AGENT="$CONTENTS/Library/LoginItems/LumusAgent.app"
 MENU="$CONTENTS/Library/LoginItems/LumusMenu.app"
+ASSET_INFO="$ROOT/build/AssetInfo.plist"
+MINIMUM_SYSTEM_VERSION="$(plutil -extract LSMinimumSystemVersion raw "$ROOT/Bundle/Info.plist")"
 IDENTITY="$(security find-identity -v -p codesigning | awk '/"Apple Development: / { print $2; exit }')"
 
 if [[ -z "$IDENTITY" ]]; then
@@ -16,9 +18,21 @@ fi
 swift build -c release --package-path "$ROOT"
 BIN="$(swift build -c release --package-path "$ROOT" --show-bin-path)"
 
-rm -rf "$APP"
-mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Library/LaunchAgents" "$AGENT/Contents/MacOS" "$MENU/Contents/MacOS"
+rm -rf "$APP" "$ASSET_INFO"
+mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources" "$CONTENTS/Library/LaunchAgents" "$AGENT/Contents/MacOS" \
+  "$MENU/Contents/MacOS"
 cp "$ROOT/Bundle/Info.plist" "$CONTENTS/Info.plist"
+xcrun actool "$ROOT/Bundle/AppIcon.icon" "$ROOT/Bundle/Assets.xcassets" --compile "$CONTENTS/Resources" \
+  --platform macosx --target-device mac --minimum-deployment-target "$MINIMUM_SYSTEM_VERSION" \
+  --app-icon AppIcon --accent-color AccentColor --output-partial-info-plist "$ASSET_INFO" \
+  --output-format human-readable-text --errors --warnings
+for key in CFBundleIconName NSAccentColorName; do
+  if ! plutil -extract "$key" raw "$ASSET_INFO" >/dev/null 2>&1; then
+    print -u2 "actool did not compile $key from $ROOT/Bundle"
+    exit 1
+  fi
+done
+/usr/libexec/PlistBuddy -c "Merge $ASSET_INFO" "$CONTENTS/Info.plist"
 cp "$ROOT/Bundle/local.lumus.agent.plist" "$CONTENTS/Library/LaunchAgents/"
 cp "$ROOT/Bundle/LumusAgent-Info.plist" "$AGENT/Contents/Info.plist"
 cp "$BIN/LumusAgent" "$AGENT/Contents/MacOS/"
