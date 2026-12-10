@@ -12,26 +12,22 @@ public enum ImageAssetError: Error, Equatable, Sendable {
 }
 
 public final class ImageAssetStore: Sendable {
-    private struct DecodedKey: Hashable {
-        let asset: ImageAssetID
-        let maximumPixelSize: Int
-    }
-
     private struct DecodedImage: @unchecked Sendable {
         let image: CGImage
+        let maximumPixelSize: Int
     }
 
     public static let standard = ImageAssetStore(locations: .standard())
 
     private static let probePixelSize = 16
-    private static let pixelSizeStep = 256
+    private static let smallestDecodeSize = 256
     private static let decodedCacheLimit = 12
     private static let quarterTurnOrientations: Set<CGImagePropertyOrientation> = [
         .leftMirrored, .right, .rightMirrored, .left,
     ]
 
     public let folder: URL
-    private let decoded = Mutex<[DecodedKey: DecodedImage]>([:])
+    private let decoded = Mutex<[ImageAssetID: DecodedImage]>([:])
 
     public init(locations: LumusLocations) {
         folder = locations.images
@@ -54,18 +50,17 @@ public final class ImageAssetStore: Sendable {
     }
 
     public func decodedImage(of asset: ImageAssetID, fitting pixelSize: Int) throws(ImageAssetError) -> CGImage {
-        let step = Self.pixelSizeStep
-        let key = DecodedKey(asset: asset, maximumPixelSize: (max(pixelSize, 1) + step - 1) / step * step)
-        if let cached = decoded.withLock({ $0[key] }) {
+        let maximumPixelSize = Self.decodeSize(fitting: pixelSize)
+        if let cached = decoded.withLock({ $0[asset] }), cached.maximumPixelSize >= maximumPixelSize {
             return cached.image
         }
         guard let source = CGImageSourceCreateWithURL(url(for: asset) as CFURL, nil) else {
             throw .unreadable(url(for: asset).path)
         }
-        guard let image = Self.uprightImage(from: source, maximumPixelSize: key.maximumPixelSize) else {
+        guard let image = Self.uprightImage(from: source, maximumPixelSize: maximumPixelSize) else {
             throw .notAnImage
         }
-        remember(image, for: key)
+        remember(DecodedImage(image: image, maximumPixelSize: maximumPixelSize), for: asset)
         return image
     }
 
@@ -80,13 +75,18 @@ public final class ImageAssetStore: Sendable {
         }
     }
 
-    private func remember(_ image: CGImage, for key: DecodedKey) {
+    private func remember(_ image: DecodedImage, for asset: ImageAssetID) {
         decoded.withLock { cache in
-            if cache.count >= Self.decodedCacheLimit {
+            if cache.count >= Self.decodedCacheLimit, cache[asset] == nil {
                 cache.removeAll()
             }
-            cache[key] = DecodedImage(image: image)
+            cache[asset] = image
         }
+    }
+
+    private static func decodeSize(fitting pixelSize: Int) -> Int {
+        let nextPowerOfTwo = 1 << (Int.bitWidth - (max(pixelSize, 1) - 1).leadingZeroBitCount)
+        return max(nextPowerOfTwo, smallestDecodeSize)
     }
 
     private static func inspect(_ data: Data) throws(ImageAssetError) -> (ImageAssetID, Double) {

@@ -73,6 +73,36 @@ struct ImageAssetStoreTests {
         #expect(decoded.height < 1200)
     }
 
+    @Test func `sizes within one doubling share a decode`() throws {
+        let store = ImageAssetStore(locations: LumusLocations(root: root))
+        let image = try store.importImage(from: SampleImage.write(width: 1200, height: 600, type: .png, in: root))
+
+        let first = try store.decodedImage(of: image.asset, fitting: 600)
+        let second = try store.decodedImage(of: image.asset, fitting: 900)
+
+        #expect(first === second)
+    }
+
+    @Test func `a smaller size reuses the larger decode`() throws {
+        let store = ImageAssetStore(locations: LumusLocations(root: root))
+        let image = try store.importImage(from: SampleImage.write(width: 1200, height: 600, type: .png, in: root))
+
+        let large = try store.decodedImage(of: image.asset, fitting: 1000)
+        let small = try store.decodedImage(of: image.asset, fitting: 300)
+
+        #expect(small === large)
+    }
+
+    @Test func `a larger size decodes enough pixels`() throws {
+        let store = ImageAssetStore(locations: LumusLocations(root: root))
+        let image = try store.importImage(from: SampleImage.write(width: 1200, height: 600, type: .png, in: root))
+        _ = try store.decodedImage(of: image.asset, fitting: 300)
+
+        let large = try store.decodedImage(of: image.asset, fitting: 1000)
+
+        #expect(max(large.width, large.height) >= 1000)
+    }
+
     @Test func `decoding a missing asset fails`() {
         let store = ImageAssetStore(locations: LumusLocations(root: root))
 
