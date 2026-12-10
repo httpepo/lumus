@@ -160,25 +160,28 @@ private struct ElementHitArea: View {
     }
 
     private var moveGesture: some Gesture {
-        DragGesture(minimumDistance: CanvasMetrics.dragThreshold)
-            .onChanged { value in
-                let start = moveStart ?? element.position
-                if moveStart == nil {
-                    moveStart = start
-                    model.select(element.id)
-                }
-                let moved = ElementPosition(
-                    x: start.x + value.translation.width / placement.canvas.width,
-                    y: start.y + value.translation.height / placement.canvas.height,
-                )
-                let snapped = CenterSnap(snapping: moved)
-                snap = snapped
-                model.moveElement(element.id, to: snapped.position)
+        DragGesture(
+            minimumDistance: CanvasMetrics.dragThreshold,
+            coordinateSpace: .named(ElementCanvas.coordinateSpace),
+        )
+        .onChanged { value in
+            let start = moveStart ?? element.position
+            if moveStart == nil {
+                moveStart = start
+                model.select(element.id)
             }
-            .onEnded { _ in
-                moveStart = nil
-                snap = nil
-            }
+            let moved = ElementPosition(
+                x: start.x + value.translation.width / placement.canvas.width,
+                y: start.y + value.translation.height / placement.canvas.height,
+            )
+            let snapped = CenterSnap(snapping: moved)
+            snap = snapped
+            model.moveElement(element.id, to: snapped.position)
+        }
+        .onEnded { _ in
+            moveStart = nil
+            snap = nil
+        }
     }
 }
 
