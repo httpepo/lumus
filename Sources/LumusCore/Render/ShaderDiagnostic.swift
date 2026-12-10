@@ -1,7 +1,7 @@
 import Foundation
 
 public struct ShaderDiagnostic: Sendable, Hashable {
-    static let missingAnimationMessage = "Defina a função float3 animation(LumusInput in)"
+    static let missingAnimationMessage = String(localized: "Defina a função float3 animation(LumusInput in)")
 
     public let line: Int?
     public let column: Int?

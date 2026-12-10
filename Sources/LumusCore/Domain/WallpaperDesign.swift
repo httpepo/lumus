@@ -67,11 +67,11 @@ public enum StylePreset: String, Codable, Sendable, CaseIterable {
 
     public var displayName: String {
         switch self {
-        case .slide: "Slide"
-        case .sunset: "Pôr do sol"
-        case .mint: "Menta"
-        case .lavender: "Lavanda"
-        case .night: "Noite"
+        case .slide: String(localized: "Slide")
+        case .sunset: String(localized: "Pôr do sol")
+        case .mint: String(localized: "Menta")
+        case .lavender: String(localized: "Lavanda")
+        case .night: String(localized: "Noite")
         }
     }
 

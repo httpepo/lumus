@@ -24,8 +24,8 @@ public enum DesktopAnimation: String, Sendable {
 
     public var switchTitle: String {
         switch self {
-        case .turnedOn: "Desligar animação da mesa"
-        case .turnedOff: "Ligar animação da mesa"
+        case .turnedOn: String(localized: "Desligar animação da mesa")
+        case .turnedOff: String(localized: "Ligar animação da mesa")
         }
     }
 

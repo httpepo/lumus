@@ -23,7 +23,6 @@ public extension LumusLocations {
 }
 
 public enum WallpaperName {
-    private static let copySuffix = "cópia"
     private static let firstNumber = 2
 
     public static func unique(_ base: String, among taken: Set<String>) -> String {
@@ -33,7 +32,7 @@ public enum WallpaperName {
     }
 
     public static func copy(of name: String) -> String {
-        "\(name) \(copySuffix)"
+        String(localized: "\(name) cópia")
     }
 
     public static func cleaned(_ name: String) -> String? {

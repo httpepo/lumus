@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "pt-BR",
   "strings" : {
+    "%@ cópia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ copy"
+          }
+        }
+      }
+    },
     "%@%@" : {
       "localizations" : {
         "pt-BR" : {
@@ -188,6 +198,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Library"
+          }
+        }
+      }
+    },
+    "Bolhas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blobs"
           }
         }
       }
@@ -458,6 +478,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From 0 to 1 over the loop. Use it inside periodic functions."
+          }
+        }
+      }
+    },
+    "Defina a função float3 animation(LumusInput in)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Define the function float3 animation(LumusInput in)"
+          }
+        }
+      }
+    },
+    "Desligar animação da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off Desktop Animation"
           }
         }
       }
@@ -842,12 +882,32 @@
         }
       }
     },
+    "Lavanda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavender"
+          }
+        }
+      }
+    },
     "Liga ou desliga o wallpaper animado da mesa" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turns the animated desktop wallpaper on or off"
+          }
+        }
+      }
+    },
+    "Ligar animação da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On Desktop Animation"
           }
         }
       }
@@ -880,6 +940,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Linha %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Listras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stripes"
           }
         }
       }
@@ -933,6 +1003,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matrix that rotates a float2 by the angle."
+          }
+        }
+      }
+    },
+    "Menta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mint"
           }
         }
       }
@@ -1037,6 +1117,16 @@
         }
       }
     },
+    "Noite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
+          }
+        }
+      }
+    },
     "Nome da animação" : {
       "localizations" : {
         "en" : {
@@ -1053,6 +1143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wallpaper name"
+          }
+        }
+      }
+    },
+    "Nova animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New animation"
           }
         }
       }
@@ -1387,6 +1487,16 @@
         }
       }
     },
+    "Ondas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripples"
+          }
+        }
+      }
+    },
     "Outro emoji" : {
       "localizations" : {
         "en" : {
@@ -1447,6 +1557,16 @@
         }
       }
     },
+    "Plasma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plasma"
+          }
+        }
+      }
+    },
     "Posição centrada, com altura 1 e y para cima." : {
       "localizations" : {
         "en" : {
@@ -1493,6 +1613,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Screen saver"
+          }
+        }
+      }
+    },
+    "Pôr do sol" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunset"
           }
         }
       }
@@ -1603,6 +1733,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your wallpapers stay saved so you can pick up later."
+          }
+        }
+      }
+    },
+    "Slide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide"
           }
         }
       }
@@ -1783,6 +1923,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turns per loop, the chosen speed."
+          }
+        }
+      }
+    },
+    "Wallpapers criados no Lumus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpapers made in Lumus."
           }
         }
       }

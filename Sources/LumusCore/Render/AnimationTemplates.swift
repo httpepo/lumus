@@ -3,7 +3,7 @@ import Foundation
 public enum AnimationTemplates {
     public static let examples = [ripples, plasma, stripes, blobs]
 
-    public static let starter = CustomAnimation(name: "Nova animação", source: """
+    public static let starter = CustomAnimation(name: String(localized: "Nova animação"), source: """
     constant float WAVE_FREQUENCY = 4.0;
     constant float WAVE_STRENGTH = 0.35;
 
@@ -14,7 +14,7 @@ public enum AnimationTemplates {
     }
     """)
 
-    public static let ripples = CustomAnimation(name: "Ondas", source: """
+    public static let ripples = CustomAnimation(name: String(localized: "Ondas"), source: """
     constant float RING_DENSITY = 22.0;
     constant float RINGS_PER_TURN = 2.0;
     constant float RING_CONTRAST = 0.18;
@@ -44,7 +44,7 @@ public enum AnimationTemplates {
     }
     """)
 
-    public static let plasma = CustomAnimation(name: "Plasma", source: """
+    public static let plasma = CustomAnimation(name: String(localized: "Plasma"), source: """
     constant float PLASMA_SCALE = 3.2;
     constant float CENTER_SWING = 0.3;
     constant float BAND_COUNT = 1.4;
@@ -72,7 +72,7 @@ public enum AnimationTemplates {
     }
     """)
 
-    public static let stripes = CustomAnimation(name: "Listras", source: """
+    public static let stripes = CustomAnimation(name: String(localized: "Listras"), source: """
     constant float STRIPE_ANGLE = 0.55;
     constant float STRIPES_ACROSS = 6.0;
     constant float STRIPES_PER_TURN = 1.0;
@@ -107,7 +107,7 @@ public enum AnimationTemplates {
     }
     """)
 
-    public static let blobs = CustomAnimation(name: "Bolhas", source: """
+    public static let blobs = CustomAnimation(name: String(localized: "Bolhas"), source: """
     constant int BLOB_COUNT = 7;
     constant float BLOB_SIZE = 0.12;
     constant float SPREAD = 0.85;
