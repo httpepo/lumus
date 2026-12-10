@@ -62,7 +62,7 @@ struct EditorHUD: View {
     private var panel: some View {
         switch tab {
         case .colors: ColorsPanel(model: model)
-        case .motion: MotionPanel(motion: $model.design.motion)
+        case .motion: MotionPanel(design: $model.design)
         case .text: textPanel
         }
     }
