@@ -39,6 +39,10 @@ public struct LaunchdJob: Sendable, Equatable {
         _ = CommandOutput.run(launchctl, ["bootout", serviceTarget(label: label)])
     }
 
+    static func kickstart(_ label: String) {
+        _ = CommandOutput.run(launchctl, ["kickstart", "-k", serviceTarget(label: label)])
+    }
+
     static func serviceTarget(label: String, uid: uid_t = getuid()) -> String {
         "gui/\(uid)/\(label)"
     }

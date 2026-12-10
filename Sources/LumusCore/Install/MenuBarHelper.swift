@@ -41,6 +41,11 @@ public enum MenuBarHelper {
         }
     }
 
+    public static func restartIfRunning() {
+        guard LaunchdJob.menuBarHelper().isRunning else { return }
+        LaunchdJob.kickstart(identifier)
+    }
+
     private static func register() throws(MenuBarHelperError) {
         do {
             try service.register()

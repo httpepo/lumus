@@ -106,6 +106,29 @@ func runQuit() async throws {
     guard remainingEditors.isEmpty else { throw LumusQuitError.stillRunning([LumusProcesses.editorIdentifier]) }
 }
 
+func runLanguage(_ language: InterfaceLanguage) async throws {
+    try AppLanguageChoice.choose(language, forApp: LumusProcesses.editorIdentifier)
+    print("language: \(language.rawValue)")
+    try await reopenEditor()
+    MenuBarHelper.restartIfRunning()
+}
+
+func reopenEditor() async throws {
+    let editors = NSRunningApplication.runningApplications(withBundleIdentifier: LumusProcesses.editorIdentifier)
+    guard let bundle = editors.first?.bundleURL else {
+        print(editorLine(editors.map(\.processIdentifier)))
+        return
+    }
+    DesktopAgent.askEditorToQuit()
+    let remainingEditors = await waitForExit(of: editors.map(\.processIdentifier))
+    guard remainingEditors.isEmpty else {
+        print(editorLine(remainingEditors))
+        throw LumusQuitError.stillRunning([LumusProcesses.editorIdentifier])
+    }
+    _ = try await NSWorkspace.shared.openApplication(at: bundle, configuration: .init())
+    print("editor: reopened")
+}
+
 func runStatus() {
     LumusStatus.gather().lines.forEach { print($0) }
 }
@@ -146,6 +169,8 @@ do {
         runStatus()
     case .quit:
         try await runQuit()
+    case let .language(language):
+        try await runLanguage(language)
     }
 } catch let error as ControlUsageError {
     printError(error.description)

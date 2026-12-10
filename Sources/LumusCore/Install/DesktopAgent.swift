@@ -148,7 +148,7 @@ public enum DesktopAgent {
         }
     }
 
-    static func askEditorToQuit() {
+    public static func askEditorToQuit() {
         DistributedNotificationCenter.default().postNotificationName(
             quitEditorNotification, object: nil, userInfo: nil, deliverImmediately: true,
         )

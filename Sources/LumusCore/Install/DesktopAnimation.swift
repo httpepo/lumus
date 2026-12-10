@@ -5,6 +5,7 @@ public enum AnimationControl: String, Sendable {
     case stop
     case start
     case quit
+    case language
 }
 
 public enum DesktopAnimation: String, Sendable {

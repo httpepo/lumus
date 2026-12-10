@@ -8,6 +8,8 @@ public enum ControlUsageError: Error, Equatable, CustomStringConvertible {
     case unknownTarget(String)
     case invalidSize(String)
     case designWithPreset
+    case missingLanguage
+    case unknownLanguage(String)
 
     public var description: String {
         let detail = switch self {
@@ -18,6 +20,8 @@ public enum ControlUsageError: Error, Equatable, CustomStringConvertible {
         case let .unknownTarget(name): "unknown target \(name), use desktop, lockScreen or screenSaver"
         case let .invalidSize(text): "invalid size \(text), use WIDTHxHEIGHT"
         case .designWithPreset: "--design replaces --preset and --text, use one or the other"
+        case .missingLanguage: "language needs one of \(Self.languageNames)"
+        case let .unknownLanguage(name): "unknown language \(name), use one of \(Self.languageNames)"
         }
         return """
         \(detail)
@@ -30,6 +34,7 @@ public enum ControlUsageError: Error, Equatable, CustomStringConvertible {
           lumusctl stop
           lumusctl start
           lumusctl quit
+          lumusctl language \(InterfaceLanguage.allCases.map(\.rawValue).joined(separator: "|"))
         --design FILE reads a saved wallpaper or a design JSON.
         --still-only writes the still and thumbnail PNGs and skips the video.
         A design that follows the system appearance also gets its -dark files.
@@ -38,6 +43,10 @@ public enum ControlUsageError: Error, Equatable, CustomStringConvertible {
 
     private static var presetNames: String {
         StylePreset.allCases.map(\.rawValue).joined(separator: ", ")
+    }
+
+    private static var languageNames: String {
+        InterfaceLanguage.allCases.map(\.rawValue).joined(separator: ", ")
     }
 }
 
@@ -88,6 +97,7 @@ public enum ControlCommand: Equatable, Sendable {
     case stop
     case start
     case quit
+    case language(InterfaceLanguage)
 
     private enum Option {
         static let preset = "--preset"
@@ -132,6 +142,8 @@ public enum ControlCommand: Equatable, Sendable {
             let options = try parseOptions(rest, allowed: .apply)
             let targets = try options.values[Option.targets].map(parseTargets) ?? defaultTargets
             return try .apply(designSource(options), targets: targets)
+        case AnimationControl.language.rawValue:
+            return try .language(parseLanguage(rest))
         default:
             _ = try parseOptions(rest, allowed: .none)
             return try optionlessCommand(named: name)
@@ -157,6 +169,13 @@ public enum ControlCommand: Equatable, Sendable {
         case AnimationControl.quit.rawValue: .quit
         default: throw .unknownCommand(name)
         }
+    }
+
+    private static func parseLanguage(_ arguments: [String]) throws(ControlUsageError) -> InterfaceLanguage {
+        guard let name = arguments.first else { throw .missingLanguage }
+        guard let language = InterfaceLanguage(rawValue: name) else { throw .unknownLanguage(name) }
+        _ = try parseOptions(Array(arguments.dropFirst()), allowed: .none)
+        return language
     }
 
     private static func parseOptions(
