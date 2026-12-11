@@ -34,7 +34,7 @@ struct GPURenderTests {
         let movie = folder.appending(path: "loop.mov")
 
         try await LoopExporter(size: VideoSize(width: 320, height: 180)).exportVideo(
-            StylePreset.slide.design().look(for: .light),
+            StylePreset.sky.design().look(for: .light),
             to: movie,
         ) { _ in }
 
@@ -48,7 +48,7 @@ struct GPURenderTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let images = ImageAssetStore(locations: LumusLocations(root: root))
         let picture = try images.importImage(from: SampleImage.write(width: 60, height: 30, type: .png, in: root))
-        var bare = StylePreset.slide.design()
+        var bare = StylePreset.sky.design()
         bare.elements = []
         bare.motion.grain = 0
         var decorated = bare
@@ -69,7 +69,7 @@ struct GPURenderTests {
     }
 
     @Test func `the dark look draws the dark palette`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.elements = []
         design.motion.grain = 0
         design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0xFF0000)])
@@ -196,7 +196,7 @@ struct GPURenderTests {
     private static let plainSource = "float3 animation(LumusInput in) { return float3(0.5); }"
 
     private static func design(animation source: String) throws -> WallpaperDesign {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.elements = []
         design.motion.grain = 0
         design.palette = try Palette([RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0x0000FF)])

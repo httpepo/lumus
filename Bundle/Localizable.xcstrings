@@ -1,0 +1,2072 @@
+{
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    "%@ cópia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ copy"
+          }
+        }
+      }
+    },
+    "%@%@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "A GPU não terminou de desenhar a animação. Se ela é sua, deixe o código mais leve e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GPU didn't finish drawing the animation. If it's yours, make the code lighter and try again."
+          }
+        }
+      }
+    },
+    "A cor i da paleta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color i of the palette."
+          }
+        }
+      }
+    },
+    "A prévia ao vivo parou de funcionar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The live preview stopped working."
+          }
+        }
+      }
+    },
+    "A prévia aparece quando o código compilar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview appears once the code compiles."
+          }
+        }
+      }
+    },
+    "A prévia parou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview stopped."
+          }
+        }
+      }
+    },
+    "Abre o wallpaper no editor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the wallpaper in the editor"
+          }
+        }
+      }
+    },
+    "Abrir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        }
+      }
+    },
+    "Abrir Aplicativos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Applications"
+          }
+        }
+      }
+    },
+    "Abrir Lumus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Lumus"
+          }
+        }
+      }
+    },
+    "Adicionar cor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Color"
+          }
+        }
+      }
+    },
+    "Ajustes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation"
+          }
+        }
+      }
+    },
+    "Animação da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desktop Animation"
+          }
+        }
+      }
+    },
+    "Animações próprias" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Own Animations"
+          }
+        }
+      }
+    },
+    "Apagar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Aplicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
+          }
+        }
+      }
+    },
+    "Aplicar wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Wallpaper"
+          }
+        }
+      }
+    },
+    "As cores da paleta, da primeira à última." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The palette colors, from first to last."
+          }
+        }
+      }
+    },
+    "Aurora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aurora"
+          }
+        }
+      }
+    },
+    "Biblioteca" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        }
+      }
+    },
+    "Bolhas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blobs"
+          }
+        }
+      }
+    },
+    "Branco" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
+          }
+        }
+      }
+    },
+    "Brilho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glow"
+          }
+        }
+      }
+    },
+    "Brilho, de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glow, from 0 to 1."
+          }
+        }
+      }
+    },
+    "Buscar fonte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search fonts"
+          }
+        }
+      }
+    },
+    "Camadas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layers"
+          }
+        }
+      }
+    },
+    "Cancelar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "Claro e escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light and Dark"
+          }
+        }
+      }
+    },
+    "Clique num elemento da prévia ou adicione um novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click an element in the preview or add a new one"
+          }
+        }
+      }
+    },
+    "Comece por um estilo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with a Style"
+          }
+        }
+      }
+    },
+    "Compilando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compiling…"
+          }
+        }
+      }
+    },
+    "Coordenada do pixel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixel coordinate."
+          }
+        }
+      }
+    },
+    "Cor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        }
+      }
+    },
+    "Cor %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color %lld"
+          }
+        }
+      }
+    },
+    "Cor no tema claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color in Light appearance"
+          }
+        }
+      }
+    },
+    "Cor no tema escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color in Dark appearance"
+          }
+        }
+      }
+    },
+    "Cores" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colors"
+          }
+        }
+      }
+    },
+    "Cores do degradê no tema claro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors in Light appearance"
+          }
+        }
+      }
+    },
+    "Cores do degradê no tema escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors in Dark appearance"
+          }
+        }
+      }
+    },
+    "Cores do degradê, da mais clara para a mais intensa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradient colors, from lightest to most intense"
+          }
+        }
+      }
+    },
+    "Cria um wallpaper no estilo %@ e abre no editor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creates a wallpaper in the %@ style and opens it in the editor"
+          }
+        }
+      }
+    },
+    "Criar um wallpaper no estilo %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a wallpaper in the %@ style"
+          }
+        }
+      }
+    },
+    "Criar wallpaper %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create %@ wallpaper"
+          }
+        }
+      }
+    },
+    "Crie o primeiro com o + ou escolha um estilo acima. O Lumus salva tudo enquanto você edita." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your first one with + or choose a style above. Lumus saves everything as you edit."
+          }
+        }
+      }
+    },
+    "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create animated wallpapers with your colors, text, emoji, images and even your own shaders."
+          }
+        }
+      }
+    },
+    "Céu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sky"
+          }
+        }
+      }
+    },
+    "Código da animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation code"
+          }
+        }
+      }
+    },
+    "De 0 a 1 ao longo do loop. Use dentro de funções periódicas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From 0 to 1 over the loop. Use it inside periodic functions."
+          }
+        }
+      }
+    },
+    "Defina a função float3 animation(LumusInput in)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Define the function float3 animation(LumusInput in)"
+          }
+        }
+      }
+    },
+    "Desligar animação da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off Desktop Animation"
+          }
+        }
+      }
+    },
+    "Digite ou cole" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type or paste"
+          }
+        }
+      }
+    },
+    "Duplicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
+          }
+        }
+      }
+    },
+    "Editado %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edited %@"
+          }
+        }
+      }
+    },
+    "Editado agora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edited just now"
+          }
+        }
+      }
+    },
+    "Editar código…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Code…"
+          }
+        }
+      }
+    },
+    "Elementos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elements"
+          }
+        }
+      }
+    },
+    "Elementos livres" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free-Form Elements"
+          }
+        }
+      }
+    },
+    "Emoji" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji"
+          }
+        }
+      }
+    },
+    "Emoji %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji %@"
+          }
+        }
+      }
+    },
+    "Emoji: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji: %@"
+          }
+        }
+      }
+    },
+    "Encerrar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Entrada: LumusInput in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input: LumusInput in"
+          }
+        }
+      }
+    },
+    "Escolha uma fonte do Mac para ver os estilos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a Mac font to see its styles"
+          }
+        }
+      }
+    },
+    "Escolhe o tema que a prévia mostra e que as cores editam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chooses the appearance that the preview shows and the colors edit"
+          }
+        }
+      }
+    },
+    "Escreva esta função. Ela devolve a cor do pixel, RGB de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write this function. It returns the pixel color, RGB from 0 to 1."
+          }
+        }
+      }
+    },
+    "Escreva um shader Metal no Lumus ou importe um arquivo .metal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write a Metal shader in Lumus or import a .metal file."
+          }
+        }
+      }
+    },
+    "Escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "Esse arquivo não é uma imagem que o Lumus consiga abrir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file isn't an image Lumus can open."
+          }
+        }
+      }
+    },
+    "Este Mac não oferece Metal para a prévia ao vivo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac doesn't support Metal for the live preview."
+          }
+        }
+      }
+    },
+    "Este Mac não oferece Metal para compilar a animação." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac doesn't support Metal to compile the animation."
+          }
+        }
+      }
+    },
+    "Estilo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
+          }
+        }
+      }
+    },
+    "Exemplos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Examples"
+          }
+        }
+      }
+    },
+    "Fechar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Feche os Ajustes do Sistema e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit System Settings and try again."
+          }
+        }
+      }
+    },
+    "Fonte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        }
+      }
+    },
+    "Fonte: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font: %@"
+          }
+        }
+      }
+    },
+    "Fontes do Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Fonts"
+          }
+        }
+      }
+    },
+    "Funções do Lumus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus Functions"
+          }
+        }
+      }
+    },
+    "Gera o vídeo na resolução da sua tela e instala nos lugares marcados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renders the video at your screen's resolution and installs it in the places you checked."
+          }
+        }
+      }
+    },
+    "Gerando o vídeo… %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the video… %@"
+          }
+        }
+      }
+    },
+    "Granulação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grain"
+          }
+        }
+      }
+    },
+    "Idioma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Idioma do sistema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Language"
+          }
+        }
+      }
+    },
+    "Imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
+          }
+        }
+      }
+    },
+    "Imagem…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image…"
+          }
+        }
+      }
+    },
+    "Importar .metal…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import .metal…"
+          }
+        }
+      }
+    },
+    "Iniciando a mesa animada…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting the animated desktop…"
+          }
+        }
+      }
+    },
+    "Instalando na tela de bloqueio…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing on the lock screen…"
+          }
+        }
+      }
+    },
+    "Intensidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity"
+          }
+        }
+      }
+    },
+    "Intensidade, de 0 a 1,6." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity, from 0 to 1.6."
+          }
+        }
+      }
+    },
+    "Início" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "Já existe uma aplicação em andamento. Espere ela terminar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus is already applying a wallpaper. Wait for it to finish."
+          }
+        }
+      }
+    },
+    "Largura dividida pela altura." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width divided by height."
+          }
+        }
+      }
+    },
+    "Lavanda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavender"
+          }
+        }
+      }
+    },
+    "Liga ou desliga o wallpaper animado da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns the animated desktop wallpaper on or off"
+          }
+        }
+      }
+    },
+    "Ligar animação da mesa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On Desktop Animation"
+          }
+        }
+      }
+    },
+    "Linha %lld, coluna %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line %lld, column %lld: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Linha %1$lld, coluna %2$lld: %3$@"
+          }
+        }
+      }
+    },
+    "Linha %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line %lld: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Linha %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Listras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stripes"
+          }
+        }
+      }
+    },
+    "Lumus" : {
+      "shouldTranslate" : false
+    },
+    "Líquido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid"
+          }
+        }
+      }
+    },
+    "Mais emojis…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Emoji…"
+          }
+        }
+      }
+    },
+    "Malha" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesh"
+          }
+        }
+      }
+    },
+    "Marque pelo menos um lugar para aplicar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check at least one place to apply to."
+          }
+        }
+      }
+    },
+    "Matriz que gira um float2 pelo ângulo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix that rotates a float2 by the angle."
+          }
+        }
+      }
+    },
+    "Menta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mint"
+          }
+        }
+      }
+    },
+    "Mesa animada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animated desktop"
+          }
+        }
+      }
+    },
+    "Meus wallpapers" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Wallpapers"
+          }
+        }
+      }
+    },
+    "Misto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixed"
+          }
+        }
+      }
+    },
+    "Mova o Lumus para Aplicativos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Lumus to Applications"
+          }
+        }
+      }
+    },
+    "Mover para o Lixo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash"
+          }
+        }
+      }
+    },
+    "Movimento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motion"
+          }
+        }
+      }
+    },
+    "Muda com o tema do sistema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the system appearance"
+          }
+        }
+      }
+    },
+    "Nenhum elemento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No elements"
+          }
+        }
+      }
+    },
+    "Nenhum wallpaper ainda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Wallpapers Yet"
+          }
+        }
+      }
+    },
+    "No estilo %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the %@ style"
+          }
+        }
+      }
+    },
+    "Noite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
+          }
+        }
+      }
+    },
+    "Nome da animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation name"
+          }
+        }
+      }
+    },
+    "Nome do wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper name"
+          }
+        }
+      }
+    },
+    "Nova animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New animation"
+          }
+        }
+      }
+    },
+    "Nova animação…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Animation…"
+          }
+        }
+      }
+    },
+    "Novidades" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New in Lumus"
+          }
+        }
+      }
+    },
+    "Novo texto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New text"
+          }
+        }
+      }
+    },
+    "Novo wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Wallpaper"
+          }
+        }
+      }
+    },
+    "Não deu para usar a imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't use the image"
+          }
+        }
+      }
+    },
+    "Não foi possível abrir suas animações" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open your animations"
+          }
+        }
+      }
+    },
+    "Não foi possível criar o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't create the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível desligar a animação da mesa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't turn off the desktop animation."
+          }
+        }
+      }
+    },
+    "Não foi possível duplicar o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't duplicate the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível gerar o vídeo. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't render the video. Try again."
+          }
+        }
+      }
+    },
+    "Não foi possível iniciar a mesa animada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't start the animated desktop."
+          }
+        }
+      }
+    },
+    "Não foi possível instalar o vídeo na tela de bloqueio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't install the video on the lock screen."
+          }
+        }
+      }
+    },
+    "Não foi possível ler a resolução da tela principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read the main display's resolution."
+          }
+        }
+      }
+    },
+    "Não foi possível ler o arquivo .metal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read the .metal file"
+          }
+        }
+      }
+    },
+    "Não foi possível ler seus wallpapers." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read your wallpapers."
+          }
+        }
+      }
+    },
+    "Não foi possível mover a animação para o Lixo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't move the animation to the Trash"
+          }
+        }
+      }
+    },
+    "Não foi possível mover o wallpaper para o Lixo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't move the wallpaper to the Trash."
+          }
+        }
+      }
+    },
+    "Não foi possível renomear o wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't rename the wallpaper."
+          }
+        }
+      }
+    },
+    "Não foi possível salvar a animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the animation"
+          }
+        }
+      }
+    },
+    "Não foi possível salvar o wallpaper. As mudanças mais recentes ainda não estão guardadas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the wallpaper. Your latest changes aren't saved yet."
+          }
+        }
+      }
+    },
+    "Não foi possível salvar os arquivos do wallpaper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save the wallpaper files."
+          }
+        }
+      }
+    },
+    "O Lumus cria a versão escura e troca sozinho quando o Mac muda de tema." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus creates the dark version and switches on its own when the Mac changes appearance."
+          }
+        }
+      }
+    },
+    "O Lumus está aberto de um local só de leitura, como a imagem de disco. Arraste o Lumus para a pasta Aplicativos e abra de lá. Assim o fundo animado e o ícone da barra de menus continuam funcionando depois que você ejetar a imagem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus is running from a read-only location, such as the disk image. Drag Lumus to the Applications folder and open it from there. That way the animated desktop and the menu bar icon keep working after you eject the image."
+          }
+        }
+      }
+    },
+    "O Lumus não conseguiu guardar uma cópia da imagem. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus couldn't save a copy of the image. %@"
+          }
+        }
+      }
+    },
+    "O Lumus não conseguiu ler o arquivo. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus couldn't read the file. %@"
+          }
+        }
+      }
+    },
+    "O Lumus reabre no idioma escolhido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus reopens in the chosen language."
+          }
+        }
+      }
+    },
+    "O código compila sem erros." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code compiles without errors."
+          }
+        }
+      }
+    },
+    "O código não compilou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code didn't compile."
+          }
+        }
+      }
+    },
+    "O degradê da paleta, com t de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The palette gradient, with t from 0 to 1."
+          }
+        }
+      }
+    },
+    "O macOS não manteve o vídeo na tela de bloqueio. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn't keep the video on the lock screen. Try again."
+          }
+        }
+      }
+    },
+    "O macOS não reiniciou o serviço de papel de parede. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn't restart the wallpaper service. Try again."
+          }
+        }
+      }
+    },
+    "O player da mesa animada não está dentro do app. Reinstale o Lumus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The animated desktop player isn't inside the app. Reinstall Lumus."
+          }
+        }
+      }
+    },
+    "O que há de" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's"
+          }
+        }
+      }
+    },
+    "O renderizador da prévia não compilou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview renderer didn't compile."
+          }
+        }
+      }
+    },
+    "O wallpaper troca sozinho com o tema do Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The wallpaper switches on its own with the Mac's appearance."
+          }
+        }
+      }
+    },
+    "Ondas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripples"
+          }
+        }
+      }
+    },
+    "Outro emoji" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other emoji"
+          }
+        }
+      }
+    },
+    "Painel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panel"
+          }
+        }
+      }
+    },
+    "Paletas prontas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset palettes"
+          }
+        }
+      }
+    },
+    "Para frente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring Forward"
+          }
+        }
+      }
+    },
+    "Para trás" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Backward"
+          }
+        }
+      }
+    },
+    "Permita o Lumus nos Itens de Início dos Ajustes do Sistema e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Lumus in Login Items in System Settings and try again."
+          }
+        }
+      }
+    },
+    "Plasma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plasma"
+          }
+        }
+      }
+    },
+    "Posição centrada, com altura 1 e y para cima." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centered position, with height 1 and y pointing up."
+          }
+        }
+      }
+    },
+    "Posição de 0 a 1 a partir do canto superior esquerdo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position from 0 to 1 from the top-left corner."
+          }
+        }
+      }
+    },
+    "Preto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        }
+      }
+    },
+    "Pronto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done."
+          }
+        }
+      }
+    },
+    "Protetor de tela" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen saver"
+          }
+        }
+      }
+    },
+    "Pôr do sol" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunset"
+          }
+        }
+      }
+    },
+    "Remover cor %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Color %lld"
+          }
+        }
+      }
+    },
+    "Renomear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Renomear o wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename the wallpaper"
+          }
+        }
+      }
+    },
+    "Renomear wallpaper" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Wallpaper"
+          }
+        }
+      }
+    },
+    "Renomear…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename…"
+          }
+        }
+      }
+    },
+    "Ruído fractal de 0 a 1, com mais detalhe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fractal noise from 0 to 1, with more detail."
+          }
+        }
+      }
+    },
+    "Ruído suave de 0 a 1." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth noise from 0 to 1."
+          }
+        }
+      }
+    },
+    "Sair" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Sans" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans"
+          }
+        }
+      }
+    },
+    "Serifa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serif"
+          }
+        }
+      }
+    },
+    "Seus wallpapers ficam salvos para continuar depois." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your wallpapers stay saved so you can pick up later."
+          }
+        }
+      }
+    },
+    "Sua função" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Function"
+          }
+        }
+      }
+    },
+    "Tamanho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        }
+      }
+    },
+    "Tamanho do quadro em pixels." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame size in pixels."
+          }
+        }
+      }
+    },
+    "Tela de bloqueio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock screen"
+          }
+        }
+      }
+    },
+    "Tema em edição" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance to edit"
+          }
+        }
+      }
+    },
+    "Texto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        }
+      }
+    },
+    "Texto vazio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty text"
+          }
+        }
+      }
+    },
+    "Texto: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text: %@"
+          }
+        }
+      }
+    },
+    "Textos com as fontes do seu Mac, emojis e imagens onde você quiser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text in your Mac's fonts, emoji and images wherever you want."
+          }
+        }
+      }
+    },
+    "Tinta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink"
+          }
+        }
+      }
+    },
+    "Trocar imagem…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace Image…"
+          }
+        }
+      }
+    },
+    "Um número pseudoaleatório de 0 a 1 para cada ponto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pseudorandom number from 0 to 1 for each point."
+          }
+        }
+      }
+    },
+    "Um ponto que dá uma volta por ciclo. Ruído amostrado nele fecha o loop." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A point that goes around once per cycle. Noise sampled at it closes the loop."
+          }
+        }
+      }
+    },
+    "Usar a animação no wallpaper (⌘↩)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the animation in the wallpaper (⌘↩)"
+          }
+        }
+      }
+    },
+    "Usar animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Animation"
+          }
+        }
+      }
+    },
+    "Velocidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed"
+          }
+        }
+      }
+    },
+    "Voltar ao início" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back to Home"
+          }
+        }
+      }
+    },
+    "Voltas por loop, a velocidade escolhida." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns per loop, the chosen speed."
+          }
+        }
+      }
+    },
+    "Wallpapers criados no Lumus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpapers made in Lumus."
+          }
+        }
+      }
+    },
+    "lumusOrbit(in, raio)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lumusOrbit(in, radius)"
+          }
+        }
+      }
+    },
+    "lumusRotation(ângulo)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lumusRotation(angle)"
+          }
+        }
+      }
+    },
+    "novo?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "new?"
+          }
+        }
+      }
+    },
+    "Ângulo do loop. sin(in.phase) e cos(in.phase) fecham o loop de 30 s." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loop angle. sin(in.phase) and cos(in.phase) close the 30 s loop."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

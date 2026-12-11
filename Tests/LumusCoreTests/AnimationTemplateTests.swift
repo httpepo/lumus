@@ -53,7 +53,7 @@ struct AnimationTemplateTests {
         phase: Double,
         with renderer: FrameRenderer,
     ) throws -> [UInt8] {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.elements = []
         design.motion.grain = 0
         design.motion.speed = .calm

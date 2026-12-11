@@ -18,17 +18,17 @@ extension WallpaperElement {
 
     var layerTitle: String {
         switch content {
-        case let .text(text): text.text.isEmpty ? "Texto vazio" : text.text
+        case let .text(text): text.text.isEmpty ? String(localized: "Texto vazio") : text.text
         case let .emoji(emoji): emoji.character
-        case .image: "Imagem"
+        case .image: String(localized: "Imagem")
         }
     }
 
     var kindTitle: String {
         switch content {
-        case .text: "Texto"
-        case .emoji: "Emoji"
-        case .image: "Imagem"
+        case .text: String(localized: "Texto")
+        case .emoji: String(localized: "Emoji")
+        case .image: String(localized: "Imagem")
         }
     }
 
@@ -42,9 +42,9 @@ extension WallpaperElement {
 
     var accessibilityTitle: String {
         switch content {
-        case let .text(text): "Texto: \(text.text)"
-        case let .emoji(emoji): "Emoji: \(emoji.character)"
-        case .image: "Imagem"
+        case let .text(text): String(localized: "Texto: \(text.text)")
+        case let .emoji(emoji): String(localized: "Emoji: \(emoji.character)")
+        case .image: String(localized: "Imagem")
         }
     }
 }
@@ -52,8 +52,8 @@ extension WallpaperElement {
 extension Appearance {
     var title: String {
         switch self {
-        case .light: "Claro"
-        case .dark: "Escuro"
+        case .light: String(localized: "Claro")
+        case .dark: String(localized: "Escuro")
         }
     }
 
@@ -68,9 +68,9 @@ extension Appearance {
 extension ImageAssetError {
     var message: String {
         switch self {
-        case let .unreadable(detail): "O Lumus não conseguiu ler o arquivo. \(detail)"
-        case .notAnImage: "Esse arquivo não é uma imagem que o Lumus consiga abrir."
-        case let .writeFailed(detail): "O Lumus não conseguiu guardar uma cópia da imagem. \(detail)"
+        case let .unreadable(detail): String(localized: "O Lumus não conseguiu ler o arquivo. \(detail)")
+        case .notAnImage: String(localized: "Esse arquivo não é uma imagem que o Lumus consiga abrir.")
+        case let .writeFailed(detail): String(localized: "O Lumus não conseguiu guardar uma cópia da imagem. \(detail)")
         }
     }
 }

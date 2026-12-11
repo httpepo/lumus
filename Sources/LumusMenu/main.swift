@@ -1,4 +1,5 @@
 import AppKit
+import LumusCore
 
 @MainActor
 final class MenuDelegate: NSObject, NSApplicationDelegate {
@@ -9,6 +10,7 @@ final class MenuDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+AppLanguageChoice.adopt(fromApp: LumusProcesses.editorIdentifier)
 let application = NSApplication.shared
 application.setActivationPolicy(.accessory)
 let delegate = MenuDelegate()

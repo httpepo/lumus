@@ -22,7 +22,7 @@ private enum TextFieldMetrics {
 }
 
 struct Field<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -38,7 +38,7 @@ struct Field<Content: View>: View {
 }
 
 struct SliderField: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var value: Double
     let range: ClosedRange<Double>
 
@@ -52,7 +52,7 @@ struct SliderField: View {
 }
 
 struct PickerField<Choice: CaseIterable & Hashable>: View where Choice.AllCases: RandomAccessCollection {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var selection: Choice
     let label: (Choice) -> String
 

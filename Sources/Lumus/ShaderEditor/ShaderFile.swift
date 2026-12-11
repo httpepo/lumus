@@ -15,7 +15,7 @@ enum ShaderFileError: Error {
 
 struct ShaderFile {
     static let contentType = UTType(filenameExtension: "metal") ?? .sourceCode
-    static let unreadableTitle = "Não foi possível ler o arquivo .metal"
+    static let unreadableTitle = String(localized: "Não foi possível ler o arquivo .metal")
 
     let animation: CustomAnimation
 

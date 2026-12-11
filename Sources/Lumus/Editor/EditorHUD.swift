@@ -8,9 +8,9 @@ enum EditorTab: CaseIterable {
 
     var title: String {
         switch self {
-        case .colors: "Cores"
-        case .motion: "Movimento"
-        case .elements: "Elementos"
+        case .colors: String(localized: "Cores")
+        case .motion: String(localized: "Movimento")
+        case .elements: String(localized: "Elementos")
         }
     }
 }

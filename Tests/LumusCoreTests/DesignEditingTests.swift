@@ -141,7 +141,7 @@ struct DesignLayerTests {
     }
 
     private static func design(layers: Int) -> WallpaperDesign {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.elements = (0 ..< layers).map { index in
             WallpaperElement(content: .text(TextElement(text: "Layer \(index)", font: .lumus(.sans), color: black)))
         }
@@ -153,7 +153,7 @@ struct DesignAppearanceEditingTests {
     private static let red = Palette(validColors: [RGBColor(rgb: 0xFF0000), RGBColor(rgb: 0x880000)])
 
     @Test func `without the system theme every palette edit goes to the light palette`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
 
         design.setPalette(Self.red, for: .dark)
 
@@ -163,7 +163,7 @@ struct DesignAppearanceEditingTests {
     }
 
     @Test func `following the system theme sends dark edits to the dark palette`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         let light = design.palette
 
@@ -176,7 +176,7 @@ struct DesignAppearanceEditingTests {
     }
 
     @Test func `following the system theme keeps light edits on the light palette`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         let dark = design.darkPalette
 
@@ -187,7 +187,7 @@ struct DesignAppearanceEditingTests {
     }
 
     @Test func `a preset on the dark theme replaces only the dark look`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         let light = design.palette
         let lightText = try #require(Self.firstText(of: design)).color.light
@@ -203,7 +203,7 @@ struct DesignAppearanceEditingTests {
 
     @Test(arguments: [true, false])
     func `a preset on the light theme restyles the whole design`(followsSystemAppearance: Bool) {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         if followsSystemAppearance {
             design.followSystemAppearance()
         }
@@ -215,7 +215,7 @@ struct DesignAppearanceEditingTests {
     }
 
     @Test func `without the system theme a preset for dark restyles the whole design`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         let expected = StylePreset.night.applied(to: design)
 
         design.applyPreset(.night, for: .dark)

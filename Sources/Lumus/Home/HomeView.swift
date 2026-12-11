@@ -28,6 +28,12 @@ struct HomeView: View {
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                SettingsLink {
+                    Label(AppSettings.title, systemImage: AppSettings.symbol)
+                }
+                .help(AppSettings.title)
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button(NewWallpaper.title, systemImage: NewWallpaper.symbol, action: createNewWallpaper)
                     .help(NewWallpaper.title)
                     .keyboardShortcut(NewWallpaper.shortcut)
@@ -53,7 +59,7 @@ private enum HomeSample {
         var night = StylePreset.night.design()
         night.followSystemAppearance()
         return [
-            wallpaper("Slide", design: StylePreset.slide.design(), editedAgo: 3 * minute),
+            wallpaper("Céu", design: StylePreset.sky.design(), editedAgo: 3 * minute),
             wallpaper("Noite", design: night, editedAgo: day),
             wallpaper("Pôr do sol cópia", design: StylePreset.sunset.design(), editedAgo: 4 * day),
             wallpaper("Menta", design: StylePreset.mint.design(), editedAgo: 12 * day),

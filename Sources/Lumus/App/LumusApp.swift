@@ -17,6 +17,9 @@ struct LumusApp: App {
             RootView()
         }
         .defaultSize(width: WindowSize.width, height: WindowSize.height)
+        Settings {
+            LanguageSettings()
+        }
     }
 }
 
@@ -38,6 +41,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func applicationShouldTerminateAfterLastWindowClosed(_: NSApplication) -> Bool {
+        true
+    }
+
     @objc private func quitWhenAsked(_: Notification) {
         NSApplication.shared.terminate(nil)
     }
@@ -53,14 +60,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func askToMoveToApplications() {
         let alert = NSAlert()
-        alert.messageText = "Mova o Lumus para Aplicativos"
-        alert.informativeText = """
+        alert.messageText = String(localized: "Mova o Lumus para Aplicativos")
+        alert.informativeText = String(localized: """
         O Lumus está aberto de um local só de leitura, como a imagem de disco. Arraste o Lumus para a pasta \
         Aplicativos e abra de lá. Assim o fundo animado e o ícone da barra de menus continuam funcionando \
         depois que você ejetar a imagem.
-        """
-        alert.addButton(withTitle: "Abrir Aplicativos")
-        alert.addButton(withTitle: "Sair")
+        """)
+        alert.addButton(withTitle: String(localized: "Abrir Aplicativos"))
+        alert.addButton(withTitle: String(localized: "Sair"))
         if alert.runModal() == .alertFirstButtonReturn {
             openApplicationsFolder()
         }

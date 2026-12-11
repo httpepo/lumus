@@ -50,7 +50,7 @@ struct ShaderCodeEditor: NSViewRepresentable {
         textView.isAutomaticLinkDetectionEnabled = false
         textView.isAutomaticDataDetectionEnabled = false
         textView.isAutomaticTextCompletionEnabled = false
-        textView.setAccessibilityLabel("Código da animação")
+        textView.setAccessibilityLabel(String(localized: "Código da animação"))
     }
 
     private func keepLinesUnwrapped(in textView: NSTextView) {

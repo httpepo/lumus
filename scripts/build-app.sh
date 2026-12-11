@@ -19,6 +19,16 @@ if [[ -z "$IDENTITY" ]]; then
   exit 1
 fi
 
+CATALOG="$ROOT/Bundle/Localizable.xcstrings"
+SYNCED_CATALOG="$ROOT/build/strings/Localizable.xcstrings"
+mkdir -p "${SYNCED_CATALOG:h}"
+cp "$CATALOG" "$SYNCED_CATALOG"
+"$ROOT/scripts/sync-strings.sh" "$SYNCED_CATALOG"
+if ! cmp -s "$CATALOG" "$SYNCED_CATALOG"; then
+  print -u2 "$CATALOG is out of sync with the code: run scripts/sync-strings.sh and translate the new entries"
+  exit 1
+fi
+
 swift build -c release --package-path "$ROOT"
 BIN="$(swift build -c release --package-path "$ROOT" --show-bin-path)"
 
@@ -37,6 +47,8 @@ for key in CFBundleIconName NSAccentColorName; do
   fi
 done
 /usr/libexec/PlistBuddy -c "Merge $ASSET_INFO" "$CONTENTS/Info.plist"
+xcrun xcstringstool compile "$CATALOG" --output-directory "$CONTENTS/Resources"
+xcrun xcstringstool compile "$CATALOG" --output-directory "$MENU/Contents/Resources"
 cp "$ROOT/Bundle/local.lumus.agent.plist" "$CONTENTS/Library/LaunchAgents/"
 cp "$ROOT/Bundle/LumusAgent-Info.plist" "$AGENT/Contents/Info.plist"
 cp "$BIN/LumusAgent" "$AGENT/Contents/MacOS/"

@@ -171,7 +171,7 @@ private struct FontList: View {
         return trimmed.isEmpty || name.localizedStandardContains(trimmed)
     }
 
-    private func header(_ title: String) -> some View {
+    private func header(_ title: LocalizedStringKey) -> some View {
         Text(title)
             .lumusTextStyle(.caption)
             .fontWeight(.semibold)

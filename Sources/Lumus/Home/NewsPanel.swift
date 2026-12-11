@@ -4,23 +4,23 @@ struct NewsPanel: View {
     private static let news = [
         News(
             symbol: "arrow.up.and.down.and.arrow.left.and.right",
-            title: "Elementos livres",
-            detail: "Textos com as fontes do seu Mac, emojis e imagens onde você quiser.",
+            title: String(localized: "Elementos livres"),
+            detail: String(localized: "Textos com as fontes do seu Mac, emojis e imagens onde você quiser."),
         ),
         News(
             symbol: "chevron.left.forwardslash.chevron.right",
-            title: "Animações próprias",
-            detail: "Escreva um shader Metal no Lumus ou importe um arquivo .metal.",
+            title: String(localized: "Animações próprias"),
+            detail: String(localized: "Escreva um shader Metal no Lumus ou importe um arquivo .metal."),
         ),
         News(
             symbol: "circle.lefthalf.filled",
-            title: "Claro e escuro",
-            detail: "O wallpaper troca sozinho com o tema do Mac.",
+            title: String(localized: "Claro e escuro"),
+            detail: String(localized: "O wallpaper troca sozinho com o tema do Mac."),
         ),
         News(
             symbol: "square.grid.2x2",
-            title: "Biblioteca",
-            detail: "Seus wallpapers ficam salvos para continuar depois.",
+            title: String(localized: "Biblioteca"),
+            detail: String(localized: "Seus wallpapers ficam salvos para continuar depois."),
         ),
     ]
 

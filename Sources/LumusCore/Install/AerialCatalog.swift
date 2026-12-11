@@ -34,7 +34,7 @@ enum AerialCatalog {
     static let prototypeCategoryID = "8EFA87F4-67BA-4BFD-AAED-036A1E249570"
     private static let ownedCategoryIDs: Set<String> = [categoryID, prototypeCategoryID]
     private static let categoryName = "Lumus"
-    private static let categoryDescription = "Wallpapers criados no Lumus."
+    private static let categoryDescription = String(localized: "Wallpapers criados no Lumus.")
     private static let videoKey = "url-4K-SDR-240FPS"
     private static let variantOrientation = "landscape"
     private static let variantVideoGravity = "resize"

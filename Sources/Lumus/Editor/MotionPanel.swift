@@ -2,8 +2,8 @@ import LumusCore
 import SwiftUI
 
 struct MotionPanel: View {
-    private static let listingFailureTitle = "Não foi possível abrir suas animações"
-    private static let trashFailureTitle = "Não foi possível mover a animação para o Lixo"
+    private static let listingFailureTitle = String(localized: "Não foi possível abrir suas animações")
+    private static let trashFailureTitle = String(localized: "Não foi possível mover a animação para o Lixo")
 
     @Binding var design: WallpaperDesign
     let appearance: Appearance

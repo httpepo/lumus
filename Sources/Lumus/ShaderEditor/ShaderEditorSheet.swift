@@ -15,7 +15,7 @@ struct ShaderEditorSheet: View {
         static let shape = RoundedRectangle(cornerRadius: LumusRadius.large, style: .continuous)
     }
 
-    private static let saveFailureTitle = "Não foi possível salvar a animação"
+    private static let saveFailureTitle = String(localized: "Não foi possível salvar a animação")
 
     @Bindable var model: ShaderEditorModel
     let library: AnimationLibrary
@@ -155,7 +155,7 @@ struct ShaderEditorSheet: View {
     ShaderEditorSheet(
         model: ShaderEditorModel(
             editing: AnimationTemplates.ripples,
-            design: StylePreset.slide.design(),
+            design: StylePreset.sky.design(),
             appearance: .light,
         ),
         library: AnimationLibrary(locations: LumusLocations(root: FileManager.default.temporaryDirectory)),

@@ -179,7 +179,7 @@ struct LoopTimingTests {
 
 struct StylePresetTests {
     @Test func `gallery lists the five styles in order`() {
-        #expect(StylePreset.allCases.map(\.displayName) == ["Slide", "Pôr do sol", "Menta", "Lavanda", "Noite"])
+        #expect(StylePreset.allCases.map(\.displayName) == ["Céu", "Pôr do sol", "Menta", "Lavanda", "Noite"])
     }
 
     @Test(arguments: StylePreset.allCases)
@@ -187,8 +187,8 @@ struct StylePresetTests {
         #expect(try Palette(preset.palette.colors) == preset.palette)
     }
 
-    @Test func `slide matches the prototype colors`() {
-        #expect(StylePreset.slide.palette.colors.map(\.hex) == ["#eefbff", "#dbf6ff", "#a6e2fe", "#79bfff", "#62a0ff"])
+    @Test func `sky matches the prototype colors`() {
+        #expect(StylePreset.sky.palette.colors.map(\.hex) == ["#eefbff", "#dbf6ff", "#a6e2fe", "#79bfff", "#62a0ff"])
     }
 
     @Test func `night uses white text`() {
@@ -212,7 +212,7 @@ struct StylePresetTests {
     }
 
     @Test func `applying A preset keeps text and motion`() {
-        var design = StylePreset.slide.design(text: "Keep me")
+        var design = StylePreset.sky.design(text: "Keep me")
         design.motion.animation = .builtIn(.mesh)
 
         let restyled = StylePreset.night.applied(to: design)
@@ -224,7 +224,7 @@ struct StylePresetTests {
     }
 
     @Test func `applying A preset to A design that follows the theme derives its dark look again`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
 
         let restyled = StylePreset.sunset.applied(to: design)
@@ -245,7 +245,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `round trips every kind of element, a custom animation and A dark palette`() throws {
-        var design = StylePreset.slide.design(text: "Think different")
+        var design = StylePreset.sky.design(text: "Think different")
         design.motion.animation = .custom(CustomAnimation(name: "Ondas", source: "float3 animation(LumusInput in) {}"))
         let script = TextFont.installed(postScriptName: "SignPainter-HouseScript")
         design.elements += [
@@ -264,7 +264,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `without a dark palette a design has only the light appearance`() throws {
-        let design = StylePreset.slide.design()
+        let design = StylePreset.sky.design()
 
         let json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(design)) as? [String: Any])
 
@@ -273,7 +273,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `following the system appearance derives A dark palette`() throws {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
 
         design.followSystemAppearance()
 
@@ -286,7 +286,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `following the system appearance derives the dark color of every text`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.elements.append(WallpaperElement(content: .text(TextElement(
             text: "Light",
             font: .lumus(.sans),
@@ -300,7 +300,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `following again recalculates from the light colors`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
         design.palette = StylePreset.mint.palette
 
@@ -310,7 +310,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `stopping drops the dark palette`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
 
         design.stopFollowingSystemAppearance()
@@ -320,7 +320,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `the dark look takes the dark palette`() {
-        var design = StylePreset.slide.design()
+        var design = StylePreset.sky.design()
         design.followSystemAppearance()
 
         let light = design.look(for: .light)
@@ -335,7 +335,7 @@ struct WallpaperDesignTests {
     }
 
     @Test func `without a dark palette the dark look is the light look`() {
-        let design = StylePreset.slide.design()
+        let design = StylePreset.sky.design()
 
         #expect(design.look(for: .dark) == design.look(for: .light))
     }

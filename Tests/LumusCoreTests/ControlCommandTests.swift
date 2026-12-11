@@ -3,11 +3,11 @@ import Foundation
 import Testing
 
 struct ControlCommandTests {
-    @Test func `export defaults to the slide preset, video and stills`() throws {
+    @Test func `export defaults to the sky preset, video and stills`() throws {
         let command = try ControlCommand.parse(["export"])
 
         #expect(command == .export(ExportRequest(
-            design: .preset(.slide, text: StylePreset.standardText),
+            design: .preset(.sky, text: StylePreset.standardText),
             size: nil,
             folder: URL(filePath: "lumus-export"),
             contents: .videoAndStills,
@@ -47,6 +47,12 @@ struct ControlCommandTests {
         let command = try ControlCommand.parse(["apply", "--preset", "Night", "--text", "Olá"])
 
         #expect(command == .apply(.preset(.night, text: "Olá"), targets: [.desktop, .lockScreen]))
+    }
+
+    @Test func `the sky preset is named sky on the command line`() throws {
+        let command = try ControlCommand.parse(["apply", "--preset", "sky"])
+
+        #expect(command == .apply(.preset(.sky, text: StylePreset.standardText), targets: [.desktop, .lockScreen]))
     }
 
     @Test(arguments: [["--preset", "night"], ["--text", "Olá"]])
@@ -96,6 +102,37 @@ struct ControlCommandTests {
         #expect(throws: ControlUsageError.unknownOption("--force")) {
             try ControlCommand.parse(["quit", "--force"])
         }
+    }
+
+    @Test(arguments: InterfaceLanguage.allCases)
+    func `parses the language to reopen Lumus in`(language: InterfaceLanguage) throws {
+        #expect(try ControlCommand.parse(["language", language.rawValue]) == .language(language))
+    }
+
+    @Test func `the language command needs a language`() {
+        #expect(throws: ControlUsageError.missingLanguage) {
+            try ControlCommand.parse(["language"])
+        }
+    }
+
+    @Test func `rejects an unknown language and options after the language`() {
+        #expect(throws: ControlUsageError.unknownLanguage("fr")) {
+            try ControlCommand.parse(["language", "fr"])
+        }
+        #expect(throws: ControlUsageError.unknownOption("--now")) {
+            try ControlCommand.parse(["language", "en", "--now"])
+        }
+    }
+
+    @Test(arguments: [ControlUsageError.missingLanguage, .unknownLanguage("fr")])
+    func `a language error lists the three languages`(error: ControlUsageError) {
+        let detail = error.description.split(separator: "\n").first.map(String.init) ?? ""
+
+        #expect(detail.contains("system, en, pt-BR"))
+    }
+
+    @Test func `the usage text lists the language command`() {
+        #expect(ControlUsageError.unknownCommand(nil).description.contains("lumusctl language system|en|pt-BR"))
     }
 
     @Test func `the usage text lists quit`() {
