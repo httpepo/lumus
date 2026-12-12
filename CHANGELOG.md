@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A fifth shader example, Pontilhado (Dither in English): light from the top drawn with 4×4 ordered (Bayer) dithering in square pixels over the first palette color. A faint grid of dots at the bottom thickens into a checkered mesh toward the top, the dots brighten along the palette, and soft clouds drift over the loop.
+
 ## [2.0.0] - 2026-12-12
 
 ### Added
