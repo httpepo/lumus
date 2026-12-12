@@ -12,7 +12,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
   - Motion: three built-in styles (Liquid, Aurora, Mesh) or an animation of your own, plus speed, intensity, glow and grain.
   - Elements: texts in any font installed on the Mac, emojis and images, with a list of layers.
 - Elements go anywhere on the preview. You drag them with a snap to the center lines, resize them from the corner handle and double-click a text to edit it.
-- A shader editor for animations of your own, written in Metal. It shows errors as you type, has a reference and four examples, and imports `.metal` files.
+- A shader editor for animations of your own, written in Metal. It shows errors as you type, has a reference and five examples, and imports `.metal` files.
 - Light and dark versions of the same wallpaper. Lumus derives the dark palette, and the Light and Dark control in the editor lets you adjust each version.
 - A live preview drawn by the same Metal renderer that exports the final video.
 - Apply renders a seamless 30-second loop at 60 fps, at the native resolution of the main display, as HEVC Main 10 with temporal layers.

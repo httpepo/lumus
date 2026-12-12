@@ -1667,6 +1667,16 @@
         }
       }
     },
+    "Pontilhado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dither"
+          }
+        }
+      }
+    },
     "Posição centrada, com altura 1 e y para cima." : {
       "localizations" : {
         "en" : {
