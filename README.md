@@ -29,6 +29,27 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 - Optionally, the Inter and Instrument Serif fonts. When they are installed, the interface and the mixed, sans and serif text styles use them. Otherwise Lumus uses the system fonts.
 - A Developer ID Application or Apple Development signing identity in your keychain, and network access during the build. `scripts/build-app.sh` signs every bundle with the Developer ID identity when there is one, with the hardened runtime and a secure timestamp from Apple.
 
+## Install
+
+Install Lumus with Homebrew:
+
+```bash
+brew install --cask httpepo/tap/lumus
+```
+
+The cask installs `Lumus.app` in `/Applications` and links `lumusctl` into Homebrew's `bin`. To upgrade, run `brew upgrade --cask lumus`.
+
+Without Homebrew, download `Lumus-<version>.dmg` from [Releases](https://github.com/httpepo/lumus/releases), open it and drag Lumus to Applications. If you open Lumus straight from the disk image, it asks you to move it to Applications and quits.
+
+## Uninstall
+
+Quit Lumus before you remove it. Otherwise the desktop animation and the menu bar icon keep running until you log out.
+
+1. In the Lumus menu bar icon, choose "Quit".
+2. Run `brew uninstall --cask lumus`. If you installed from the DMG, move Lumus from Applications to the Trash instead.
+
+To also move your saved wallpapers and the Lumus preferences to the Trash, see [Remove your wallpapers and settings](https://github.com/httpepo/homebrew-tap#remove-your-wallpapers-and-settings) in the tap.
+
 ## Build
 
 ```bash
@@ -54,6 +75,12 @@ LUMUS_NOTARY_PROFILE=lumus-notary scripts/build-dmg.sh
 
 An app signed only for development is blocked by Gatekeeper on any Mac that downloads it, with the message "Apple could not verify Lumus.app", so the script refuses to package without a Developer ID.
 
+After you publish the release on GitHub, the workflow in [httpepo/homebrew-tap](https://github.com/httpepo/homebrew-tap) updates the Homebrew cask to the new version within six hours, or right away with this command:
+
+```bash
+gh workflow run update-lumus.yml --repo httpepo/homebrew-tap
+```
+
 To run the tests and the linter:
 
 ```bash
@@ -73,14 +100,14 @@ You can also open the package in Xcode with `xed .` to run the tests and to work
 
 ## Usage
 
-1. Install from the DMG. Drag Lumus to Applications and open it from there. If you open it straight from the image, Lumus asks you to move it to Applications and quits. If you built Lumus yourself, open `build/Lumus.app`.
+1. Open Lumus from Applications after you [install](#install) it. If you built Lumus yourself, open `build/Lumus.app`.
 2. Pick a style or click "+" on the home screen, or open one of your wallpapers, and adjust colors, motion and elements. Lumus saves as you go.
 3. Close System Settings, then click "Apply". Lumus writes to the wallpaper catalog that System Settings also writes, so it refuses to install while System Settings is open.
 4. Use the menu bar icon to turn the desktop animation off or on, to open the editor, to change the language, or to quit every part of Lumus.
 
 ## lumusctl
 
-`lumusctl` lives inside the app bundle. After a DMG install it is at `/Applications/Lumus.app/Contents/MacOS/lumusctl`. In a local build it is at `build/Lumus.app/Contents/MacOS/lumusctl`.
+`lumusctl` lives inside the app bundle. A Homebrew install links it into Homebrew's `bin`, so `lumusctl` runs from any shell. After a DMG install it is at `/Applications/Lumus.app/Contents/MacOS/lumusctl`. In a local build it is at `build/Lumus.app/Contents/MacOS/lumusctl`.
 
 | Command | What it does |
 | --- | --- |
