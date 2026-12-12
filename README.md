@@ -118,4 +118,6 @@ Preset names are `sky`, `sunset`, `mint`, `lavender` and `night`. `--design` rea
 
 ## License
 
-Copyright (c) 2026 httpepo. All rights reserved. See [LICENSE](LICENSE).
+Copyright (c) 2026 httpepo.
+
+Lumus is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 or (at your option) any later version. It is distributed WITHOUT ANY WARRANTY. See [LICENSE](LICENSE) for the full text.

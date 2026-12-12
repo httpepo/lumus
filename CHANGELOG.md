@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Lumus is now open source under the GNU General Public License v3.0 or later, replacing the proprietary "All rights reserved" license.
 - The app follows the Lumus design system from "Jobs of the future": its colors, gradients, capsule buttons and glass panels in light and dark, and the Inter and Instrument Serif typefaces when they are installed.
 - The mixed, sans and serif text styles render with Inter SemiBold and Instrument Serif Italic when those fonts are installed, and with the system fonts otherwise.
 - The home screen replaces the style gallery. In the editor, "Início" replaces "Novo wallpaper" and sits next to a field that renames the wallpaper.
