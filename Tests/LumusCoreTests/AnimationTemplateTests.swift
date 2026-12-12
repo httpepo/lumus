@@ -11,8 +11,8 @@ struct AnimationTemplateTests {
     private static let minimumMovingPixels = 500
     private static let quarterTurn = Double.pi / 2
 
-    @Test func `the examples are Ondas, Plasma, Listras and Bolhas`() {
-        #expect(AnimationTemplates.examples.map(\.name) == ["Ondas", "Plasma", "Listras", "Bolhas"])
+    @Test func `the examples are Ondas, Plasma, Listras, Bolhas and Pontilhado`() {
+        #expect(AnimationTemplates.examples.map(\.name) == ["Ondas", "Plasma", "Listras", "Bolhas", "Pontilhado"])
     }
 
     @Test(arguments: AnimationTemplates.examples + [AnimationTemplates.starter])
