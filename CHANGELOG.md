@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-12
+
 ### Added
 
 - A home screen with the Lumus logo and "What's new?". It shows the five starting styles, a "Novidades" panel and "Meus wallpapers", the library of the wallpapers you made.
@@ -80,7 +82,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/httpepo/lumus/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/httpepo/lumus/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/httpepo/lumus/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/httpepo/lumus/releases/tag/v1.0.0
