@@ -89,6 +89,17 @@ struct AvailableUpdateTests {
 
         #expect(update.releasePage.absoluteString == "https://github.com/httpepo/lumus/releases/tag/v2.10.3")
     }
+
+    @Test func `downloads the disk image of the new release tag`() throws {
+        let update = try #require(
+            try AvailableUpdate(current: version("2.1.0"), latest: version("2.10.3"), source: .homebrew),
+        )
+
+        #expect(
+            update.downloadURL.absoluteString
+                == "https://github.com/httpepo/lumus/releases/download/v2.10.3/Lumus-2.10.3.dmg",
+        )
+    }
 }
 
 struct InstallSourceTests {
