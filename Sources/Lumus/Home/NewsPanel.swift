@@ -3,30 +3,7 @@ import LumusCore
 import SwiftUI
 
 struct NewsPanel: View {
-    private static let news = [
-        News(
-            symbol: "arrow.up.and.down.and.arrow.left.and.right",
-            title: String(localized: "Elementos livres"),
-            detail: String(localized: "Textos com as fontes do seu Mac, emojis e imagens onde você quiser."),
-        ),
-        News(
-            symbol: "chevron.left.forwardslash.chevron.right",
-            title: String(localized: "Animações próprias"),
-            detail: String(localized: "Escreva um shader Metal no Lumus ou importe um arquivo .metal."),
-        ),
-        News(
-            symbol: "circle.lefthalf.filled",
-            title: String(localized: "Claro e escuro"),
-            detail: String(localized: "O wallpaper troca sozinho com o tema do Mac."),
-        ),
-        News(
-            symbol: "square.grid.2x2",
-            title: String(localized: "Biblioteca"),
-            detail: String(localized: "Seus wallpapers ficam salvos para continuar depois."),
-        ),
-    ]
-
-    let update: AvailableUpdate?
+    let update: AvailableUpdate
 
     var body: some View {
         VStack(alignment: .leading, spacing: LumusSpacing.medium) {
@@ -35,12 +12,7 @@ struct NewsPanel: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(LumusColor.ink900)
                 .accessibilityAddTraits(.isHeader)
-            if let update {
-                UpdateRow(update: update)
-            }
-            ForEach(Self.news) { news in
-                NewsRow(news: news)
-            }
+            UpdateRow(update: update)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(LumusSpacing.large)
@@ -48,14 +20,10 @@ struct NewsPanel: View {
     }
 }
 
-private struct News: Identifiable {
+private struct News {
     let symbol: String
     let title: String
     let detail: String
-
-    var id: String {
-        title
-    }
 }
 
 private struct UpdateRow: View {
@@ -157,11 +125,5 @@ private struct NewsRow<Actions: View>: View {
                 actions
             }
         }
-    }
-}
-
-extension NewsRow where Actions == EmptyView {
-    init(news: News) {
-        self.init(news: news) { EmptyView() }
     }
 }

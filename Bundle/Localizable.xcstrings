@@ -152,16 +152,6 @@
         }
       }
     },
-    "Animações próprias" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Own Animations"
-          }
-        }
-      }
-    },
     "Apagar" : {
       "localizations" : {
         "en" : {
@@ -622,16 +612,6 @@
         }
       }
     },
-    "Elementos livres" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free-Form Elements"
-          }
-        }
-      }
-    },
     "Emoji" : {
       "localizations" : {
         "en" : {
@@ -708,16 +688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Write this function. It returns the pixel color, RGB from 0 to 1."
-          }
-        }
-      }
-    },
-    "Escreva um shader Metal no Lumus ou importe um arquivo .metal." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write a Metal shader in Lumus or import a .metal file."
           }
         }
       }
@@ -1587,16 +1557,6 @@
         }
       }
     },
-    "O wallpaper troca sozinho com o tema do Mac." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The wallpaper switches on its own with the Mac's appearance."
-          }
-        }
-      }
-    },
     "Ondas" : {
       "localizations" : {
         "en" : {
@@ -1847,16 +1807,6 @@
         }
       }
     },
-    "Seus wallpapers ficam salvos para continuar depois." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wallpapers stay saved so you can pick up later."
-          }
-        }
-      }
-    },
     "Sua função" : {
       "localizations" : {
         "en" : {
@@ -1933,16 +1883,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text: %@"
-          }
-        }
-      }
-    },
-    "Textos com as fontes do seu Mac, emojis e imagens onde você quiser." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text in your Mac's fonts, emoji and images wherever you want."
           }
         }
       }

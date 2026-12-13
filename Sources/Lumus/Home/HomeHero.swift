@@ -19,8 +19,10 @@ struct HomeHero: View {
     var body: some View {
         VStack(spacing: LumusSpacing.extraLarge) {
             introduction
-            NewsPanel(update: update)
-                .frame(width: Metrics.newsPanelWidth)
+            if let update {
+                NewsPanel(update: update)
+                    .frame(width: Metrics.newsPanelWidth)
+            }
         }
         .padding(.horizontal, LumusSpacing.extraLarge)
         .padding(.top, Metrics.titleBarClearance)
