@@ -77,6 +77,11 @@ public enum DesktopAgent {
         try unregister()
     }
 
+    public static func restartIfRunning() {
+        guard isRunning else { return }
+        LaunchdJob.kickstart(label)
+    }
+
     public static func repair() async throws(DesktopAgentError) {
         var passes = 0
         while try health() == .stale {
