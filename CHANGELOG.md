@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - A Homebrew cask in [httpepo/homebrew-tap](https://github.com/httpepo/homebrew-tap). `brew install --cask httpepo/tap/lumus` installs Lumus in Applications and links `lumusctl` into Homebrew's `bin`, so `lumusctl` runs from any shell. The cask follows each GitHub release within six hours, and `brew upgrade --cask lumus` installs the new version.
+- An update notice on the home screen. Each time Lumus opens, it asks the GitHub API for the latest release, and a newer version shows first in the "Novidades" panel. A Homebrew install gets `brew upgrade --cask lumus` and a "Copiar comando" button. Any other install gets a "Baixar" button that opens the release page on GitHub. This check is the only network request Lumus makes, and a failed check shows nothing.
 
 ## [2.1.0] - 2026-12-12
 

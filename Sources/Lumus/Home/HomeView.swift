@@ -9,13 +9,14 @@ struct HomeView: View {
     }
 
     let library: LibraryModel
+    let update: AvailableUpdate?
     let onOpen: (SavedWallpaper) -> Void
     let onCreate: (StylePreset) -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                HomeHero(onCreate: onCreate)
+                HomeHero(update: update, onCreate: onCreate)
                 WallpaperGrid(library: library, onOpen: onOpen, onCreateNew: createNewWallpaper)
                     .padding([.horizontal, .bottom], LumusSpacing.extraLarge)
             }
@@ -66,6 +67,11 @@ private enum HomeSample {
         ]
     }
 
+    static func update(from source: InstallSource) -> AvailableUpdate? {
+        guard let running = AppVersion("2.1.0"), let latest = AppVersion("2.2.0") else { return nil }
+        return AvailableUpdate(current: running, latest: latest, source: source)
+    }
+
     private static func wallpaper(
         _ name: String,
         design: WallpaperDesign,
@@ -78,13 +84,34 @@ private enum HomeSample {
 }
 
 #Preview("Início") {
-    HomeView(library: HomeSample.library, onOpen: { _ in }, onCreate: { _ in })
+    HomeView(library: HomeSample.library, update: nil, onOpen: { _ in }, onCreate: { _ in })
         .frame(width: 1200, height: 900)
+}
+
+#Preview("Início com atualização") {
+    HomeView(
+        library: HomeSample.library,
+        update: HomeSample.update(from: .download),
+        onOpen: { _ in },
+        onCreate: { _ in },
+    )
+    .frame(width: 1200, height: 900)
+}
+
+#Preview("Início com atualização pelo Homebrew") {
+    HomeView(
+        library: HomeSample.library,
+        update: HomeSample.update(from: .homebrew),
+        onOpen: { _ in },
+        onCreate: { _ in },
+    )
+    .frame(width: 1200, height: 900)
 }
 
 #Preview("Início sem wallpapers") {
     HomeView(
         library: LibraryModel(library: WallpaperLibrary(locations: LumusLocations(root: URL(filePath: "/dev/null")))),
+        update: nil,
         onOpen: { _ in },
         onCreate: { _ in },
     )

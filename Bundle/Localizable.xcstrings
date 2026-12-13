@@ -202,12 +202,42 @@
         }
       }
     },
+    "Atualize com o Homebrew no Terminal:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update with Homebrew in Terminal:"
+          }
+        }
+      }
+    },
     "Aurora" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aurora"
+          }
+        }
+      }
+    },
+    "Baixar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "Baixe a nova versão na página do Lumus no GitHub." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download the new version from the Lumus page on GitHub."
           }
         }
       }
@@ -348,6 +378,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pixel coordinate."
+          }
+        }
+      }
+    },
+    "Copiado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        }
+      }
+    },
+    "Copiar comando" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy command"
           }
         }
       }
@@ -1036,6 +1086,16 @@
     },
     "Lumus" : {
       "shouldTranslate" : false
+    },
+    "Lumus %@ disponível" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus %@ is available"
+          }
+        }
+      }
     },
     "Líquido" : {
       "localizations" : {

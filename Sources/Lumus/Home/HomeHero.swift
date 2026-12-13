@@ -16,6 +16,7 @@ struct HomeHero: View {
     private static let supportingLine =
         String(localized: "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios.")
 
+    let update: AvailableUpdate?
     let onCreate: (StylePreset) -> Void
     @State private var width = Metrics.wideLayoutWidth
     @Environment(\.colorScheme) private var colorScheme
@@ -23,7 +24,7 @@ struct HomeHero: View {
     var body: some View {
         layout {
             introduction
-            NewsPanel()
+            NewsPanel(update: update)
                 .frame(width: isWide ? Metrics.newsPanelWidth : nil)
         }
         .padding(.horizontal, LumusSpacing.extraLarge)
