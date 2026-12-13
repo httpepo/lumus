@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-13
+
 ### Added
 
 - A Homebrew cask in [httpepo/homebrew-tap](https://github.com/httpepo/homebrew-tap). `brew install --cask httpepo/tap/lumus` installs Lumus in Applications and links `lumusctl` into Homebrew's `bin`, so `lumusctl` runs from any shell. The cask follows each GitHub release within six hours, and `brew upgrade --cask lumus` installs the new version.
@@ -93,7 +95,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/httpepo/lumus/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/httpepo/lumus/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/httpepo/lumus/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/httpepo/lumus/compare/v1.1.0...v1.2.0
