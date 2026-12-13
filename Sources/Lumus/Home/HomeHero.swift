@@ -17,7 +17,6 @@ struct HomeHero: View {
         String(localized: "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios.")
 
     let update: AvailableUpdate?
-    let onCreate: (StylePreset) -> Void
     @State private var width = Metrics.wideLayoutWidth
     @Environment(\.colorScheme) private var colorScheme
 
@@ -68,7 +67,6 @@ struct HomeHero: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: Metrics.supportingLineWidth, alignment: .leading)
             }
-            StylePicker(onCreate: onCreate)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

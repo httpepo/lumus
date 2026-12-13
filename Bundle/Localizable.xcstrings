@@ -352,16 +352,6 @@
         }
       }
     },
-    "Comece por um estilo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with a Style"
-          }
-        }
-      }
-    },
     "Compilando…" : {
       "localizations" : {
         "en" : {
@@ -508,16 +498,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create %@ wallpaper"
-          }
-        }
-      }
-    },
-    "Crie o primeiro com o + ou escolha um estilo acima. O Lumus salva tudo enquanto você edita." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create your first one with + or choose a style above. Lumus saves everything as you edit."
           }
         }
       }
@@ -1167,16 +1147,6 @@
         }
       }
     },
-    "Meus wallpapers" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Wallpapers"
-          }
-        }
-      }
-    },
     "Misto" : {
       "localizations" : {
         "en" : {
@@ -1233,16 +1203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No elements"
-          }
-        }
-      }
-    },
-    "Nenhum wallpaper ainda" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Wallpapers Yet"
           }
         }
       }

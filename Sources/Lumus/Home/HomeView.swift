@@ -16,8 +16,8 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                HomeHero(update: update, onCreate: onCreate)
-                WallpaperGrid(library: library, onOpen: onOpen, onCreateNew: createNewWallpaper)
+                HomeHero(update: update)
+                WallpaperGrid(library: library, onOpen: onOpen, onCreate: onCreate)
                     .padding([.horizontal, .bottom], LumusSpacing.extraLarge)
             }
         }
