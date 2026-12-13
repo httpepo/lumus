@@ -5,6 +5,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 ## Features
 
 - A home screen with the Lumus logo and "What's new?", five starting styles (Sky, Sunset, Mint, Lavender and Night) and "My Wallpapers", your library.
+- An update notice. When a newer Lumus is out, the "New in Lumus" panel on the home screen shows it first. After a Homebrew install it shows `brew upgrade --cask lumus` and a "Copy command" button. After any other install it shows a "Download" button that opens the release page on GitHub.
 - The library saves each wallpaper while you edit it. From the home screen you open, rename, duplicate or move a wallpaper to the Trash.
 - The "+" in the toolbar (⌘N) and the "New Wallpaper" card at the start of "My Wallpapers" create a wallpaper in the Sky style and open it in the editor.
 - A full-screen editor with a floating panel:
@@ -40,6 +41,8 @@ brew install --cask httpepo/tap/lumus
 The cask installs `Lumus.app` in `/Applications` and links `lumusctl` into Homebrew's `bin`. To upgrade, run `brew upgrade --cask lumus`.
 
 Without Homebrew, download `Lumus-<version>.dmg` from [Releases](https://github.com/httpepo/lumus/releases), open it and drag Lumus to Applications. If you open Lumus straight from the disk image, it asks you to move it to Applications and quits.
+
+The home screen tells you when a new version is out. Each time Lumus opens, it asks the GitHub API for the latest release. That is the only network request Lumus makes.
 
 ## Uninstall
 
