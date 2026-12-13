@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The menu bar icon moves to the copy of Lumus that you open, as the desktop animation already does. Before, an icon that still ran from another copy of the app, such as a copy in another folder, kept running from there until it stopped.
+
 ## [2.3.0] - 2026-12-13
 
 ### Added

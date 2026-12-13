@@ -1,6 +1,9 @@
+import Darwin
 import Foundation
 
 public struct LaunchdJob: Sendable, Equatable {
+    private static let processPathCapacity = 4 * Int(MAXPATHLEN)
+
     public let state: String?
     public let pid: Int?
 
@@ -21,6 +24,14 @@ public struct LaunchdJob: Sendable, Equatable {
 
     public var isRunning: Bool {
         state == "running" && pid != nil
+    }
+
+    var program: URL? {
+        guard isRunning, let pid else { return nil }
+        var path = [UInt8](repeating: 0, count: Self.processPathCapacity)
+        let length = proc_pidpath(pid_t(pid), &path, UInt32(path.count))
+        guard length > 0 else { return nil }
+        return String(bytes: path.prefix(Int(length)), encoding: .utf8).map { URL(filePath: $0) }
     }
 
     static func desktopAgent() -> LaunchdJob {
