@@ -63,7 +63,8 @@ final class UpdateModel {
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var terminationObserver: (any NSObjectProtocol)?
 
-    init() {
+    init(update: AvailableUpdate? = nil) {
+        self.update = update
         terminationObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.willTerminateNotification, object: nil, queue: nil,
         ) { [weak self] _ in

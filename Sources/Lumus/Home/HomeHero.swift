@@ -13,14 +13,14 @@ struct HomeHero: View {
     private static let supportingLine =
         String(localized: "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios.")
 
-    let update: AvailableUpdate?
+    let updates: UpdateModel
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: LumusSpacing.extraLarge) {
             introduction
-            if let update {
-                NewsPanel(update: update)
+            if let update = updates.update {
+                NewsPanel(update: update, step: updates.phase.step, perform: updates.perform)
                     .frame(width: Metrics.newsPanelWidth)
             }
         }
