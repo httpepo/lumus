@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-13
+
 ### Added
 
 - Updates inside Lumus. When a newer version is out, the "Atualizar" button in the "Novidades" panel downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet. Before it mounts the disk image, Lumus checks that the image is signed by the same Developer ID team as the running app. It then checks the app inside against the designated requirement and the bundle identifier of the running app, and against the version of the release. Lumus checks the copied app again right before it installs the new version. "Reiniciar agora" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens Lumus again. "Depois" keeps the checked copy until you quit Lumus. The download is the second network request that Lumus makes, after the check for a new release when it opens.
@@ -111,7 +113,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/httpepo/lumus/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/httpepo/lumus/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/httpepo/lumus/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/httpepo/lumus/compare/v1.2.0...v2.0.0
