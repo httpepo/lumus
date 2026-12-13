@@ -6,9 +6,11 @@ import SwiftUI
 struct RootView: View {
     @State private var library = LibraryModel(library: WallpaperLibrary(locations: .standard()))
     @State private var session: EditingSession?
+    @State private var update: AvailableUpdate?
 
     var body: some View {
         screen
+            .task { update = await UpdateCheck.availableUpdate() }
             .alert(
                 "Biblioteca",
                 isPresented: $library.isShowingFailure,
@@ -29,7 +31,7 @@ struct RootView: View {
         if let session {
             EditingScreen(session: session, onHome: goHome)
         } else {
-            HomeView(library: library, onOpen: open, onCreate: create)
+            HomeView(library: library, update: update, onOpen: open, onCreate: create)
                 .task {
                     library.reload()
                     await library.renderOutdatedThumbnails()
