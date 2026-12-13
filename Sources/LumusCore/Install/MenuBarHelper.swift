@@ -1,3 +1,4 @@
+import Foundation
 import ServiceManagement
 
 public enum MenuBarHelperError: Error, Equatable, Sendable {
@@ -9,12 +10,20 @@ enum MenuBarHelperRepair: Equatable, Sendable {
     case register
     case restart
 
-    init(registration: ServiceRegistrationStatus, isRunning: Bool) {
+    init(registration: ServiceRegistrationStatus, runningProgram: URL?, app: URL) {
         switch registration {
-        case .notRegistered, .notFound: self = .register
-        case .requiresApproval: self = .leave
-        case .enabled: self = isRunning ? .leave : .restart
+        case .notRegistered, .notFound:
+            self = .register
+        case .requiresApproval:
+            self = .leave
+        case .enabled:
+            let runsFromThisApp = runningProgram.map { Self.isProgram($0, inside: app) } ?? false
+            self = runsFromThisApp ? .leave : .restart
         }
+    }
+
+    private static func isProgram(_ program: URL, inside app: URL) -> Bool {
+        program.standardizedFileURL.pathComponents.starts(with: app.standardizedFileURL.pathComponents)
     }
 }
 
@@ -30,7 +39,12 @@ public enum MenuBarHelper {
     }
 
     public static func repair() throws(MenuBarHelperError) {
-        switch MenuBarHelperRepair(registration: registrationStatus, isRunning: LaunchdJob.menuBarHelper().isRunning) {
+        let repair = MenuBarHelperRepair(
+            registration: registrationStatus,
+            runningProgram: LaunchdJob.menuBarHelper().program,
+            app: Bundle.main.bundleURL.resolvingSymlinksInPath(),
+        )
+        switch repair {
         case .leave:
             return
         case .register:

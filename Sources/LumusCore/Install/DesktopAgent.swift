@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 import ServiceManagement
 
@@ -32,7 +31,6 @@ public enum DesktopAgent {
     public static let didApplyNotification = Notification.Name("lumus.didApply")
     public static let quitEditorNotification = Notification.Name("lumus.quitEditor")
     private static let bundleProgramKey = "BundleProgram"
-    private static let processPathCapacity = 4 * Int(MAXPATHLEN)
     private static let maximumRepairPasses = 2
     private static let launchdRespawnWindow = Duration.seconds(15)
     private static let pollInterval = Duration.milliseconds(500)
@@ -107,10 +105,10 @@ public enum DesktopAgent {
     }
 
     private static func health() throws(DesktopAgentError) -> DesktopAgentHealth {
-        let job = LaunchdJob.desktopAgent()
-        let runningProgram = job.isRunning ? job.pid.flatMap(executable(of:)) : nil
-        return try DesktopAgentHealth(
-            registration: registrationStatus, runningProgram: runningProgram, expectedProgram: expectedProgram(),
+        try DesktopAgentHealth(
+            registration: registrationStatus,
+            runningProgram: LaunchdJob.desktopAgent().program,
+            expectedProgram: expectedProgram(),
         )
     }
 
@@ -123,13 +121,6 @@ public enum DesktopAgent {
             let program = job[bundleProgramKey] as? String
         else { throw .notFoundInBundle }
         return bundle.appending(path: program)
-    }
-
-    private static func executable(of pid: Int) -> URL? {
-        var path = [UInt8](repeating: 0, count: processPathCapacity)
-        let length = proc_pidpath(pid_t(pid), &path, UInt32(path.count))
-        guard length > 0 else { return nil }
-        return String(bytes: path.prefix(Int(length)), encoding: .utf8).map { URL(filePath: $0) }
     }
 
     private static func reregister() throws(DesktopAgentError) {
