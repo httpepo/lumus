@@ -8,7 +8,7 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 - Updates from the home screen. When a newer Lumus is out, a "New in Lumus" panel appears under the logo with an "Update" button:
   1. "Update" downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet.
   2. Lumus checks that the disk image is signed by the same Developer ID team as the running app. It does this before it mounts the image.
-  3. Lumus copies the new app out of the image. It checks the copy against the designated requirement and the bundle identifier of the running app, and against the version of the release.
+  3. Lumus copies the new app out of the image. It checks the copy against the designated requirement and the bundle identifier of the running app, and against the version of the release. Lumus checks the copy again right before it installs the new version.
   4. Lumus asks you to restart. "Restart Now" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens the new Lumus.
   5. "Later" keeps the checked copy ready until you quit Lumus. Until then, the panel shows a "Restart" button.
 

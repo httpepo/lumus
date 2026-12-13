@@ -20,7 +20,7 @@ public struct DownloadedUpdate: Sendable, Equatable {
             try? FileManager.default.removeItem(at: staging)
             throw error
         }
-        return StagedUpdate(version: version, app: app, installedApp: installedApp)
+        return StagedUpdate(version: version, app: app, installedApp: installedApp, trust: trust)
     }
 
     public func discard() {

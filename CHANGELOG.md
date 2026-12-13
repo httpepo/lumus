@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Updates inside Lumus. When a newer version is out, the "Atualizar" button in the "Novidades" panel downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet. Before it mounts the disk image, Lumus checks that the image is signed by the same Developer ID team as the running app. It then checks the app inside against the designated requirement and the bundle identifier of the running app, and against the version of the release. "Reiniciar agora" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens Lumus again. "Depois" keeps the checked copy until you quit Lumus. The download is the second network request that Lumus makes, after the check for a new release when it opens.
+- Updates inside Lumus. When a newer version is out, the "Atualizar" button in the "Novidades" panel downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet. Before it mounts the disk image, Lumus checks that the image is signed by the same Developer ID team as the running app. It then checks the app inside against the designated requirement and the bundle identifier of the running app, and against the version of the release. Lumus checks the copied app again right before it installs the new version. "Reiniciar agora" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens Lumus again. "Depois" keeps the checked copy until you quit Lumus. The download is the second network request that Lumus makes, after the check for a new release when it opens.
 
 ### Changed
 

@@ -78,6 +78,10 @@ struct DownloadedUpdateTests {
 }
 
 struct StagedUpdateTests {
+    private static let anyCode = "always"
+    private static let anySignedLumus = UpdateTrust(
+        imageRequirement: anyCode, appRequirement: anyCode, bundleIdentifier: FakeApp.identifier,
+    )
     private let root = FileManager.default.temporaryDirectory.appending(path: "lumus-install-\(UUID().uuidString)")
 
     @Test func `installing swaps the installed app for the staged copy`() throws {
@@ -86,14 +90,37 @@ struct StagedUpdateTests {
         let staging = try FileManager.default.url(
             for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: installed, create: true,
         )
-        let stagedApp = try FakeApp.make(at: staging.appending(path: "Lumus.app"), version: "2.2.0")
-        let staged = try StagedUpdate(version: updateVersion("2.2.0"), app: stagedApp, installedApp: installed)
+        let stagedApp = try FakeApp.makeSigned(at: staging.appending(path: "Lumus.app"), version: "2.2.0")
+        let staged = try StagedUpdate(
+            version: updateVersion("2.2.0"), app: stagedApp, installedApp: installed, trust: Self.anySignedLumus,
+        )
 
         try staged.install()
 
         #expect(try FakeApp.version(of: installed) == "2.2.0")
         #expect(FakeApp.contains(installed, marker: "2.2.0"))
         #expect(!FakeApp.contains(installed, marker: "2.1.0"))
+        #expect(!FileManager.default.fileExists(atPath: staging.path(percentEncoded: false)))
+    }
+
+    @Test func `installing refuses a staged copy that no longer passes the checks`() throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let installed = try FakeApp.make(at: root.appending(path: "Applications/Lumus.app"), version: "2.1.0")
+        let staging = try FileManager.default.url(
+            for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: installed, create: true,
+        )
+        let unsignedApp = try FakeApp.make(at: staging.appending(path: "Lumus.app"), version: "2.2.0")
+        let staged = try StagedUpdate(
+            version: updateVersion("2.2.0"), app: unsignedApp, installedApp: installed, trust: Self.anySignedLumus,
+        )
+
+        let error = #expect(throws: UpdateError.self) { try staged.install() }
+
+        guard case .appVerification = error else {
+            Issue.record("expected an app verification failure, got \(String(describing: error))")
+            return
+        }
+        #expect(try FakeApp.version(of: installed) == "2.1.0")
         #expect(!FileManager.default.fileExists(atPath: staging.path(percentEncoded: false)))
     }
 
@@ -104,7 +131,9 @@ struct StagedUpdateTests {
             for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: installed, create: true,
         )
         let stagedApp = try FakeApp.make(at: staging.appending(path: "Lumus.app"), version: "2.2.0")
-        let staged = try StagedUpdate(version: updateVersion("2.2.0"), app: stagedApp, installedApp: installed)
+        let staged = try StagedUpdate(
+            version: updateVersion("2.2.0"), app: stagedApp, installedApp: installed, trust: Self.anySignedLumus,
+        )
 
         staged.discard()
 
@@ -114,19 +143,34 @@ struct StagedUpdateTests {
 }
 
 private enum FakeApp {
+    static let identifier = "local.lumus.app"
+    private static let executableName = "Lumus"
+    private static let machO = URL(filePath: "/usr/bin/true")
+    private static let identifierKey = "CFBundleIdentifier"
+    private static let executableKey = "CFBundleExecutable"
     private static let versionKey = "CFBundleShortVersionString"
 
     static func make(at app: URL, version: String) throws -> URL {
         let contents = app.appending(path: "Contents")
-        try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+        let executables = contents.appending(path: "MacOS")
+        let resources = contents.appending(path: "Resources")
+        try FileManager.default.createDirectory(at: executables, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+        try copyUnsignedMachO(to: executables.appending(path: executableName))
         let plist = try PropertyListSerialization.data(
-            fromPropertyList: [versionKey: version],
+            fromPropertyList: [identifierKey: identifier, executableKey: executableName, versionKey: version],
             format: .xml,
             options: 0,
         )
         try plist.write(to: contents.appending(path: "Info.plist"))
-        try Data().write(to: contents.appending(path: "only-in-\(version)"))
+        try Data().write(to: resources.appending(path: "only-in-\(version)"))
         return app
+    }
+
+    static func makeSigned(at app: URL, version: String) throws -> URL {
+        let bundle = try make(at: app, version: version)
+        try run(codesign, ["--force", "--sign", "-", bundle.path(percentEncoded: false)])
+        return bundle
     }
 
     static func version(of app: URL) throws -> String? {
@@ -136,14 +180,18 @@ private enum FakeApp {
     }
 
     static func contains(_ app: URL, marker version: String) -> Bool {
-        FileManager.default
-            .fileExists(atPath: app.appending(path: "Contents/only-in-\(version)").path(percentEncoded: false))
+        let marker = app.appending(path: "Contents/Resources/only-in-\(version)")
+        return FileManager.default.fileExists(atPath: marker.path(percentEncoded: false))
+    }
+
+    private static func copyUnsignedMachO(to executable: URL) throws {
+        try FileManager.default.copyItem(at: machO, to: executable)
+        try run(codesign, ["--remove-signature", executable.path(percentEncoded: false)])
     }
 }
 
 private enum SignedDiskImage {
     private static let diskutil = "/usr/sbin/diskutil"
-    private static let codesign = "/usr/bin/codesign"
     private static let flippedByteCount = 16
     private static let flipMask: UInt8 = 0xFF
 
@@ -171,17 +219,19 @@ private enum SignedDiskImage {
         try bytes.write(to: corrupted)
         return try DownloadedUpdate(version: updateVersion("2.2.0"), image: corrupted, folder: folder)
     }
+}
 
-    private static func run(_ executable: String, _ arguments: [String]) throws {
-        let process = Process()
-        process.executableURL = URL(filePath: executable)
-        process.arguments = arguments
-        process.standardOutput = FileHandle.nullDevice
-        process.standardError = FileHandle.nullDevice
-        try process.run()
-        process.waitUntilExit()
-        try #require(process.terminationStatus == 0, "\(executable) \(arguments.joined(separator: " ")) failed")
-    }
+private let codesign = "/usr/bin/codesign"
+
+private func run(_ executable: String, _ arguments: [String]) throws {
+    let process = Process()
+    process.executableURL = URL(filePath: executable)
+    process.arguments = arguments
+    process.standardOutput = FileHandle.nullDevice
+    process.standardError = FileHandle.nullDevice
+    try process.run()
+    process.waitUntilExit()
+    try #require(process.terminationStatus == 0, "\(executable) \(arguments.joined(separator: " ")) failed")
 }
 
 private func updateVersion(_ text: String) throws -> AppVersion {
