@@ -85,7 +85,7 @@ private enum HomeSample {
 
 #Preview("Início") {
     HomeView(library: HomeSample.library, update: nil, onOpen: { _ in }, onCreate: { _ in })
-        .frame(width: 1200, height: 900)
+        .frame(width: 1200, height: 760)
 }
 
 #Preview("Início com atualização") {
@@ -95,7 +95,7 @@ private enum HomeSample {
         onOpen: { _ in },
         onCreate: { _ in },
     )
-    .frame(width: 1200, height: 900)
+    .frame(width: 1200, height: 760)
 }
 
 #Preview("Início com atualização pelo Homebrew") {
@@ -105,7 +105,7 @@ private enum HomeSample {
         onOpen: { _ in },
         onCreate: { _ in },
     )
-    .frame(width: 1200, height: 900)
+    .frame(width: 1200, height: 760)
 }
 
 #Preview("Início sem wallpapers") {
@@ -115,5 +115,5 @@ private enum HomeSample {
         onOpen: { _ in },
         onCreate: { _ in },
     )
-    .frame(width: 900, height: 900)
+    .frame(width: 800, height: 760)
 }
