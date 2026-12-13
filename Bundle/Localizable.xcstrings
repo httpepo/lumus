@@ -42,6 +42,36 @@
         }
       }
     },
+    "A nova versão já está instalada. Abra o Lumus de novo para usá-la." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new version is installed. Open Lumus again to use it."
+          }
+        }
+      }
+    },
+    "A nova versão não passou na verificação de segurança, então nada foi instalado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new version failed the security check, so nothing was installed."
+          }
+        }
+      }
+    },
+    "A nova versão só é instalada se a assinatura for do Lumus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new version installs only if its signature is from Lumus."
+          }
+        }
+      }
+    },
     "A prévia ao vivo parou de funcionar." : {
       "localizations" : {
         "en" : {
@@ -192,12 +222,12 @@
         }
       }
     },
-    "Atualize com o Homebrew no Terminal:" : {
+    "Atualizar" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Update with Homebrew in Terminal:"
+            "value" : "Update"
           }
         }
       }
@@ -212,22 +242,22 @@
         }
       }
     },
-    "Baixar" : {
+    "Baixando o Lumus %@…" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download"
+            "value" : "Downloading Lumus %@…"
           }
         }
       }
     },
-    "Baixe a nova versão na página do Lumus no GitHub." : {
+    "Baixar no GitHub" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download the new version from the Lumus page on GitHub."
+            "value" : "Download from GitHub"
           }
         }
       }
@@ -358,26 +388,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pixel coordinate."
-          }
-        }
-      }
-    },
-    "Copiado" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copied"
-          }
-        }
-      }
-    },
-    "Copiar comando" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy command"
           }
         }
       }
@@ -538,6 +548,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Define the function float3 animation(LumusInput in)"
+          }
+        }
+      }
+    },
+    "Depois" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
           }
         }
       }
@@ -912,6 +932,16 @@
         }
       }
     },
+    "Instalando o Lumus %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing Lumus %@…"
+          }
+        }
+      }
+    },
     "Intensidade" : {
       "localizations" : {
         "en" : {
@@ -1043,6 +1073,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumus %@ is available"
+          }
+        }
+      }
+    },
+    "Lumus %@ pronto para instalar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus %@ is ready to install"
           }
         }
       }
@@ -1267,6 +1307,46 @@
         }
       }
     },
+    "Não deu para atualizar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't update"
+          }
+        }
+      }
+    },
+    "Não deu para baixar a nova versão. Confira sua conexão e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't download the new version. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "Não deu para preparar a nova versão para instalar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't prepare the new version for installation."
+          }
+        }
+      }
+    },
+    "Não deu para trocar o Lumus pela nova versão." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't replace Lumus with the new version."
+          }
+        }
+      }
+    },
     "Não deu para usar a imagem" : {
       "localizations" : {
         "en" : {
@@ -1437,6 +1517,26 @@
         }
       }
     },
+    "O Lumus %@ está pronto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus %@ is ready"
+          }
+        }
+      }
+    },
+    "O Lumus baixa, confere e instala a nova versão para você." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus downloads, checks and installs the new version for you."
+          }
+        }
+      }
+    },
     "O Lumus cria a versão escura e troca sozinho quando o Mac muda de tema." : {
       "localizations" : {
         "en" : {
@@ -1483,6 +1583,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumus reopens in the chosen language."
+          }
+        }
+      }
+    },
+    "O Lumus vai fechar e abrir de novo sozinho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumus will close and open again on its own."
           }
         }
       }
@@ -1703,6 +1813,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sunset"
+          }
+        }
+      }
+    },
+    "Reiniciar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart"
+          }
+        }
+      }
+    },
+    "Reiniciar agora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Now"
+          }
+        }
+      }
+    },
+    "Reinicie o Lumus para usar a nova versão." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Lumus to use the new version."
+          }
+        }
+      }
+    },
+    "Reinicie para usar a nova versão." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart to use the new version."
           }
         }
       }
@@ -1943,6 +2093,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use Animation"
+          }
+        }
+      }
+    },
+    "Validando o Lumus %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validating Lumus %@…"
           }
         }
       }

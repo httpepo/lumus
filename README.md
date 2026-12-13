@@ -5,7 +5,14 @@ Lumus is a macOS app for designing animated wallpapers. You pick colors and moti
 ## Features
 
 - A home screen with the Lumus logo and name, large and centered, and one grid under them: the "New Wallpaper" card, then your wallpapers, then a card for each of the five starting styles (Sky, Sunset, Mint, Lavender and Night).
-- An update notice. When a newer Lumus is out, a "New in Lumus" panel appears under the logo on the home screen. After a Homebrew install it shows `brew upgrade --cask lumus` and a "Copy command" button. After any other install it shows a "Download" button that opens the release page on GitHub.
+- Updates from the home screen. When a newer Lumus is out, a "New in Lumus" panel appears under the logo with an "Update" button:
+  1. "Update" downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet.
+  2. Lumus checks that the disk image is signed by the same Developer ID team as the running app. It does this before it mounts the image.
+  3. Lumus copies the new app out of the image. It checks the copy against the designated requirement and the bundle identifier of the running app, and against the version of the release. Lumus checks the copy again right before it installs the new version.
+  4. Lumus asks you to restart. "Restart Now" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens the new Lumus.
+  5. "Later" keeps the checked copy ready until you quit Lumus. Until then, the panel shows a "Restart" button.
+
+  If a step fails, the sheet says what went wrong and offers "Download from GitHub", which opens the release page.
 - The library saves each wallpaper while you edit it. From the home screen you open, rename, duplicate or move a wallpaper to the Trash.
 - The "+" in the toolbar (⌘N) and the "New Wallpaper" card at the start of the grid create a wallpaper in the Sky style and open it in the editor. A style card does the same in its own style.
 - A full-screen editor with a floating panel:
@@ -38,11 +45,11 @@ Install Lumus with Homebrew:
 brew install --cask httpepo/tap/lumus
 ```
 
-The cask installs `Lumus.app` in `/Applications` and links `lumusctl` into Homebrew's `bin`. To upgrade, run `brew upgrade --cask lumus`.
+The cask installs `Lumus.app` in `/Applications` and links `lumusctl` into Homebrew's `bin`. Lumus updates itself, so the cask sets `auto_updates true`. Homebrew then upgrades Lumus only when the app in Applications is older than the cask, so `brew upgrade` leaves a Lumus that already updated itself alone.
 
 Without Homebrew, download `Lumus-<version>.dmg` from [Releases](https://github.com/httpepo/lumus/releases), open it and drag Lumus to Applications. If you open Lumus straight from the disk image, it asks you to move it to Applications and quits.
 
-The home screen tells you when a new version is out. Each time Lumus opens, it asks the GitHub API for the latest release. That is the only network request Lumus makes.
+The home screen tells you when a new version is out. Lumus makes two network requests. Each time it opens, it asks the GitHub API for the latest release. After you click "Update", it downloads `Lumus-<version>.dmg` from that release.
 
 ## Uninstall
 
@@ -77,6 +84,8 @@ LUMUS_NOTARY_PROFILE=lumus-notary scripts/build-dmg.sh
 ```
 
 An app signed only for development is blocked by Gatekeeper on any Mac that downloads it, with the message "Apple could not verify Lumus.app", so the script refuses to package without a Developer ID.
+
+The updater in Lumus downloads `releases/download/v<version>/Lumus-<version>.dmg` and installs it only when it is signed by the same Developer ID team as the running app, so keep that asset name and sign every release with the same team.
 
 After you publish the release on GitHub, the workflow in [httpepo/homebrew-tap](https://github.com/httpepo/homebrew-tap) updates the Homebrew cask to the new version within six hours, or right away with this command:
 

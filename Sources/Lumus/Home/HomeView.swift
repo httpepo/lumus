@@ -9,14 +9,14 @@ struct HomeView: View {
     }
 
     let library: LibraryModel
-    let update: AvailableUpdate?
+    let updates: UpdateModel
     let onOpen: (SavedWallpaper) -> Void
     let onCreate: (StylePreset) -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                HomeHero(update: update)
+                HomeHero(updates: updates)
                 WallpaperGrid(library: library, onOpen: onOpen, onCreate: onCreate)
                     .padding([.horizontal, .bottom], LumusSpacing.extraLarge)
             }
@@ -67,11 +67,6 @@ private enum HomeSample {
         ]
     }
 
-    static func update(from source: InstallSource) -> AvailableUpdate? {
-        guard let running = AppVersion("2.1.0"), let latest = AppVersion("2.2.0") else { return nil }
-        return AvailableUpdate(current: running, latest: latest, source: source)
-    }
-
     private static func wallpaper(
         _ name: String,
         design: WallpaperDesign,
@@ -84,24 +79,14 @@ private enum HomeSample {
 }
 
 #Preview("Início") {
-    HomeView(library: HomeSample.library, update: nil, onOpen: { _ in }, onCreate: { _ in })
+    HomeView(library: HomeSample.library, updates: UpdateModel(), onOpen: { _ in }, onCreate: { _ in })
         .frame(width: 1200, height: 760)
 }
 
 #Preview("Início com atualização") {
     HomeView(
         library: HomeSample.library,
-        update: HomeSample.update(from: .download),
-        onOpen: { _ in },
-        onCreate: { _ in },
-    )
-    .frame(width: 1200, height: 760)
-}
-
-#Preview("Início com atualização pelo Homebrew") {
-    HomeView(
-        library: HomeSample.library,
-        update: HomeSample.update(from: .homebrew),
+        updates: UpdateModel(update: UpdateSample.update),
         onOpen: { _ in },
         onCreate: { _ in },
     )
@@ -111,7 +96,7 @@ private enum HomeSample {
 #Preview("Início sem wallpapers") {
     HomeView(
         library: LibraryModel(library: WallpaperLibrary(locations: LumusLocations(root: URL(filePath: "/dev/null")))),
-        update: nil,
+        updates: UpdateModel(),
         onOpen: { _ in },
         onCreate: { _ in },
     )

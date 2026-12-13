@@ -25,6 +25,10 @@ public struct AppVersion: Comparable, Sendable, CustomStringConvertible {
         Self.tagPrefix + description
     }
 
+    var imageName: String {
+        "Lumus-\(description).dmg"
+    }
+
     public static func < (lhs: Self, rhs: Self) -> Bool {
         (lhs.major, lhs.minor, lhs.patch) < (rhs.major, rhs.minor, rhs.patch)
     }
