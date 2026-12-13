@@ -1577,16 +1577,6 @@
         }
       }
     },
-    "O que há de" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What's"
-          }
-        }
-      }
-    },
     "O renderizador da prévia não compilou." : {
       "localizations" : {
         "en" : {
@@ -2073,16 +2063,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "lumusRotation(angle)"
-          }
-        }
-      }
-    },
-    "novo?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "new?"
           }
         }
       }
