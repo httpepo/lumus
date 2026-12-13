@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Updates inside Lumus. When a newer version is out, the "Atualizar" button in the "Novidades" panel downloads `Lumus-<version>.dmg` from the GitHub release and shows the progress in a sheet. Before it mounts the disk image, Lumus checks that the image is signed by the same Developer ID team as the running app. It then checks the app inside against the designated requirement and the bundle identifier of the running app, and against the version of the release. "Reiniciar agora" installs the new version, restarts the desktop animation and the menu bar icon if they run, and opens Lumus again. "Depois" keeps the checked copy until you quit Lumus. The download is the second network request that Lumus makes, after the check for a new release when it opens.
+
 ### Changed
 
 - The home screen shows the Lumus logo and name large and centered, with the supporting line under them, instead of the "O que há de novo?" title.
@@ -16,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The "O que há de novo?" title, the "Comece por um estilo" row, the "Meus wallpapers" heading and the "Nenhum wallpaper ainda" message of an empty library.
 - The four fixed items of the "Novidades" panel: Elementos livres, Animações próprias, Claro e escuro and Biblioteca.
+- The update notice of 2.2.0: the `brew upgrade --cask lumus` command with its "Copiar comando" button after a Homebrew install, and the "Baixar" button that opened the release page after any other install. Lumus no longer checks whether Homebrew installed it.
 
 ## [2.2.0] - 2026-12-13
 
