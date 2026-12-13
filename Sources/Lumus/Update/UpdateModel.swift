@@ -38,6 +38,7 @@ enum UpdatePhase: Equatable, Sendable {
     case verifying
     case ready(StagedUpdate)
     case installing
+    case installed
     case failed(UpdateError)
 
     var step: UpdateStep? {
@@ -46,7 +47,7 @@ enum UpdatePhase: Equatable, Sendable {
         case let .downloading(fraction): .downloading(fraction: fraction)
         case .verifying: .verifying
         case .ready: .ready
-        case .installing: .installing
+        case .installing, .installed: .installing
         case let .failed(error): .failed(error)
         }
     }
@@ -92,7 +93,7 @@ final class UpdateModel {
             phase = .downloading(fraction: 0)
             isShowingProgress = true
             work = Task { await prepare(update) }
-        case .downloading, .verifying, .ready, .installing:
+        case .downloading, .verifying, .ready, .installing, .installed:
             return
         }
     }
@@ -104,7 +105,7 @@ final class UpdateModel {
             work = nil
             phase = .notStarted
             isShowingProgress = false
-        case .notStarted, .ready, .installing:
+        case .notStarted, .ready, .installing, .installed:
             return
         }
     }
@@ -149,11 +150,17 @@ final class UpdateModel {
     private func install(_ staged: StagedUpdate) async {
         switch await Self.installAndScheduleReopen(staged) {
         case .success:
-            NSApplication.shared.terminate(nil)
+            phase = .installed
+            isShowingProgress = false
         case let .failure(error):
             Self.log.error("Cannot install Lumus \(staged.version): \(String(describing: error), privacy: .public)")
             phase = .failed(error)
         }
+    }
+
+    func quitIfInstalled() {
+        guard case .installed = phase else { return }
+        NSApplication.shared.terminate(nil)
     }
 
     private func discardStagedUpdate() {

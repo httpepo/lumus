@@ -109,7 +109,7 @@ private struct UpdateSheetPresenter: ViewModifier {
     @Bindable var model: UpdateModel
 
     func body(content: Content) -> some View {
-        content.sheet(isPresented: $model.isShowingProgress) {
+        content.sheet(isPresented: $model.isShowingProgress, onDismiss: model.quitIfInstalled) {
             if let update = model.update, let step = model.phase.step {
                 UpdateSheet(update: update, step: step, perform: model.perform)
             }
