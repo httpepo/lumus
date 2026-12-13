@@ -13,11 +13,7 @@ enum UpdateCheck {
         }
         do {
             let latest = try await LatestRelease.fetch()
-            return AvailableUpdate(
-                current: running,
-                latest: latest,
-                source: InstallSource(caskrooms: InstallSource.standardCaskrooms),
-            )
+            return AvailableUpdate(current: running, latest: latest)
         } catch {
             log.error("Cannot check for a newer Lumus: \(String(describing: error), privacy: .public)")
             return nil

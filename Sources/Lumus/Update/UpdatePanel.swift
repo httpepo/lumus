@@ -87,7 +87,7 @@ private enum UpdateOffer {
 enum UpdateSample {
     static var update: AvailableUpdate? {
         guard let running = AppVersion("2.1.0"), let latest = AppVersion("2.2.0") else { return nil }
-        return AvailableUpdate(current: running, latest: latest, source: .download)
+        return AvailableUpdate(current: running, latest: latest)
     }
 }
 

@@ -64,27 +64,26 @@ private struct BundleInfo: Decodable {
 
 struct AvailableUpdateTests {
     @Test func `a newer release is an update to that version`() throws {
-        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.2.0"), source: .download)
+        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.2.0"))
 
         #expect(try update?.version == version("2.2.0"))
-        #expect(update?.source == .download)
     }
 
     @Test func `the running version is no update`() throws {
-        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.1.0"), source: .homebrew)
+        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.1.0"))
 
         #expect(update == nil)
     }
 
     @Test func `an older release is no update`() throws {
-        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.0.9"), source: .download)
+        let update = try AvailableUpdate(current: version("2.1.0"), latest: version("2.0.9"))
 
         #expect(update == nil)
     }
 
     @Test func `opens the GitHub page of the new release tag`() throws {
         let update = try #require(
-            try AvailableUpdate(current: version("2.1.0"), latest: version("2.10.3"), source: .download),
+            try AvailableUpdate(current: version("2.1.0"), latest: version("2.10.3")),
         )
 
         #expect(update.releasePage.absoluteString == "https://github.com/httpepo/lumus/releases/tag/v2.10.3")
@@ -92,54 +91,13 @@ struct AvailableUpdateTests {
 
     @Test func `downloads the disk image of the new release tag`() throws {
         let update = try #require(
-            try AvailableUpdate(current: version("2.1.0"), latest: version("2.10.3"), source: .homebrew),
+            try AvailableUpdate(current: version("2.1.0"), latest: version("2.10.3")),
         )
 
         #expect(
             update.downloadURL.absoluteString
                 == "https://github.com/httpepo/lumus/releases/download/v2.10.3/Lumus-2.10.3.dmg",
         )
-    }
-}
-
-struct InstallSourceTests {
-    private let root = FileManager.default.temporaryDirectory.appending(path: "lumus-caskrooms-\(UUID().uuidString)")
-
-    @Test func `a Lumus folder in any caskroom means Homebrew installed Lumus`() throws {
-        defer { try? FileManager.default.removeItem(at: root) }
-        let otherPrefix = try caskroom("usr-local", casks: ["firefox"])
-        let homebrewPrefix = try caskroom("opt-homebrew", casks: ["lumus"])
-
-        let source = InstallSource(caskrooms: [otherPrefix, homebrewPrefix])
-
-        #expect(source == .homebrew)
-    }
-
-    @Test func `caskrooms without Lumus mean a download`() throws {
-        defer { try? FileManager.default.removeItem(at: root) }
-        let withOtherCasks = try caskroom("opt-homebrew", casks: ["firefox", "lumus-beta"])
-        let missing = root.appending(path: "usr-local/Caskroom")
-
-        let source = InstallSource(caskrooms: [withOtherCasks, missing])
-
-        #expect(source == .download)
-    }
-
-    @Test func `the standard caskrooms are those of both Homebrew prefixes`() {
-        let paths = InstallSource.standardCaskrooms.map { $0.path(percentEncoded: false) }
-
-        #expect(paths == ["/opt/homebrew/Caskroom", "/usr/local/Caskroom"])
-    }
-
-    private func caskroom(_ prefix: String, casks: [String]) throws -> URL {
-        let caskroom = root.appending(path: "\(prefix)/Caskroom")
-        for cask in casks {
-            try FileManager.default.createDirectory(
-                at: caskroom.appending(path: "\(cask)/2.1.0"),
-                withIntermediateDirectories: true,
-            )
-        }
-        return caskroom
     }
 }
 
