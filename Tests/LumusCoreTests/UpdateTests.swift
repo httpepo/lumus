@@ -3,6 +3,12 @@ import Foundation
 import Testing
 
 struct AppVersionTests {
+    private static let infoPlistURL = URL(filePath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .appending(path: "Bundle/Info.plist")
+
     @Test func `reads a version with or without the tag prefix`() throws {
         let plain = try #require(AppVersion("2.1.0"))
 
@@ -37,6 +43,22 @@ struct AppVersionTests {
 
         #expect(!(latest > running))
         #expect(latest == running)
+    }
+
+    @Test func `the app ships a version the update check can read`() throws {
+        let plist = try Data(contentsOf: Self.infoPlistURL)
+
+        let info = try PropertyListDecoder().decode(BundleInfo.self, from: plist)
+
+        #expect(AppVersion(info.shortVersion) != nil, "Bundle/Info.plist has version \(info.shortVersion)")
+    }
+}
+
+private struct BundleInfo: Decodable {
+    let shortVersion: String
+
+    enum CodingKeys: String, CodingKey {
+        case shortVersion = "CFBundleShortVersionString"
     }
 }
 
