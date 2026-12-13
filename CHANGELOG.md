@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-13
+
 ### Fixed
 
 - The menu bar icon moves to the copy of Lumus that you open, as the desktop animation already does. Before, an icon that still ran from another copy of the app, such as a copy in another folder, kept running from there until it stopped.
@@ -117,7 +119,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/httpepo/lumus/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/httpepo/lumus/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/httpepo/lumus/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/httpepo/lumus/compare/v2.0.0...v2.1.0
