@@ -152,16 +152,6 @@
         }
       }
     },
-    "Animações próprias" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Own Animations"
-          }
-        }
-      }
-    },
     "Apagar" : {
       "localizations" : {
         "en" : {
@@ -352,16 +342,6 @@
         }
       }
     },
-    "Comece por um estilo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with a Style"
-          }
-        }
-      }
-    },
     "Compilando…" : {
       "localizations" : {
         "en" : {
@@ -512,16 +492,6 @@
         }
       }
     },
-    "Crie o primeiro com o + ou escolha um estilo acima. O Lumus salva tudo enquanto você edita." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create your first one with + or choose a style above. Lumus saves everything as you edit."
-          }
-        }
-      }
-    },
     "Crie wallpapers animados com suas cores, textos, emojis, imagens e até shaders próprios." : {
       "localizations" : {
         "en" : {
@@ -642,16 +612,6 @@
         }
       }
     },
-    "Elementos livres" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free-Form Elements"
-          }
-        }
-      }
-    },
     "Emoji" : {
       "localizations" : {
         "en" : {
@@ -728,16 +688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Write this function. It returns the pixel color, RGB from 0 to 1."
-          }
-        }
-      }
-    },
-    "Escreva um shader Metal no Lumus ou importe um arquivo .metal." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write a Metal shader in Lumus or import a .metal file."
           }
         }
       }
@@ -1167,16 +1117,6 @@
         }
       }
     },
-    "Meus wallpapers" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Wallpapers"
-          }
-        }
-      }
-    },
     "Misto" : {
       "localizations" : {
         "en" : {
@@ -1233,16 +1173,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No elements"
-          }
-        }
-      }
-    },
-    "Nenhum wallpaper ainda" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Wallpapers Yet"
           }
         }
       }
@@ -1617,32 +1547,12 @@
         }
       }
     },
-    "O que há de" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What's"
-          }
-        }
-      }
-    },
     "O renderizador da prévia não compilou." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The preview renderer didn't compile."
-          }
-        }
-      }
-    },
-    "O wallpaper troca sozinho com o tema do Mac." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The wallpaper switches on its own with the Mac's appearance."
           }
         }
       }
@@ -1897,16 +1807,6 @@
         }
       }
     },
-    "Seus wallpapers ficam salvos para continuar depois." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wallpapers stay saved so you can pick up later."
-          }
-        }
-      }
-    },
     "Sua função" : {
       "localizations" : {
         "en" : {
@@ -1983,16 +1883,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text: %@"
-          }
-        }
-      }
-    },
-    "Textos com as fontes do seu Mac, emojis e imagens onde você quiser." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text in your Mac's fonts, emoji and images wherever you want."
           }
         }
       }
@@ -2113,16 +2003,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "lumusRotation(angle)"
-          }
-        }
-      }
-    },
-    "novo?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "new?"
           }
         }
       }

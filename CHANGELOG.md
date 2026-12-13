@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The home screen shows the Lumus logo and name large and centered, with the supporting line under them, instead of the "O que há de novo?" title.
+- The five starting styles are now cards in the wallpaper grid, the same size as the other cards, with an "Estilo" caption. The grid starts with "Novo wallpaper", then your wallpapers, then the styles.
+- The "Novidades" panel appears under the logo only when a newer Lumus is out, and it holds only that update.
+
+### Removed
+
+- The "O que há de novo?" title, the "Comece por um estilo" row, the "Meus wallpapers" heading and the "Nenhum wallpaper ainda" message of an empty library.
+- The four fixed items of the "Novidades" panel: Elementos livres, Animações próprias, Claro e escuro and Biblioteca.
+
 ## [2.2.0] - 2026-12-13
 
 ### Added

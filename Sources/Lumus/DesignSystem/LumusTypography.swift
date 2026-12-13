@@ -35,7 +35,6 @@ enum LumusTypeface: Sendable {
 
 struct LumusTextStyle: Sendable {
     static let display = LumusTextStyle(typeface: .sans(.semibold), size: 64, lineHeight: 68, trackingInEm: -0.02)
-    static let displayItalic = LumusTextStyle(typeface: .serifItalic, size: 64, lineHeight: 68, trackingInEm: 0)
     static let heading = LumusTextStyle(typeface: .sans(.semibold), size: 28, lineHeight: 34, trackingInEm: 0)
     static let body = LumusTextStyle(typeface: .sans(.regular), size: 16, lineHeight: 24, trackingInEm: 0)
     static let caption = LumusTextStyle(typeface: .sans(.regular), size: 13, lineHeight: 18, trackingInEm: 0)
@@ -51,15 +50,6 @@ struct LumusTextStyle: Sendable {
 
     var tracking: CGFloat {
         trackingInEm * size
-    }
-
-    func resized(to newSize: CGFloat) -> LumusTextStyle {
-        LumusTextStyle(
-            typeface: typeface,
-            size: newSize,
-            lineHeight: lineHeight * newSize / size,
-            trackingInEm: trackingInEm,
-        )
     }
 }
 
