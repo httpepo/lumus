@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-18
+
 ### Fixed
 
 - "Apply" puts the video on the lock screen when the macOS wallpaper store keeps one linked choice for the wallpaper and the screen saver. This happened on macOS 27.3 with the default wallpaper. Lumus now selects its video in that linked choice, so the screen saver plays the video too, as it does when you pick the video in System Settings. Before, Lumus never selected the video. "Apply" stopped with "macOS didn't keep the video on the lock screen", left the desktop animation off and removed the video that the lock screen showed before.
@@ -123,7 +125,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.1...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.2...HEAD
+[2.3.2]: https://github.com/httpepo/lumus/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/httpepo/lumus/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/httpepo/lumus/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/httpepo/lumus/compare/v2.1.0...v2.2.0
