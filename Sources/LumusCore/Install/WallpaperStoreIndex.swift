@@ -8,6 +8,7 @@ enum WallpaperContentKind: String, Sendable, CaseIterable {
 enum WallpaperStoreIndex {
     static let aerialsProvider = "com.apple.wallpaper.choice.aerials"
     private static let selectedScope = "AllSpacesAndDisplays"
+    private static let linkedKey = "Linked"
 
     static func selecting(
         assetID: String,
@@ -26,7 +27,7 @@ enum WallpaperStoreIndex {
         } catch {
             throw .storeIndexMalformed(error.localizedDescription)
         }
-        let keys = Set(kinds.map(\.rawValue))
+        let keys = Set(kinds.map(\.rawValue)).union(kinds.isEmpty ? [] : [linkedKey])
         let updated = replacingChoices(in: root, keys: keys, with: choice)
         do {
             return try PropertyListSerialization.data(fromPropertyList: updated, format: format, options: 0)
@@ -39,7 +40,7 @@ enum WallpaperStoreIndex {
         guard
             let root = try? PropertyListSerialization.propertyList(from: index, format: nil) as? [String: Any],
             let scope = root[selectedScope] as? [String: Any],
-            let entry = scope[kind.rawValue] as? [String: Any],
+            let entry = (scope[kind.rawValue] ?? scope[linkedKey]) as? [String: Any],
             let content = entry["Content"] as? [String: Any],
             let choice = (content["Choices"] as? [[String: Any]])?.first,
             choice["Provider"] as? String == aerialsProvider,

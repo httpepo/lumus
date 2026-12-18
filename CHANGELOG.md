@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- "Apply" puts the video on the lock screen when the macOS wallpaper store keeps one linked choice for the wallpaper and the screen saver. This happened on macOS 27.3 with the default wallpaper. Lumus now selects its video in that linked choice, so the screen saver plays the video too, as it does when you pick the video in System Settings. Before, Lumus never selected the video. "Apply" stopped with "macOS didn't keep the video on the lock screen", left the desktop animation off and removed the video that the lock screen showed before.
+
 ## [2.3.1] - 2026-12-13
 
 ### Fixed
