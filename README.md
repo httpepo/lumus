@@ -90,8 +90,10 @@ The updater in Lumus downloads `releases/download/v<version>/Lumus-<version>.dmg
 After you publish the release on GitHub, the workflow in [httpepo/homebrew-tap](https://github.com/httpepo/homebrew-tap) updates the Homebrew cask to the new version within six hours, or right away with this command:
 
 ```bash
-gh workflow run update-lumus.yml --repo httpepo/homebrew-tap
+gh workflow run update-casks.yml --repo httpepo/homebrew-tap
 ```
+
+The workflow updates every cask in the tap to its latest release, not only Lumus.
 
 To run the tests and the linter:
 
