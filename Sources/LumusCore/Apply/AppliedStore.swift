@@ -145,6 +145,14 @@ public struct AppliedStore: Sendable {
         try readPointer().map(wallpaper)
     }
 
+    @discardableResult
+    func follow(systemChoice: String?) throws(AppliedStoreError) -> AppliedWallpaper? {
+        guard let pointer = try readPointer(), pointer.systemChoice != systemChoice else { return nil }
+        let picked = systemChoice.flatMap(wallpaper(pickedAs:))
+        try publish(picked ?? wallpaper(pointer), systemChoice: systemChoice)
+        return picked
+    }
+
     private func readPointer() throws(AppliedStoreError) -> Pointer? {
         guard FileManager.default.fileExists(atPath: locations.pointer.path) else { return nil }
         let data: Data
@@ -166,6 +174,10 @@ public struct AppliedStore: Sendable {
             folder: folder(of: pointer.id),
             appearances: pointer.appearances ?? [.light],
         )
+    }
+
+    private func wallpaper(pickedAs systemChoice: String) -> AppliedWallpaper? {
+        exports().map(\.files).first { LumusAerials.systemChoices(of: $0).contains(systemChoice) }
     }
 
     private func folder(of id: UUID) -> URL {

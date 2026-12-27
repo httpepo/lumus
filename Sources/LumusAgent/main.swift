@@ -8,6 +8,8 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
     private let store = AppliedStore(locations: .standard())
     private let log = Logger(subsystem: DesktopAgent.label, category: "player")
     private var appearanceObservation: NSKeyValueObservation?
+    private var systemChoiceObservation: (any DispatchSourceFileSystemObject)?
+    private lazy var systemChoiceFollower = SystemChoiceFollower(store: store)
 
     func applicationDidFinishLaunching(_: Notification) {
         DistributedNotificationCenter.default().addObserver(
@@ -17,8 +19,10 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
             self, selector: #selector(systemDidWake), name: NSWorkspace.didWakeNotification, object: nil,
         )
         appearanceObservation = NSApplication.shared.observe(\.effectiveAppearance) { [weak self] _, _ in
-            Task { @MainActor in self?.systemAppearanceDidChange() }
+            Task { @MainActor in self?.crossfadeToCurrentVideo() }
         }
+        observeSystemChoice()
+        followSystemChoice()
         reload()
     }
 
@@ -34,9 +38,42 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
         player.continuePlaying()
     }
 
-    private func systemAppearanceDidChange() {
+    private func observeSystemChoice() {
+        let folder = SystemWallpaperLocations.standard().storeIndex.deletingLastPathComponent()
+        let descriptor = open(folder.path, O_EVTONLY)
+        guard descriptor >= 0 else {
+            log.error("Cannot watch \(folder.path, privacy: .public): errno \(errno)")
+            return
+        }
+        let source = DispatchSource.makeFileSystemObjectSource(
+            fileDescriptor: descriptor, eventMask: .write, queue: .main,
+        )
+        source.setEventHandler { [weak self] in
+            MainActor.assumeIsolated { self?.systemChoiceDidChange() }
+        }
+        source.setCancelHandler { close(descriptor) }
+        source.activate()
+        systemChoiceObservation = source
+    }
+
+    private func systemChoiceDidChange() {
+        guard followSystemChoice() else { return }
+        crossfadeToCurrentVideo()
+    }
+
+    @discardableResult
+    private func followSystemChoice() -> Bool {
+        do {
+            return try systemChoiceFollower.follow()
+        } catch {
+            log.error("Cannot follow the system wallpaper: \(String(describing: error), privacy: .public)")
+            return false
+        }
+    }
+
+    private func crossfadeToCurrentVideo() {
         guard let video = videoForSystemAppearance(), player.video != video else { return }
-        log.notice("Crossfading to \(video.lastPathComponent, privacy: .public)")
+        log.notice("Crossfading to \(video.path, privacy: .public)")
         player.crossfade(to: video)
     }
 
@@ -47,7 +84,7 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
         }
         guard player.video != video else { return }
         log.notice("Playing \(video.path, privacy: .public)")
-        player.play(video)
+        player.crossfade(to: video)
     }
 
     private func videoForSystemAppearance() -> URL? {

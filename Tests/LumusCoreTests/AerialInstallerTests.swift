@@ -194,6 +194,39 @@ struct ExpectedSystemChoiceTests {
     }
 }
 
+struct PublishedWallpaperTests {
+    @Test func `an apply to the desktop makes the wallpaper current and leaves macOS as it is`() throws {
+        let fixture = try SystemFixture(desktop: "APPLE-1")
+        let beach = try ExportFixture.export("Praia", in: fixture.store)
+
+        try fixture.installer.publish(beach, for: [.desktop], keepingDesktop: false)
+
+        #expect(try fixture.store.current() == beach.files)
+        #expect(try fixture.store.follow(systemChoice: "APPLE-1") == nil)
+    }
+
+    @Test func `an apply to the lock screen keeps the wallpaper that the desktop animates`() throws {
+        let fixture = try SystemFixture()
+        let desktop = try ExportFixture.export("Praia", in: fixture.store)
+        let lockScreen = try ExportFixture.export("Noite", in: fixture.store)
+        try fixture.installer.publish(desktop, for: [.desktop], keepingDesktop: false)
+
+        try fixture.installer.publish(lockScreen, for: [.lockScreen], keepingDesktop: true)
+
+        #expect(try fixture.store.follow(systemChoice: lockScreen.files.id.uuidString) == nil)
+        #expect(try fixture.store.current() == desktop.files)
+    }
+
+    @Test func `the first apply is current even when it is only for the lock screen`() throws {
+        let fixture = try SystemFixture()
+        let lockScreen = try ExportFixture.export("Noite", in: fixture.store)
+
+        try fixture.installer.publish(lockScreen, for: [.lockScreen], keepingDesktop: true)
+
+        #expect(try fixture.store.current() == lockScreen.files)
+    }
+}
+
 struct UnusedExportsTests {
     @Test func `removes the exports that nothing uses anymore`() throws {
         let fixture = try SystemFixture()
