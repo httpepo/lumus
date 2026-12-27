@@ -68,8 +68,8 @@ public struct AppliedWallpaper: Sendable, Equatable {
         file(FileName.thumbnail, extension: FileName.image, for: appearance)
     }
 
-    public var design: URL {
-        folder.appending(path: "design.json")
+    public var record: URL {
+        folder.appending(path: "export.json")
     }
 
     private func file(_ name: String, extension fileExtension: String, for appearance: Appearance) -> URL {
@@ -83,6 +83,7 @@ public struct AppliedStore: Sendable {
     private struct Pointer: Codable {
         let id: UUID
         let appearances: [Appearance]?
+        let systemChoice: String?
     }
 
     public let locations: LumusLocations
@@ -95,26 +96,64 @@ public struct AppliedStore: Sendable {
         id: UUID = UUID(),
         appearances: [Appearance] = [.light],
     ) throws(AppliedStoreError) -> AppliedWallpaper {
-        let wallpaper = wallpaper(Pointer(id: id, appearances: appearances))
-        do {
+        let wallpaper = AppliedWallpaper(id: id, folder: folder(of: id), appearances: appearances)
+        try performWrite {
             try FileManager.default.createDirectory(at: wallpaper.folder, withIntermediateDirectories: true)
-        } catch {
-            throw .writeFailed(error.localizedDescription)
         }
         return wallpaper
     }
 
-    public func publish(_ wallpaper: AppliedWallpaper) throws(AppliedStoreError) {
-        do {
-            let pointer = Pointer(id: wallpaper.id, appearances: wallpaper.appearances)
+    public func keep(
+        _ files: AppliedWallpaper,
+        as record: ExportRecord,
+    ) throws(AppliedStoreError) -> ExportedWallpaper {
+        try performWrite {
+            try LumusJSON.encoder().encode(record).write(to: files.record, options: .atomic)
+        }
+        return ExportedWallpaper(files: files, record: record)
+    }
+
+    public func exports() -> [ExportedWallpaper] {
+        exportFolders()
+            .compactMap { UUID(uuidString: $0.lastPathComponent) }
+            .compactMap { ExportedWallpaper(id: $0, folder: folder(of: $0)) }
+            .filter(\.files.isComplete)
+            .sorted { $0.record.appliedAt > $1.record.appliedAt }
+    }
+
+    public func export(of wallpaper: SavedWallpaper, size: VideoSize) -> ExportedWallpaper? {
+        exports().first { $0.record.matches(wallpaper, size: size) }
+    }
+
+    public func removeExports(except kept: Set<UUID>) throws(AppliedStoreError) {
+        let names = Set(kept.map(\.uuidString))
+        try performWrite {
+            for folder in exportFolders() where !names.contains(folder.lastPathComponent) {
+                try FileManager.default.removeItem(at: folder)
+            }
+        }
+    }
+
+    public func publish(_ wallpaper: AppliedWallpaper, systemChoice: String?) throws(AppliedStoreError) {
+        let pointer = Pointer(id: wallpaper.id, appearances: wallpaper.appearances, systemChoice: systemChoice)
+        try performWrite {
             try JSONEncoder().encode(pointer).write(to: locations.pointer, options: .atomic)
-            try removeFolders(except: wallpaper)
-        } catch {
-            throw .writeFailed(error.localizedDescription)
         }
     }
 
     public func current() throws(AppliedStoreError) -> AppliedWallpaper? {
+        try readPointer().map(wallpaper)
+    }
+
+    @discardableResult
+    func follow(systemChoice: String?) throws(AppliedStoreError) -> AppliedWallpaper? {
+        guard let pointer = try readPointer(), pointer.systemChoice != systemChoice else { return nil }
+        let picked = systemChoice.flatMap(wallpaper(pickedAs:))
+        try publish(picked ?? wallpaper(pointer), systemChoice: systemChoice)
+        return picked
+    }
+
+    private func readPointer() throws(AppliedStoreError) -> Pointer? {
         guard FileManager.default.fileExists(atPath: locations.pointer.path) else { return nil }
         let data: Data
         do {
@@ -123,7 +162,7 @@ public struct AppliedStore: Sendable {
             throw .readFailed(error.localizedDescription)
         }
         do {
-            return try wallpaper(JSONDecoder().decode(Pointer.self, from: data))
+            return try JSONDecoder().decode(Pointer.self, from: data)
         } catch {
             throw .corruptPointer(error.localizedDescription)
         }
@@ -132,18 +171,32 @@ public struct AppliedStore: Sendable {
     private func wallpaper(_ pointer: Pointer) -> AppliedWallpaper {
         AppliedWallpaper(
             id: pointer.id,
-            folder: locations.applied.appending(path: pointer.id.uuidString),
+            folder: folder(of: pointer.id),
             appearances: pointer.appearances ?? [.light],
         )
     }
 
-    private func removeFolders(except kept: AppliedWallpaper) throws {
-        let folders = try FileManager.default.contentsOfDirectory(
+    private func wallpaper(pickedAs systemChoice: String) -> AppliedWallpaper? {
+        exports().map(\.files).first { LumusAerials.systemChoices(of: $0).contains(systemChoice) }
+    }
+
+    private func folder(of id: UUID) -> URL {
+        locations.applied.appending(path: id.uuidString)
+    }
+
+    private func exportFolders() -> [URL] {
+        let folders = try? FileManager.default.contentsOfDirectory(
             at: locations.applied,
             includingPropertiesForKeys: nil,
         )
-        for folder in folders where folder.lastPathComponent != kept.id.uuidString {
-            try FileManager.default.removeItem(at: folder)
+        return folders ?? []
+    }
+
+    private func performWrite(_ write: () throws -> Void) throws(AppliedStoreError) {
+        do {
+            try write()
+        } catch {
+            throw .writeFailed(error.localizedDescription)
         }
     }
 }

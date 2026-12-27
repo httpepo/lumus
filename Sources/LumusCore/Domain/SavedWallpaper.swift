@@ -36,8 +36,8 @@ public enum DesignFileError: Error, Equatable, Sendable {
     case notADesign(String)
 }
 
-public extension WallpaperDesign {
-    private static let savedWallpaperKey = "design"
+public extension SavedWallpaper {
+    private static let designKey = "design"
 
     init(contentsOf file: URL) throws(DesignFileError) {
         let data: Data
@@ -48,10 +48,12 @@ public extension WallpaperDesign {
         }
         do {
             let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
-            let isSavedWallpaper = object?[Self.savedWallpaperKey] != nil
-            self = try isSavedWallpaper
-                ? LumusJSON.decoder().decode(SavedWallpaper.self, from: data).design
-                : LumusJSON.decoder().decode(WallpaperDesign.self, from: data)
+            if object?[Self.designKey] != nil {
+                self = try LumusJSON.decoder().decode(SavedWallpaper.self, from: data)
+            } else {
+                let design = try LumusJSON.decoder().decode(WallpaperDesign.self, from: data)
+                self.init(name: file.deletingPathExtension().lastPathComponent, design: design)
+            }
         } catch {
             throw .notADesign(String(describing: error))
         }

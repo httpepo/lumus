@@ -28,7 +28,11 @@ extension ApplyPhase {
 
     var statusText: String {
         switch self {
-        case .idle: String(localized: "Gera o vídeo na resolução da sua tela e instala nos lugares marcados.")
+        case .idle:
+            String(localized: """
+            Gera o vídeo na resolução da sua tela, se ele ainda não existe, e instala nos lugares \
+            marcados.
+            """)
         case let .rendering(progress):
             String(localized: "Gerando o vídeo… \(progress.formatted(.percent.precision(.fractionLength(0))))")
         case .installingLockScreen: String(localized: "Instalando na tela de bloqueio…")

@@ -6,7 +6,7 @@ struct ApplySheet: View {
         static let width = 420.0
     }
 
-    let design: WallpaperDesign
+    let wallpaper: SavedWallpaper
     @State private var model = ApplyModel()
     @Environment(\.dismiss) private var dismiss
 
@@ -42,7 +42,7 @@ struct ApplySheet: View {
             Button(model.phase == .done ? "Fechar" : "Cancelar") { dismiss() }
                 .buttonStyle(.lumusSecondary)
                 .keyboardShortcut(.cancelAction)
-            Button("Aplicar") { Task { await model.apply(design) } }
+            Button("Aplicar") { Task { await model.apply(wallpaper) } }
                 .buttonStyle(.lumusPrimary)
                 .keyboardShortcut(.defaultAction)
         }

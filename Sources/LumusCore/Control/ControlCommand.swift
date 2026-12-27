@@ -61,10 +61,10 @@ public enum DesignSource: Equatable, Sendable {
         }
     }
 
-    public func load() throws(DesignFileError) -> WallpaperDesign {
+    public func load() throws(DesignFileError) -> SavedWallpaper {
         switch self {
-        case let .preset(preset, text): preset.design(text: text)
-        case let .file(url): try WallpaperDesign(contentsOf: url)
+        case let .preset(preset, text): SavedWallpaper(name: preset.displayName, design: preset.design(text: text))
+        case let .file(url): try SavedWallpaper(contentsOf: url)
         }
     }
 }

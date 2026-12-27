@@ -19,7 +19,7 @@ struct WallpaperLibraryTests {
 
         let file = root.appending(path: "Library/\(saved.id.uuidString)/wallpaper.json")
         #expect(try LumusJSON.decoder().decode(SavedWallpaper.self, from: Data(contentsOf: file)) == saved)
-        #expect(try WallpaperDesign(contentsOf: file) == saved.design)
+        #expect(try SavedWallpaper(contentsOf: file) == saved)
     }
 
     @Test func `an empty library lists nothing`() throws {

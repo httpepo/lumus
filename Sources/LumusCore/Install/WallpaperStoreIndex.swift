@@ -42,7 +42,34 @@ enum WallpaperStoreIndex {
             let scope = root[selectedScope] as? [String: Any],
             let entry = (scope[kind.rawValue] ?? scope[linkedKey]) as? [String: Any],
             let content = entry["Content"] as? [String: Any],
-            let choice = (content["Choices"] as? [[String: Any]])?.first,
+            let choice = (content["Choices"] as? [[String: Any]])?.first
+        else { return nil }
+        return aerialID(of: choice)
+    }
+
+    static func aerialIDs(in index: Data) -> Set<String> {
+        guard let root = try? PropertyListSerialization.propertyList(from: index, format: nil) else { return [] }
+        return aerialIDs(under: root)
+    }
+
+    private static func aerialIDs(under node: Any) -> Set<String> {
+        let children: [Any]
+        switch node {
+        case let dictionary as [String: Any]:
+            if let id = aerialID(of: dictionary) {
+                return [id]
+            }
+            children = Array(dictionary.values)
+        case let array as [Any]:
+            children = array
+        default:
+            return []
+        }
+        return children.reduce(into: []) { $0.formUnion(aerialIDs(under: $1)) }
+    }
+
+    private static func aerialID(of choice: [String: Any]) -> String? {
+        guard
             choice["Provider"] as? String == aerialsProvider,
             let configuration = choice["Configuration"] as? Data,
             let decoded = try? PropertyListSerialization.propertyList(from: configuration, format: nil)
