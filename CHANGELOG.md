@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Several Lumus wallpapers in System Settings. Each wallpaper that you apply to the lock screen gets its own item in the Lumus category of System Settings > Wallpaper, with its name and thumbnail. A click there switches to it at once, because its video is already rendered. A light and dark wallpaper is one item with the Automatic, Light and Dark choice of macOS.
+- The desktop animation follows the Lumus wallpaper that you pick in System Settings, with a crossfade. If you switch while the animation is off, it plays the new wallpaper when you turn it on. After you pick a wallpaper that is not from Lumus, the animation keeps playing until you turn it off, as before.
+- `lumusctl status` lists the exported wallpapers.
+
+### Changed
+
+- "Apply" keeps the video of each wallpaper and renders it again only after you change the design or the resolution of the main display. Before, it rendered the video every time and deleted the previous one. The wallpaper that you applied with an earlier version is rendered once more the next time you apply it.
+- Applying an edited wallpaper replaces its earlier item in System Settings. After you move a wallpaper to the Trash in Lumus, the next "Apply" to the lock screen removes its video and its item.
+- The Lumus category comes before the aerial categories of macOS in System Settings, so you do not scroll past them.
+- `lumusctl apply --design` with a saved wallpaper keeps the name and the identity of that wallpaper, so it reuses the video that the app rendered.
+- The desktop crossfades to a wallpaper that you apply, instead of cutting to it.
+
+### Fixed
+
+- The lock screen of a light and dark wallpaper plays the dark video in dark mode. Before, Lumus selected only the light video, so macOS played it in both. System Settings now shows such a wallpaper as the current one, with the Automatic choice.
+- When the lock screen step of "Apply" fails, for example because System Settings is open, the rendered video is kept and the next try does not render it again.
+- "Apply" removes the files of a wallpaper only after macOS accepted the new one, and it leaves alone a wallpaper that the screen saver still plays.
+- An "Apply" that fails because System Settings is open no longer changes the wallpaper that the desktop plays at the next login.
+
 ## [2.3.2] - 2026-12-18
 
 ### Fixed
