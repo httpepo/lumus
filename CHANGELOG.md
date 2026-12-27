@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-26
+
 ### Added
 
 - Several Lumus wallpapers in System Settings. Each wallpaper that you apply to the lock screen gets its own item in the Lumus category of System Settings > Wallpaper, with its name and thumbnail. A click there switches to it at once, because its video is already rendered. A light and dark wallpaper is one item with the Automatic, Light and Dark choice of macOS.
@@ -146,7 +148,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `lumusctl` command-line tool with `export`, `apply`, `status`, `repair-agent`, `animation`, `stop` and `start`.
 - Automatic repair of the background helpers' registration when the app opens.
 
-[Unreleased]: https://github.com/httpepo/lumus/compare/v2.3.2...HEAD
+[Unreleased]: https://github.com/httpepo/lumus/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/httpepo/lumus/compare/v2.3.2...v2.4.0
 [2.3.2]: https://github.com/httpepo/lumus/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/httpepo/lumus/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/httpepo/lumus/compare/v2.2.0...v2.3.0
