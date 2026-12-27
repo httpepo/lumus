@@ -10,10 +10,10 @@ final class ApplyModel {
     var targets: Set<ApplyTarget> = [.desktop, .lockScreen]
     private(set) var phase = ApplyPhase.idle
 
-    func apply(_ design: WallpaperDesign) async {
+    func apply(_ wallpaper: SavedWallpaper) async {
         let (phases, continuation) = AsyncStream.makeStream(of: ApplyPhase.self)
         let targets = targets
-        async let applying: Void = Self.run(design, to: targets, reportingTo: continuation)
+        async let applying: Void = Self.run(wallpaper, to: targets, reportingTo: continuation)
         for await next in phases {
             phase = next
         }
@@ -22,7 +22,7 @@ final class ApplyModel {
 
     @concurrent
     private nonisolated static func run(
-        _ design: WallpaperDesign,
+        _ wallpaper: SavedWallpaper,
         to targets: Set<ApplyTarget>,
         reportingTo continuation: AsyncStream<ApplyPhase>.Continuation,
     ) async {
@@ -35,7 +35,7 @@ final class ApplyModel {
             return
         }
         let pipeline = ApplyPipeline(steps: .live(size: size))
-        let final = await pipeline.apply(design, to: targets) { continuation.yield($0) }
+        let final = await pipeline.apply(wallpaper, to: targets) { continuation.yield($0) }
         guard final == .done else { return }
         do throws(MenuBarHelperError) {
             try MenuBarHelper.repair()

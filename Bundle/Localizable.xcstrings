@@ -832,12 +832,12 @@
         }
       }
     },
-    "Gera o vídeo na resolução da sua tela e instala nos lugares marcados." : {
+    "Gera o vídeo na resolução da sua tela, se ele ainda não existe, e instala nos lugares marcados." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renders the video at your screen's resolution and installs it in the places you checked."
+            "value" : "Renders the video at your screen's resolution, unless it already exists, and installs it in the places you checked."
           }
         }
       }

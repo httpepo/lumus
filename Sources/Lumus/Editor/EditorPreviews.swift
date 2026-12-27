@@ -10,8 +10,14 @@ private enum PreviewMetrics {
 }
 
 #Preview("Editor") {
-    EditorView(model: .sample(), name: .constant("Céu"), onHome: {})
-        .frame(width: PreviewMetrics.windowWidth, height: PreviewMetrics.windowHeight)
+    let model = EditorModel.sample()
+    EditorView(
+        model: model,
+        name: .constant("Céu"),
+        wallpaper: SavedWallpaper(name: "Céu", design: model.design),
+        onHome: {},
+    )
+    .frame(width: PreviewMetrics.windowWidth, height: PreviewMetrics.windowHeight)
 }
 
 #Preview("Elementos") {

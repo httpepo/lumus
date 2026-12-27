@@ -13,13 +13,13 @@ struct AerialCatalogTests {
     )
 
     @Test func `moves the version one past the built-in catalog`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
+        let catalog = try parse(AerialFixture.catalog(adding: [.single(aerial)]))
 
         #expect(catalog["version"] as? Int == 3)
     }
 
     @Test func `adds the asset pointing at the local video and thumbnail`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
+        let catalog = try parse(AerialFixture.catalog(adding: [.single(aerial)]))
 
         let assets = try #require(catalog["assets"] as? [[String: Any]])
         let added = try #require(assets.first { $0["id"] as? String == aerial.assetID.uuidString })
@@ -28,37 +28,41 @@ struct AerialCatalogTests {
         #expect(added["previewImage"] as? String == aerial.thumbnailURL.absoluteString)
         #expect(added["localizedNameKey"] as? String == "Think different")
         #expect(added["categories"] as? [String] == [AerialCatalog.categoryID])
-        #expect(added["subcategories"] as? [String] == [AerialCatalog.subcategoryID])
+        #expect(added["subcategories"] as? [String] == [LumusAerials.single(aerial).subcategoryID.uuidString])
         #expect(aerial.videoURL.absoluteString.contains("Application%20Support"))
     }
 
-    @Test func `adds the Lumus category after the built-in ones`() throws {
-        let catalog = try parse(AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial)))
+    @Test func `shows the Lumus category before the built-in ones`() throws {
+        let catalog = try parse(AerialFixture.catalog(adding: [.single(aerial)]))
 
         let categories = try #require(catalog["categories"] as? [[String: Any]])
         let added = try #require(categories.last)
         #expect(categories.count == 2)
         #expect(added["id"] as? String == AerialCatalog.categoryID)
-        #expect(added["preferredOrder"] as? Int == 8)
+        #expect(added["preferredOrder"] as? Int == 6)
         #expect(added["representativeAssetID"] as? String == aerial.assetID.uuidString)
     }
 
     @Test func `produces the same catalog every time from the same input`() throws {
-        let first = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
+        let first = try AerialFixture.catalog(adding: [.single(aerial)])
 
-        let second = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
+        let second = try AerialFixture.catalog(adding: [.single(aerial)])
 
         #expect(first == second)
     }
 
     @Test func `rejects a built-in catalog without a version`() {
         #expect(throws: AerialInstallError.self) {
-            try AerialCatalog.catalog(builtIn: Data(#"{"assets":[],"categories":[]}"#.utf8), adding: .single(aerial))
+            try AerialCatalog.catalog(
+                builtIn: Data(#"{"assets":[],"categories":[]}"#.utf8),
+                adding: [.single(aerial)],
+                representedBy: .single(aerial),
+            )
         }
     }
 
     @Test func `finds assets Lumus installed earlier, including the prototype one`() throws {
-        let installed = try AerialCatalog.catalog(builtIn: builtIn, adding: .single(aerial))
+        let installed = try AerialFixture.catalog(adding: [.single(aerial)])
         var catalog = try parse(installed)
         var assets = try #require(catalog["assets"] as? [[String: Any]])
         assets.append(["id": "PROTO", "categories": ["8EFA87F4-67BA-4BFD-AAED-036A1E249570"], "subcategories": ["SUB"]])
@@ -69,16 +73,6 @@ struct AerialCatalogTests {
 
         #expect(Set(owned.map(\.id)) == [aerial.assetID.uuidString, "PROTO"])
         #expect(owned.first { $0.id == "PROTO" }?.subcategoryIDs == ["SUB"])
-    }
-
-    private var builtIn: Data {
-        Data("""
-        {
-          "version": 2,
-          "assets": [{"id": "APPLE-1", "categories": ["landscapes"], "subcategories": ["S1"]}],
-          "categories": [{"id": "landscapes", "preferredOrder": 7, "subcategories": []}]
-        }
-        """.utf8)
     }
 
     private func parse(_ data: Data) throws -> [String: Any] {

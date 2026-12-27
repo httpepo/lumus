@@ -27,19 +27,25 @@ public enum ApplyPhase: Sendable, Equatable {
 public struct ApplySteps: Sendable {
     public typealias Progress = @Sendable (Double) -> Void
 
-    public var render: @Sendable (WallpaperDesign, @escaping Progress) async throws(ApplyFailure) -> AppliedWallpaper
-    public var installAerial: @Sendable (AppliedWallpaper, Set<ApplyTarget>) async throws(ApplyFailure) -> Void
-    public var startDesktopAgent: @Sendable (AppliedWallpaper) async throws(ApplyFailure) -> Void
+    public var existingExport: @Sendable (SavedWallpaper) throws(ApplyFailure) -> ExportedWallpaper?
+    public var render: @Sendable (SavedWallpaper, @escaping Progress) async throws(ApplyFailure) -> ExportedWallpaper
+    public var installAerial: @Sendable (ExportedWallpaper, Set<ApplyTarget>) async throws(ApplyFailure) -> Void
+    public var startDesktopAgent: @Sendable (ExportedWallpaper) async throws(ApplyFailure) -> Void
+    public var removeUnused: @Sendable (ExportedWallpaper) -> Void
 
     public init(
-        render: @escaping @Sendable (WallpaperDesign, @escaping Progress) async throws(ApplyFailure)
-            -> AppliedWallpaper,
-        installAerial: @escaping @Sendable (AppliedWallpaper, Set<ApplyTarget>) async throws(ApplyFailure) -> Void,
-        startDesktopAgent: @escaping @Sendable (AppliedWallpaper) async throws(ApplyFailure) -> Void,
+        existingExport: @escaping @Sendable (SavedWallpaper) throws(ApplyFailure) -> ExportedWallpaper?,
+        render: @escaping @Sendable (SavedWallpaper, @escaping Progress) async throws(ApplyFailure)
+            -> ExportedWallpaper,
+        installAerial: @escaping @Sendable (ExportedWallpaper, Set<ApplyTarget>) async throws(ApplyFailure) -> Void,
+        startDesktopAgent: @escaping @Sendable (ExportedWallpaper) async throws(ApplyFailure) -> Void,
+        removeUnused: @escaping @Sendable (ExportedWallpaper) -> Void,
     ) {
+        self.existingExport = existingExport
         self.render = render
         self.installAerial = installAerial
         self.startDesktopAgent = startDesktopAgent
+        self.removeUnused = removeUnused
     }
 }
 
@@ -54,7 +60,7 @@ public actor ApplyPipeline {
     }
 
     public func apply(
-        _ design: WallpaperDesign,
+        _ wallpaper: SavedWallpaper,
         to targets: Set<ApplyTarget>,
         report: @escaping @Sendable (ApplyPhase) -> Void,
     ) async -> ApplyPhase {
@@ -63,7 +69,7 @@ public actor ApplyPipeline {
         defer { isApplying = false }
         let final: ApplyPhase
         do {
-            try await run(design, targets: targets, report: report)
+            try await run(wallpaper, targets: targets, report: report)
             final = .done
         } catch {
             final = .failed(error)
@@ -73,21 +79,31 @@ public actor ApplyPipeline {
     }
 
     private func run(
-        _ design: WallpaperDesign,
+        _ wallpaper: SavedWallpaper,
         targets: Set<ApplyTarget>,
         report: @escaping @Sendable (ApplyPhase) -> Void,
     ) async throws(ApplyFailure) {
         guard !targets.isEmpty else { throw .noTargets }
-        report(.rendering(progress: 0))
-        let wallpaper = try await steps.render(design) { report(.rendering(progress: $0)) }
-        let aerialTargets = targets.intersection(Self.aerialTargets)
-        if !aerialTargets.isEmpty {
+        let applied = try await export(wallpaper, report: report)
+        if !targets.isDisjoint(with: Self.aerialTargets) {
             report(.installingLockScreen)
-            try await steps.installAerial(wallpaper, aerialTargets)
+            try await steps.installAerial(applied, targets)
         }
         if targets.contains(.desktop) {
             report(.startingDesktopAgent)
-            try await steps.startDesktopAgent(wallpaper)
+            try await steps.startDesktopAgent(applied)
         }
+        steps.removeUnused(applied)
+    }
+
+    private func export(
+        _ wallpaper: SavedWallpaper,
+        report: @escaping @Sendable (ApplyPhase) -> Void,
+    ) async throws(ApplyFailure) -> ExportedWallpaper {
+        if let existing = try steps.existingExport(wallpaper) {
+            return existing
+        }
+        report(.rendering(progress: 0))
+        return try await steps.render(wallpaper) { report(.rendering(progress: $0)) }
     }
 }

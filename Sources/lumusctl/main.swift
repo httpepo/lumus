@@ -50,12 +50,12 @@ func runExport(_ request: ExportRequest) async throws {
 }
 
 func runApply(_ source: DesignSource, targets: Set<ApplyTarget>) async throws -> Bool {
-    let design = try source.load().design
+    let wallpaper = try source.load()
     let size = try VideoSize.mainDisplay()
     let names = targets.map(\.rawValue).sorted().joined(separator: ",")
     print("apply \(source.summary) at \(size.width)x\(size.height) to \(names)")
     let printer = ProgressPrinter()
-    let final = await ApplyPipeline(steps: .live(size: size)).apply(design, to: targets, report: printer.phase)
+    let final = await ApplyPipeline(steps: .live(size: size)).apply(wallpaper, to: targets, report: printer.phase)
     if let applied = try AppliedStore(locations: .standard()).current() {
         for appearance in applied.appearances {
             let video = applied.video(for: appearance)

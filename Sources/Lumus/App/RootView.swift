@@ -60,7 +60,7 @@ private struct EditingScreen: View {
     let onHome: () -> Void
 
     var body: some View {
-        EditorView(model: session.editor, name: $session.name, onHome: onHome)
+        EditorView(model: session.editor, name: $session.name, wallpaper: session.edited, onHome: onHome)
             .task(id: session.edits) { await session.autosave() }
             .onDisappear { session.finish() }
     }
@@ -96,6 +96,12 @@ final class EditingSession {
         Edits(design: editor.design, name: name)
     }
 
+    var edited: SavedWallpaper {
+        var edited = saved.renamed(to: name)
+        edited.design = editor.design
+        return edited
+    }
+
     func autosave() async {
         do {
             try await Task.sleep(for: Autosave.saveDelay)
@@ -117,8 +123,7 @@ final class EditingSession {
     }
 
     func saveEdits() {
-        var edited = saved.renamed(to: name)
-        edited.design = editor.design
+        var edited = edited
         guard edited != saved else { return }
         edited.modifiedAt = .now
         if library.save(edited) {

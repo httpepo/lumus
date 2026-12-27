@@ -11,6 +11,7 @@ struct EditorView: View {
 
     @Bindable var model: EditorModel
     @Binding var name: String
+    let wallpaper: SavedWallpaper
     let onHome: () -> Void
     @State private var isApplySheetPresented = false
     @State private var desktopAnimation = DesktopAnimationModel()
@@ -28,7 +29,7 @@ struct EditorView: View {
         .toolbar(removing: .title)
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .sheet(isPresented: $isApplySheetPresented) {
-            ApplySheet(design: model.design)
+            ApplySheet(wallpaper: wallpaper)
         }
         .alert(
             "Animação da mesa",

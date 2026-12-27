@@ -4,69 +4,6 @@ import Foundation
 import Synchronization
 import Testing
 
-struct AppliedStoreTests {
-    private let root = FileManager.default.temporaryDirectory.appending(path: "lumus-tests-\(UUID().uuidString)")
-
-    @Test func `has no current wallpaper before the first publish`() throws {
-        let store = AppliedStore(locations: LumusLocations(root: root))
-
-        #expect(try store.current() == nil)
-    }
-
-    @Test func `publishing points current at the new folder`() throws {
-        let store = AppliedStore(locations: LumusLocations(root: root))
-        let wallpaper = try store.prepareFolder()
-
-        try store.publish(wallpaper)
-
-        #expect(try store.current() == wallpaper)
-        #expect(FileManager.default.fileExists(atPath: wallpaper.folder.path))
-    }
-
-    @Test func `publishing removes the folders of earlier wallpapers`() throws {
-        let store = AppliedStore(locations: LumusLocations(root: root))
-        let first = try store.prepareFolder()
-        try store.publish(first)
-        let second = try store.prepareFolder()
-
-        try store.publish(second)
-
-        #expect(FileManager.default.fileExists(atPath: first.folder.path) == false)
-        #expect(try store.current() == second)
-    }
-
-    @Test func `keeps the appearances of the published wallpaper`() throws {
-        let store = AppliedStore(locations: LumusLocations(root: root))
-        let wallpaper = try store.prepareFolder(appearances: [.light, .dark])
-
-        try store.publish(wallpaper)
-
-        #expect(try store.current()?.appearances == [.light, .dark])
-    }
-
-    @Test func `reads A pointer from Lumus 1.2 as A light wallpaper`() throws {
-        let locations = LumusLocations(root: root)
-        let id = UUID()
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        try Data(#"{"id":"\#(id.uuidString)"}"#.utf8).write(to: locations.pointer)
-
-        let current = try AppliedStore(locations: locations).current()
-
-        #expect(current == AppliedWallpaper(id: id, folder: locations.applied.appending(path: id.uuidString)))
-        #expect(current?.appearances == [.light])
-    }
-
-    @Test func `rejects a corrupt pointer`() throws {
-        let locations = LumusLocations(root: root)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        try Data("not json".utf8).write(to: locations.pointer)
-
-        #expect(throws: AppliedStoreError.self) {
-            try AppliedStore(locations: locations).current()
-        }
-    }
-}
-
 struct AppliedWallpaperTests {
     private static let folder = URL(filePath: "/tmp/lumus/Applied/1")
 
@@ -76,7 +13,7 @@ struct AppliedWallpaperTests {
         #expect(wallpaper.video(for: .light) == Self.folder.appending(path: "wallpaper.mov"))
         #expect(wallpaper.still(for: .light) == Self.folder.appending(path: "still.png"))
         #expect(wallpaper.thumbnail(for: .light) == Self.folder.appending(path: "thumbnail.png"))
-        #expect(wallpaper.design == Self.folder.appending(path: "design.json"))
+        #expect(wallpaper.record == Self.folder.appending(path: "export.json"))
     }
 
     @Test func `names the dark files with a dark suffix`() {
@@ -160,104 +97,134 @@ struct LookRenderingTests {
 }
 
 struct ApplyPipelineTests {
-    private let wallpaper = AppliedWallpaper(id: UUID(), folder: URL(filePath: "/tmp/lumus-test"))
+    private let wallpaper = ExportFixture.wallpaper("Praia")
 
-    @Test func `walks render, lock screen and desktop agent in order`() async {
+    @Test func `walks render, lock screen and desktop agent in order`() async throws {
         let recorder = PhaseRecorder()
-        let pipeline = ApplyPipeline(steps: fakeSteps())
+        let pipeline = try ApplyPipeline(steps: fakeSteps())
 
-        let final = await pipeline.apply(
-            StylePreset.sky.design(),
-            to: [.desktop, .lockScreen],
-            report: recorder.record,
-        )
+        let final = await pipeline.apply(wallpaper, to: [.desktop, .lockScreen], report: recorder.record)
 
         #expect(final == .done)
         #expect(recorder.kinds == ["rendering", "installingLockScreen", "startingDesktopAgent", "done"])
         #expect(recorder.phases.first == .rendering(progress: 0))
     }
 
-    @Test func `skips the lock screen when only the desktop is chosen`() async {
+    @Test func `an exported wallpaper skips the rendering`() async throws {
         let recorder = PhaseRecorder()
-        let pipeline = ApplyPipeline(steps: fakeSteps())
+        let steps = StepRecorder()
+        var fake = try fakeSteps(recordingTo: steps)
+        let export = try export()
+        fake.existingExport = { _ throws(ApplyFailure) in export }
 
-        _ = await pipeline.apply(StylePreset.sky.design(), to: [.desktop], report: recorder.record)
+        let final = await ApplyPipeline(steps: fake)
+            .apply(wallpaper, to: [.desktop, .lockScreen], report: recorder.record)
+
+        #expect(final == .done)
+        #expect(recorder.kinds == ["installingLockScreen", "startingDesktopAgent", "done"])
+        #expect(steps.names == ["installAerial", "startDesktopAgent", "removeUnused"])
+    }
+
+    @Test func `skips the lock screen when only the desktop is chosen`() async throws {
+        let recorder = PhaseRecorder()
+        let pipeline = try ApplyPipeline(steps: fakeSteps())
+
+        _ = await pipeline.apply(wallpaper, to: [.desktop], report: recorder.record)
 
         #expect(recorder.kinds == ["rendering", "startingDesktopAgent", "done"])
     }
 
-    @Test func `installs the aerial for the screen saver target`() async {
+    @Test func `installs the aerial for the screen saver target`() async throws {
         let recorder = PhaseRecorder()
-        let pipeline = ApplyPipeline(steps: fakeSteps())
+        let pipeline = try ApplyPipeline(steps: fakeSteps())
 
-        _ = await pipeline.apply(StylePreset.sky.design(), to: [.screenSaver], report: recorder.record)
+        _ = await pipeline.apply(wallpaper, to: [.screenSaver], report: recorder.record)
 
         #expect(recorder.kinds == ["rendering", "installingLockScreen", "done"])
     }
 
-    @Test func `fails without targets before rendering`() async {
+    @Test func `fails without targets before rendering`() async throws {
         let recorder = PhaseRecorder()
-        let pipeline = ApplyPipeline(steps: fakeSteps())
+        let pipeline = try ApplyPipeline(steps: fakeSteps())
 
-        let final = await pipeline.apply(StylePreset.sky.design(), to: [], report: recorder.record)
+        let final = await pipeline.apply(wallpaper, to: [], report: recorder.record)
 
         #expect(final == .failed(.noTargets))
         #expect(recorder.kinds == ["failed"])
     }
 
-    @Test func `stops at the first failing step`() async {
+    @Test func `stops at the first failing step and removes no export`() async throws {
         let recorder = PhaseRecorder()
-        var steps = fakeSteps()
-        steps.installAerial = { _, _ throws(ApplyFailure) in throw .lockScreen(.systemSettingsOpen) }
-        let pipeline = ApplyPipeline(steps: steps)
+        let steps = StepRecorder()
+        var fake = try fakeSteps(recordingTo: steps)
+        fake.installAerial = { _, _ throws(ApplyFailure) in throw .lockScreen(.systemSettingsOpen) }
 
-        let final = await pipeline.apply(
-            StylePreset.sky.design(),
-            to: [.desktop, .lockScreen],
-            report: recorder.record,
-        )
+        let final = await ApplyPipeline(steps: fake)
+            .apply(wallpaper, to: [.desktop, .lockScreen], report: recorder.record)
 
         #expect(final == .failed(.lockScreen(.systemSettingsOpen)))
         #expect(recorder.kinds == ["rendering", "installingLockScreen", "failed"])
+        #expect(steps.names == ["render"])
     }
 
-    @Test func `refuses a second apply while one is running`() async {
+    @Test func `refuses a second apply while one is running`() async throws {
         let (started, startedSignal) = AsyncStream.makeStream(of: Void.self)
         let (gate, gateOpener) = AsyncStream.makeStream(of: Void.self)
-        var steps = fakeSteps()
-        let wallpaper = wallpaper
+        var steps = try fakeSteps()
+        let export = try export()
         steps.render = { _, _ throws(ApplyFailure) in
             startedSignal.yield()
             for await _ in gate {
                 break
             }
-            return wallpaper
+            return export
         }
         let pipeline = ApplyPipeline(steps: steps)
-        let design = StylePreset.sky.design()
 
-        async let first = pipeline.apply(design, to: [.desktop], report: { _ in })
+        async let first = pipeline.apply(wallpaper, to: [.desktop], report: { _ in })
         for await _ in started {
             break
         }
-        let second = await pipeline.apply(design, to: [.desktop], report: { _ in })
+        let second = await pipeline.apply(wallpaper, to: [.desktop], report: { _ in })
         gateOpener.yield()
 
         #expect(second == .failed(.alreadyApplying))
         #expect(await first == .done)
     }
 
-    private func fakeSteps() -> ApplySteps {
-        let wallpaper = wallpaper
+    private func export() throws -> ExportedWallpaper {
+        try ExportedWallpaper(
+            files: AppliedWallpaper(id: UUID(), folder: URL(filePath: "/tmp/lumus-test")),
+            record: ExportRecord(wallpaper: wallpaper, size: ExportFixture.size),
+        )
+    }
+
+    private func fakeSteps(recordingTo steps: StepRecorder = StepRecorder()) throws -> ApplySteps {
+        let export = try export()
         return ApplySteps(
+            existingExport: { _ throws(ApplyFailure) in nil },
             render: { _, progress throws(ApplyFailure) in
+                steps.record("render")
                 progress(0.5)
                 progress(1)
-                return wallpaper
+                return export
             },
-            installAerial: { _, _ throws(ApplyFailure) in },
-            startDesktopAgent: { _ throws(ApplyFailure) in },
+            installAerial: { _, _ throws(ApplyFailure) in steps.record("installAerial") },
+            startDesktopAgent: { _ throws(ApplyFailure) in steps.record("startDesktopAgent") },
+            removeUnused: { _ in steps.record("removeUnused") },
         )
+    }
+}
+
+private final class StepRecorder: Sendable {
+    private let recorded = Mutex<[String]>([])
+
+    var names: [String] {
+        recorded.withLock { $0 }
+    }
+
+    func record(_ name: String) {
+        recorded.withLock { $0.append(name) }
     }
 }
 

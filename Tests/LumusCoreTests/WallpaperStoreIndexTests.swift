@@ -73,6 +73,15 @@ struct WallpaperStoreIndexTests {
         #expect(WallpaperStoreIndex.selectedAerialID(for: .idle, in: updated) == "LUMUS")
     }
 
+    @Test func `finds every aerial that the store points to`() throws {
+        let desktopOnly = try WallpaperStoreIndex.selecting(assetID: "LUMUS", for: [.desktop], in: fixture())
+        let both = try WallpaperStoreIndex.selecting(assetID: "SAVER", for: [.idle], in: desktopOnly)
+
+        #expect(try WallpaperStoreIndex.aerialIDs(in: fixture()) == ["OLD"])
+        #expect(WallpaperStoreIndex.aerialIDs(in: desktopOnly) == ["LUMUS"])
+        #expect(WallpaperStoreIndex.aerialIDs(in: both) == ["LUMUS", "SAVER"])
+    }
+
     private func linkedFixture() throws -> Data {
         let linked: [String: Any] = [
             "Linked": [

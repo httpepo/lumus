@@ -95,14 +95,16 @@ public struct LumusStatus: Sendable {
         system: SystemWallpaperLocations = .standard(),
     ) -> LumusStatus {
         var lines: [String] = []
-        let applied = try? AppliedStore(locations: locations).current()
+        let store = AppliedStore(locations: locations)
+        let applied = try? store.current()
         lines.append(contentsOf: appliedLines(applied))
+        lines.append(contentsOf: store.exports().map(exportLine))
         lines.append(contentsOf: agentLines())
         lines.append(contentsOf: menuBarHelperLines())
         guard let applied else { return LumusStatus(lines: lines) }
         let aerials = LumusAerials(applied, system: system)
         let assetID = aerials.representative.assetID.uuidString
-        lines.append(contentsOf: storeIndexLines(assetID: assetID, system: system))
+        lines.append(contentsOf: storeIndexLines(applied, system: system))
         lines.append(contentsOf: catalogLines(aerials, system: system))
         lines.append(contentsOf: aerialFileLines(aerials))
         lines.append(contentsOf: extensionLogLines(assetID: assetID))
@@ -117,6 +119,12 @@ public struct LumusStatus: Sendable {
             return "\(label): \(video.path) (\(movieSummary(video)))"
         }
         return ["applied: \(applied.id.uuidString)"] + videos
+    }
+
+    private static func exportLine(_ export: ExportedWallpaper) -> String {
+        let record = export.record
+        return "exported: \(record.wallpaper.name) (\(export.files.id.uuidString), "
+            + "\(record.size.width)x\(record.size.height))"
     }
 
     private static func movieSummary(_ video: URL) -> String {
@@ -155,12 +163,13 @@ public struct LumusStatus: Sendable {
         return "bundle id \(entry.bundleID ?? "none"), executable \(entry.executablePath ?? "none")"
     }
 
-    private static func storeIndexLines(assetID: String, system: SystemWallpaperLocations) -> [String] {
+    private static func storeIndexLines(_ applied: AppliedWallpaper, system: SystemWallpaperLocations) -> [String] {
         guard let index = try? Data(contentsOf: system.storeIndex) else { return ["index: unreadable"] }
         let desktop = WallpaperStoreIndex.selectedAerialID(for: .desktop, in: index)
         let idle = WallpaperStoreIndex.selectedAerialID(for: .idle, in: index)
+        let isApplied = desktop.map(LumusAerials.systemChoices(of: applied).contains) ?? false
         return [
-            "index desktop aerial: \(desktop ?? "none") (Lumus selected \(yes(desktop == assetID)))",
+            "index desktop aerial: \(desktop ?? "none") (Lumus selected \(yes(isApplied)))",
             "index screen saver aerial: \(idle ?? "none")",
         ]
     }
