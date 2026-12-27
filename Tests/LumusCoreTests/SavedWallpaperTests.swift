@@ -46,7 +46,7 @@ struct DesignFileTests {
         let design = StylePreset.mint.design(text: "Saved")
         let file = try write(LumusJSON.encoder().encode(SavedWallpaper(name: "Menta", design: design)))
 
-        #expect(try WallpaperDesign(contentsOf: file) == design)
+        #expect(try SavedWallpaper(contentsOf: file).design == design)
     }
 
     @Test func `reads a bare design`() throws {
@@ -54,14 +54,31 @@ struct DesignFileTests {
         design.followSystemAppearance()
         let file = try write(JSONEncoder().encode(design))
 
-        #expect(try WallpaperDesign(contentsOf: file) == design)
+        #expect(try SavedWallpaper(contentsOf: file).design == design)
+    }
+
+    @Test func `a saved wallpaper file keeps its identity`() throws {
+        let saved = SavedWallpaper(
+            name: "Menta",
+            design: StylePreset.mint.design(),
+            createdAt: Date(timeIntervalSince1970: 1_800_000_000),
+        )
+        let file = try write(LumusJSON.encoder().encode(saved))
+
+        #expect(try SavedWallpaper(contentsOf: file) == saved)
+    }
+
+    @Test func `a bare design is named after its file`() throws {
+        let file = try write(JSONEncoder().encode(StylePreset.lavender.design()))
+
+        #expect(try SavedWallpaper(contentsOf: file).name == "design")
     }
 
     @Test func `rejects JSON that is not a design`() throws {
         let file = try write(Data(#"{"name":"nothing here"}"#.utf8))
 
         #expect {
-            try WallpaperDesign(contentsOf: file)
+            try SavedWallpaper(contentsOf: file)
         } throws: { error in
             guard case DesignFileError.notADesign = error else { return false }
             return true
@@ -74,7 +91,7 @@ struct DesignFileTests {
         let file = try write(Data((saved + #""design":{"palette":[]}}"#).utf8))
 
         #expect {
-            try WallpaperDesign(contentsOf: file)
+            try SavedWallpaper(contentsOf: file)
         } throws: { error in
             guard case let DesignFileError.notADesign(reason) = error else { return false }
             return reason.contains("A palette needs 2 to 6 colors, got 0")
@@ -83,7 +100,7 @@ struct DesignFileTests {
 
     @Test func `rejects a file it cannot read`() {
         #expect {
-            try WallpaperDesign(contentsOf: folder.appending(path: "missing.json"))
+            try SavedWallpaper(contentsOf: folder.appending(path: "missing.json"))
         } throws: { error in
             guard case DesignFileError.unreadable = error else { return false }
             return true

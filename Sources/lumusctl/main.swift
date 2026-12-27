@@ -25,7 +25,7 @@ func describe(_ inspection: MovieInspection) -> String {
 }
 
 func runExport(_ request: ExportRequest) async throws {
-    let design = try request.design.load()
+    let design = try request.design.load().design
     let size = try request.size ?? VideoSize.mainDisplay()
     try FileManager.default.createDirectory(at: request.folder, withIntermediateDirectories: true)
     let output = AppliedWallpaper(id: UUID(), folder: request.folder, appearances: design.appearances)
@@ -50,7 +50,7 @@ func runExport(_ request: ExportRequest) async throws {
 }
 
 func runApply(_ source: DesignSource, targets: Set<ApplyTarget>) async throws -> Bool {
-    let design = try source.load()
+    let design = try source.load().design
     let size = try VideoSize.mainDisplay()
     let names = targets.map(\.rawValue).sorted().joined(separator: ",")
     print("apply \(source.summary) at \(size.width)x\(size.height) to \(names)")

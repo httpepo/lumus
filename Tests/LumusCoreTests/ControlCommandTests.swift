@@ -148,9 +148,10 @@ struct ControlCommandTests {
     }
 
     @Test func `a preset source builds the preset design with the text`() throws {
-        let design = try DesignSource.preset(.mint, text: "Hi").load()
+        let wallpaper = try DesignSource.preset(.mint, text: "Hi").load()
 
-        #expect(design.palette == StylePreset.mint.palette)
-        #expect(design.firstText?.text == "Hi")
+        #expect(wallpaper.name == StylePreset.mint.displayName)
+        #expect(wallpaper.design.palette == StylePreset.mint.palette)
+        #expect(wallpaper.design.firstText?.text == "Hi")
     }
 }
